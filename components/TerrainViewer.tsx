@@ -73,10 +73,10 @@ export function TerrainViewer({ wide = false }: { wide?: boolean }) {
   return (
     <div
       ref={wrap}
-      style={{ "--edge": wide ? "max(1.25rem, calc(50vw - 605px))" : "0.75rem" } as React.CSSProperties}
-      className={wide ? "ml-[calc(50%-50vw)] w-screen overflow-hidden border-t border-line" : "glass overflow-hidden rounded-card"}
+      style={{ "--edge": wide ? "max(1.25rem, calc(50 * var(--vw) - 605px))" : "0.75rem" } as React.CSSProperties}
+      className={wide ? "ml-[calc(50%-calc(50*var(--vw)))] w-[calc(100*var(--vw))] overflow-hidden border-t border-line" : "glass overflow-hidden rounded-card"}
     >
-      <div className={wide ? "night-band relative aspect-[4/3] sm:aspect-auto sm:h-[clamp(300px,calc(100dvh-400px),460px)]" : "relative aspect-[4/3]"}>
+      <div className={wide ? "night-band relative aspect-[4/3] sm:aspect-auto sm:h-[clamp(300px,calc(calc(100*var(--dvh))-400px),460px)]" : "relative aspect-[4/3]"}>
         <canvas
           ref={canvas}
           role="img"

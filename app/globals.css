@@ -969,7 +969,7 @@ p, li, figcaption, dd {
    after another, left to right. Uses the `translate` property so it stacks
    with the GlassCard tilt (which drives `transform`). */
 @keyframes cred-rise {
-  from { translate: 0 62vh; opacity: 0; }
+  from { translate: 0 calc(62 * var(--vh)); opacity: 0; }
   35% { opacity: 1; }
   to { translate: 0 0; opacity: 1; }
 }
@@ -1000,3 +1000,20 @@ p, li, figcaption, dd {
   background: conic-gradient(from 0deg, color-mix(in oklab, var(--ink-2) 55%, transparent) var(--fill), transparent 0);
   animation: box-fill var(--fill-ms, 2400ms) linear both;
 }
+
+/* Large monitors: the layout is designed around a 1274px column, which leaves
+   half of a 27-inch screen empty. Above 1680px wide the whole page scales up
+   proportionally (type, photos, spacing) instead of stretching the columns.
+   Chrome multiplies vw/vh by the zoom; WebKit does not, so a small script in
+   the head measures it into --uz and layout code uses --vw/--vh/--dvh, which
+   always mean one percent of the real screen in the page's own pixels. */
+:root {
+  --uz: 1;
+  --vw: calc(1vw / var(--uz));
+  --vh: calc(1vh / var(--uz));
+  --dvh: calc(1dvh / var(--uz));
+}
+@media (min-width: 1680px) { html { zoom: 1.12; } }
+@media (min-width: 1920px) { html { zoom: 1.25; } }
+@media (min-width: 2240px) { html { zoom: 1.4; } }
+@media (min-width: 2880px) { html { zoom: 1.6; } }

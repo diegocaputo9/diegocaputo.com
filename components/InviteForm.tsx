@@ -111,9 +111,9 @@ export function InviteForm({
         aria-labelledby={id("title")}
         onClose={() => (document.documentElement.style.overflow = "")}
         onClick={(e) => e.target === e.currentTarget && close()}
-        className="press-dialog m-auto w-[min(560px,calc(100vw-24px))] max-w-none overflow-visible bg-transparent p-0 backdrop:bg-black/50 backdrop:backdrop-blur-sm"
+        className="press-dialog m-auto w-[min(560px,calc(calc(100*var(--vw))-24px))] max-w-none overflow-visible bg-transparent p-0 backdrop:bg-black/50 backdrop:backdrop-blur-sm"
       >
-        <div className="glass glass-strong max-h-[calc(100dvh-24px)] overflow-y-auto overscroll-contain rounded-card p-5 text-left text-ink sm:p-7">
+        <div className="glass glass-strong max-h-[calc(calc(100*var(--dvh))-24px)] overflow-y-auto overscroll-contain rounded-card p-5 text-left text-ink sm:p-7">
           <div className="flex items-start justify-between gap-4">
             <div>
               <h2 id={id("title")} className="text-2xl font-semibold tracking-tight">

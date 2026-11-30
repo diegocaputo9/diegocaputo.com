@@ -413,7 +413,7 @@ export const experience: Role[] = [
     role: "Program Director, International Lean Six Sigma Green Belt",
     org: "Auburn University",
     place: "USA, Germany & Spain",
-    period: "2025 - Present",
+    period: "Mar 2025 - Present",
     points: [
       "Designed a 3-week Lean Six Sigma module with a full DMAIC project and deliverables",
       "Led a Six Sigma project on a BSH Bosch vacuum production line",

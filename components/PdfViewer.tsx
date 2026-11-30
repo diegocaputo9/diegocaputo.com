@@ -246,7 +246,7 @@ export function PdfViewer() {
     <dialog
       ref={dialog}
       aria-label={doc ? `PDF: ${doc.title}` : "PDF viewer"}
-      className="press-dialog m-0 h-dvh max-h-none w-screen max-w-none bg-transparent p-0 text-white backdrop:bg-black/85 backdrop:backdrop-blur-sm"
+      className="press-dialog m-0 h-dvh max-h-none w-[calc(100*var(--vw))] max-w-none bg-transparent p-0 text-white backdrop:bg-black/85 backdrop:backdrop-blur-sm"
     >
       <div className="flex h-full flex-col">
         {/* toolbar */}

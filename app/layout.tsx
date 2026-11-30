@@ -79,13 +79,17 @@ const csp = [
   "upgrade-insecure-requests",
 ].join("; ");
 
+const unitZoomScript = `(function(){var r=document.documentElement;function m(){var z=parseFloat(getComputedStyle(r).zoom)||1;var d=document.createElement("div");d.style.cssText="position:absolute;top:0;left:0;width:100vw;height:0;visibility:hidden;pointer-events:none";r.appendChild(d);var w=d.offsetWidth;r.removeChild(d);var u=z>1&&w>0?w/(innerWidth/z):1;u=Math.abs(u-1)<0.02?1:u;r.style.setProperty("--uz",String(u));}m();addEventListener("resize",m);})();`;
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
       <head>
         {process.env.NODE_ENV === "production" && <meta httpEquiv="Content-Security-Policy" content={csp} />}
+        {/* large-monitor zoom: measure whether this browser scales vw by the page zoom (see globals.css) */}
+        <script dangerouslySetInnerHTML={{ __html: unitZoomScript }} />
       </head>
-      <body className="min-h-[100dvh]">
+      <body className="min-h-[calc(100*var(--dvh))]">
         {children}
         <PdfViewer />
         <RouteMemory />

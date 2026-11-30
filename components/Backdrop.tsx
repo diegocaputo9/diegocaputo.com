@@ -39,9 +39,9 @@ export function Backdrop() {
     // the notch) from fixed elements at the top edge, and a transparent one
     // comes out black. Same color as the body, so nothing else changes.
     <div ref={ref} aria-hidden className="pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-bg">
-      <div className="blob blob-drift-1 left-[-10vw] top-[-12vh] h-[55vh] w-[55vh] bg-[var(--blob-a)]" />
-      <div className="blob blob-drift-2 right-[-8vw] top-[18vh] h-[48vh] w-[48vh] bg-[var(--blob-c)]" />
-      <div className="blob blob-drift-3 bottom-[-20vh] left-[30vw] h-[60vh] w-[60vh] bg-[var(--blob-b)]" />
+      <div className="blob blob-drift-1 left-[-calc(10*var(--vw))] top-[-calc(12*var(--vh))] h-[calc(55*var(--vh))] w-[calc(55*var(--vh))] bg-[var(--blob-a)]" />
+      <div className="blob blob-drift-2 right-[-calc(8*var(--vw))] top-[calc(18*var(--vh))] h-[calc(48*var(--vh))] w-[calc(48*var(--vh))] bg-[var(--blob-c)]" />
+      <div className="blob blob-drift-3 bottom-[-calc(20*var(--vh))] left-[calc(30*var(--vw))] h-[calc(60*var(--vh))] w-[calc(60*var(--vh))] bg-[var(--blob-b)]" />
       <div className="backdrop-fade absolute inset-0">
         <div className="grid-backdrop backdrop-scroll" />
         <div className="plus-backdrop backdrop-scroll" />

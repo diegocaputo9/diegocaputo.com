@@ -247,7 +247,7 @@ export function Gallery({
         ref={dialog}
         aria-label={label}
         onClick={(e) => e.target === e.currentTarget && close()}
-        className="press-dialog m-0 h-dvh max-h-none w-screen max-w-none bg-transparent p-0 text-white backdrop:bg-black/85 backdrop:backdrop-blur-sm"
+        className="press-dialog m-0 h-dvh max-h-none w-[calc(100*var(--vw))] max-w-none bg-transparent p-0 text-white backdrop:bg-black/85 backdrop:backdrop-blur-sm"
       >
         <div className="flex h-full flex-col" onClick={(e) => e.target === e.currentTarget && close()}>
           <div className="flex items-center justify-between gap-3 px-4 py-3">

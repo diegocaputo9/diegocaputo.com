@@ -26,7 +26,7 @@ export function Hero() {
     <section id="top" className="relative isolate overflow-clip">
       <HeroCrosshair />
 
-      <div className="relative mx-auto grid max-w-[1274px] items-end gap-x-12 gap-y-10 px-5 pt-[104px] md:px-8 lg:min-h-[min(720px,calc(100dvh-245px))] lg:grid-cols-[1.25fr_0.75fr] lg:pt-[92px]">
+      <div className="relative mx-auto grid max-w-[1274px] items-end gap-x-12 gap-y-10 px-5 pt-[104px] md:px-8 lg:min-h-[min(720px,calc(calc(100*var(--dvh))-245px))] lg:grid-cols-[1.25fr_0.75fr] lg:pt-[92px]">
         {/* the statement */}
         <div className="pb-4 lg:self-center lg:pb-16">
           <div className="rise" style={d(60)}>
@@ -146,10 +146,10 @@ export function Hero() {
         )}
 
         {/* robot cell: stands at the right edge of the screen, partly behind the profile card */}
-        <RobotArm caption={false} className="absolute right-[max(10px,calc(50vw-745px))] top-[64px] -z-10 hidden w-[230px] lg:block" />
+        <RobotArm caption={false} className="absolute right-[max(10px,calc(calc(50*var(--vw))-745px))] top-[64px] -z-10 hidden w-[230px] lg:block" />
 
         {/* shop floor: the assembly line runs along the hero's base line, behind everything */}
-        <AssemblyLine className="sketch-fade-top absolute bottom-0 left-[22%] -z-20 hidden w-[min(760px,66vw)] lg:block" />
+        <AssemblyLine className="sketch-fade-top absolute bottom-0 left-[22%] -z-20 hidden w-[min(760px,calc(66*var(--vw)))] lg:block" />
       </div>
 
       {/* base line of the first screen, then the credentials as a title-block strip */}

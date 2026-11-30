@@ -86,7 +86,7 @@ export function PressLightbox({ image, articleHref }: { image: Img; articleHref?
         ref={dialog}
         aria-label="Newspaper page: Rhön- und Saalepost, 11 June 2026"
         onClick={(e) => e.target === e.currentTarget && close()}
-        className="press-dialog m-0 h-dvh max-h-none w-screen max-w-none bg-transparent p-0 text-white backdrop:bg-black/85 backdrop:backdrop-blur-sm"
+        className="press-dialog m-0 h-dvh max-h-none w-[calc(100*var(--vw))] max-w-none bg-transparent p-0 text-white backdrop:bg-black/85 backdrop:backdrop-blur-sm"
       >
         <div className="flex h-full flex-col" onClick={(e) => e.target === e.currentTarget && close()}>
           <div className="flex items-center justify-between gap-3 px-4 py-3">
@@ -124,7 +124,7 @@ export function PressLightbox({ image, articleHref }: { image: Img; articleHref?
           >
             {/* low-res page shows instantly; the 3000px version fades in over it */}
             <div
-              className={`relative ${zoom ? "mx-auto w-[min(3000px,220vw)] cursor-zoom-out md:w-[min(3000px,140vw)]" : "h-full max-w-full cursor-zoom-in"}`}
+              className={`relative ${zoom ? "mx-auto w-[min(3000px,calc(220*var(--vw)))] cursor-zoom-out md:w-[min(3000px,calc(140*var(--vw)))]" : "h-full max-w-full cursor-zoom-in"}`}
               style={zoom ? undefined : { aspectRatio: `${full.width} / ${full.height}` }}
               onClick={toggleZoom}
             >
