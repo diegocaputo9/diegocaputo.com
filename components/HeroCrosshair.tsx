@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { zoomScale } from "./zoomScale";
 
 // CAD-style crosshair behind the hero: two hairlines follow the pointer across
 // the drawing grid and the X / Y position reads out on the edges, like the
@@ -29,8 +30,9 @@ export function HeroCrosshair() {
     const move = (e: PointerEvent) => {
       if (e.pointerType === "touch") return;
       const r = host.getBoundingClientRect();
-      x = e.clientX - r.left;
-      y = e.clientY - r.top;
+      const z = zoomScale(host);
+      x = (e.clientX - r.left) / z;
+      y = (e.clientY - r.top) / z;
       el.dataset.on = "";
       if (!raf) raf = requestAnimationFrame(paint);
     };

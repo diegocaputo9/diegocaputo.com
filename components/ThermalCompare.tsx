@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { animate } from "motion/react";
 import { ArrowsHorizontal } from "@phosphor-icons/react";
 import { findings, H, ironGradient, T_MAX, T_MIN, tempFromPixel, thermalSrc, visibleSrc, W } from "./thermal/photo";
+import { zoomScale } from "./zoomScale";
 
 const loadImage = (src: string) =>
   new Promise<HTMLImageElement>((ok, fail) => {
@@ -107,7 +108,8 @@ export function ThermalCompare() {
 
   function posFromEvent(e: React.PointerEvent) {
     const r = box.current!.getBoundingClientRect();
-    return { x: e.clientX - r.left, y: e.clientY - r.top, w: r.width, h: r.height };
+    const z = zoomScale(box.current);
+    return { x: (e.clientX - r.left) / z, y: (e.clientY - r.top) / z, w: r.width / z, h: r.height / z };
   }
 
   const dragging = useRef(false);

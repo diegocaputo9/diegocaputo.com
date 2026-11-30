@@ -5,6 +5,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { motion, useReducedMotion, useScroll, useSpring } from "motion/react";
 import { site } from "@/content/site";
 import { markHomeReturn } from "./homeReturn";
+import { zoomScale } from "./zoomScale";
 
 // All links scroll to home-page sections; from /research they jump back home.
 const links = [
@@ -85,10 +86,12 @@ export function Nav() {
       const host = bar.current;
       const el = lit ? host?.querySelector<HTMLElement>(`[data-tab="${lit}"]`) : null;
       if (!host || !el) return setBox((b) => ({ ...b, show: false }));
+      const z = zoomScale(host);
       const r = el.getBoundingClientRect();
-      const x = r.left - host.getBoundingClientRect().left;
+      const x = (r.left - host.getBoundingClientRect().left) / z;
+      const w = r.width / z;
       // the name gets a little air around it; tabs are framed as laid out
-      setBox(lit === "home" ? { x: x - 7, w: r.width + 14, h: 40, show: true } : { x, w: r.width, h: 30, show: true });
+      setBox(lit === "home" ? { x: x - 7, w: w + 14, h: 40, show: true } : { x, w, h: 30, show: true });
     };
     measure();
     window.addEventListener("resize", measure);
