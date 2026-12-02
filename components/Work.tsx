@@ -13,6 +13,7 @@ import { Gallery } from "./Gallery";
 import { GlassCard } from "./GlassCard";
 import { PressLightbox } from "./PressLightbox";
 import { Reveal } from "./Reveal";
+import { LoopVideo } from "./LoopVideo";
 import { RunSheets } from "./RunSheets";
 import { SawmillFlow } from "./SawmillFlow";
 
@@ -78,6 +79,23 @@ export function Work({ phoneKeep, phoneOrder }: { phoneKeep?: string[]; phoneOrd
                     <figcaption className="mt-2 px-1 text-[12px] leading-snug text-ink-3">
                       {p.photo.credit}
                     </figcaption>
+                  </figure>
+                ) : p.video ? (
+                  <figure>
+                    <div className="relative overflow-hidden rounded-2xl border border-line bg-bg-2">
+                      <LoopVideo
+                        src={p.video.src}
+                        still={p.video.poster}
+                        alt={p.video.label}
+                        width={960}
+                        height={600}
+                        className="block aspect-[16/10] w-full object-cover"
+                      />
+                      <span className="absolute right-3 top-2.5 rounded-md bg-black/45 px-1.5 py-0.5 font-mono text-[12px] text-white backdrop-blur-sm">
+                        {p.year}
+                      </span>
+                    </div>
+                    <figcaption className="mt-2 px-1 text-[12px] leading-snug text-ink-3">{p.video.credit}</figcaption>
                   </figure>
                 ) : p.visual === "standard" ? (
                   <RunSheets year={p.year} />

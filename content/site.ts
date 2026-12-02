@@ -180,6 +180,7 @@ export type Project = {
   size: "lg" | "md";
   visual: "plant" | "germany" | "ai" | "asrs" | "standard" | "app";
   photo?: GalleryItem & { credit: string }; // fills the card's visual slot
+  video?: { src: string; poster: string; label: string; credit: string }; // looping screen recording in the visual slot
   gallery?: { label: string; items: GalleryItem[]; wide?: boolean }; // thumbnails under the text (wide: one full-width figure)
   image?: {
     src: string;
@@ -315,6 +316,12 @@ export const projects: Project[] = [
       "Websites, data utilities, Lean and 5S templates and teaching platforms in Python and R, built with AI-assisted development workflows.",
     size: "md",
     visual: "ai",
+    video: {
+      src: "/work/kanban/heijunka-kanban-loop.mp4",
+      poster: "/work/kanban/heijunka-kanban-poster.webp",
+      label: "Screen recording of the Tiger Motors Digital Heijunka and Kanban system: the instructor starts a run, the heijunka board releases a batch, station screens show which model to build against takt, and the live OEE board fills in",
+      credit: "Digital Heijunka & Kanban for the Tiger Motors lab: heijunka release, station screens, live OEE",
+    },
   },
   {
     title: "Senior design advising",
