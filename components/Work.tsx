@@ -75,7 +75,7 @@ export function Work({ phoneKeep, phoneOrder }: { phoneKeep?: string[]; phoneOrd
                   </figure>
                 ) : p.photo ? (
                   <figure>
-                    <Gallery variant="hero" label={p.photo.caption} items={[p.photo]} />
+                    <Gallery variant="hero" label={p.photo.caption} items={[p.photo, ...(p.photoMore ?? [])]} />
                     <figcaption className="mt-2 px-1 text-[12px] leading-snug text-ink-3">
                       {p.photo.credit}
                     </figcaption>

@@ -180,6 +180,7 @@ export type Project = {
   size: "lg" | "md";
   visual: "plant" | "germany" | "ai" | "asrs" | "standard" | "app";
   photo?: GalleryItem & { credit: string }; // fills the card's visual slot
+  photoMore?: GalleryItem[]; // further photos: the slot crossfades through them (same 3:2 shape)
   video?: { src: string; poster: string; label: string; credit: string }; // looping screen recording in the visual slot
   gallery?: { label: string; items: GalleryItem[]; wide?: boolean }; // thumbnails under the text (wide: one full-width figure)
   image?: {
@@ -313,7 +314,7 @@ export const projects: Project[] = [
     kind: "Software",
     year: "Ongoing",
     summary:
-      "Websites, data utilities, Lean and 5S templates and teaching platforms in Python and R, built with AI-assisted development workflows.",
+      "A digital Heijunka and Kanban system for the Tiger Motors lab: the heijunka box releases the build mix from customer demand, station tablets show what to build against takt, and a live OEE board tracks the run. Plus websites, data utilities and Lean templates in Python and R, built with AI-assisted development.",
     size: "md",
     visual: "ai",
     video: {
@@ -335,7 +336,7 @@ export const projects: Project[] = [
   {
     title: "Lab standard work system",
     kind: "Lean lab operations",
-    year: "Summer 2024",
+    year: "Ongoing",
     summary:
       "Built a centralized, standardized library of run instructions for every lab, the foundation of TA standard work. Supervised contractors installing the new lab floor.",
     size: "md",
@@ -359,6 +360,53 @@ export const projects: Project[] = [
       width: 2400,
       height: 1600,
     },
+    photoMore: [
+      {
+        thumb: "/work/chaptercore-showdown-wide-800.webp",
+        thumbSet: "/work/chaptercore-showdown-wide-800.webp 800w, /work/chaptercore-showdown-wide-1600.webp 1600w",
+        src: "/work/chaptercore-showdown-wide-2400.webp",
+        alt: "Diego Caputo presenting ChapterCore to the judges and audience at the INCOSE Systems Showdown",
+        caption: "Presenting ChapterCore to the judges, INCOSE Systems Showdown",
+        width: 2400,
+        height: 1600,
+      },
+      {
+        thumb: "/work/chaptercore-showdown-duo-800.webp",
+        thumbSet: "/work/chaptercore-showdown-duo-800.webp 800w, /work/chaptercore-showdown-duo-1600.webp 1600w",
+        src: "/work/chaptercore-showdown-duo-2400.webp",
+        alt: "Diego Caputo with a fellow participant at the Samuel Ginn College of Engineering backdrop",
+        caption: "At the INCOSE Systems Showdown, Samuel Ginn College of Engineering",
+        width: 2400,
+        height: 1600,
+      },
+      {
+        thumb: "/work/chaptercore-showdown-teams-800.webp",
+        thumbSet: "/work/chaptercore-showdown-teams-800.webp 800w, /work/chaptercore-showdown-teams-1600.webp 1600w",
+        src: "/work/chaptercore-showdown-teams-2400.webp",
+        alt: "Participants of the 2026 INCOSE Systems Showdown at Auburn",
+        caption: "Participants, 2026 INCOSE Systems Showdown",
+        width: 2400,
+        height: 1600,
+      },
+      {
+        thumb: "/work/chaptercore-showdown-check-800.webp",
+        thumbSet: "/work/chaptercore-showdown-check-800.webp 800w, /work/chaptercore-showdown-check-1600.webp 1600w",
+        src: "/work/chaptercore-showdown-check-2400.webp",
+        alt: "Diego Caputo holding the first-place check for the INCOSE Systems Showdown",
+        caption: "First place, INCOSE Systems Showdown 2026",
+        width: 2400,
+        height: 1600,
+      },
+      {
+        thumb: "/work/chaptercore-showdown-faculty-800.webp",
+        thumbSet: "/work/chaptercore-showdown-faculty-800.webp 800w",
+        src: "/work/chaptercore-showdown-faculty-800.webp",
+        alt: "Diego Caputo receiving the first-place check at the INCOSE Systems Showdown",
+        caption: "Receiving the first-place check",
+        width: 800,
+        height: 533,
+      },
+    ],
   },
 ];
 

@@ -184,30 +184,7 @@ export function Gallery({
           {items[0].short && <p className="mt-1.5 text-[13px] leading-snug text-ink-3">{items[0].short}</p>}
         </div>
       ) : variant === "hero" ? (
-        <button
-          type="button"
-          onClick={(e) => open(0, e.currentTarget)}
-          aria-haspopup="dialog"
-          aria-label={`Open photo: ${items[0].caption}`}
-          className="group/photo relative block w-full cursor-zoom-in transition-[scale] duration-200 ease-glide active:scale-[0.97] overflow-hidden rounded-2xl border border-line bg-bg-2"
-        >
-          {/* eslint-disable-next-line @next/next/no-img-element -- static export, pre-sized responsive webp */}
-          <img
-            src={items[0].thumb}
-            srcSet={items[0].thumbSet}
-            sizes="(min-width: 1152px) 540px, (min-width: 768px) 48vw, 92vw"
-            alt={items[0].alt}
-            width={items[0].width}
-            height={items[0].height}
-            loading="lazy"
-            decoding="async"
-            className="aspect-[16/10] w-full object-cover transition-transform duration-700 ease-glide group-hover:scale-[1.02]"
-          />
-          <span className="absolute left-3 top-3 flex items-center gap-1.5 rounded-ctl bg-black/55 px-3 py-1.5 text-[12px] font-medium text-white opacity-0 backdrop-blur-md transition-opacity duration-300 group-hover/photo:opacity-100 group-focus-visible/photo:opacity-100 max-md:opacity-100">
-            <ArrowsOut size={14} weight="bold" />
-            Full photo
-          </span>
-        </button>
+        <HeroSlides items={items} onOpen={open} />
       ) : (
         <div className="mt-5">
           <p className="text-[12px] font-medium uppercase tracking-[0.08em] text-ink-3">{label}</p>
@@ -344,5 +321,64 @@ export function Gallery({
         </div>
       </dialog>
     </>
+  );
+}
+
+// The "hero" slot: one photo, or several stacked in the same frame that
+// crossfade every few seconds (paused off screen, still for reduced motion).
+// Every photo shares the slot's 16:10 cover crop, so the card never changes
+// size. Clicking opens the viewer at the photo on screen.
+function HeroSlides({ items, onOpen }: { items: GalleryItem[]; onOpen: (i: number, trigger?: Element) => void }) {
+  const [cur, setCur] = useState(0);
+  const btn = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    if (items.length < 2) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let id = 0;
+    const io = new IntersectionObserver(([e]) => {
+      window.clearInterval(id);
+      if (e.isIntersecting) id = window.setInterval(() => setCur((c) => (c + 1) % items.length), 4500);
+    }, { threshold: 0.3 });
+    if (btn.current) io.observe(btn.current);
+    return () => { io.disconnect(); window.clearInterval(id); };
+  }, [items.length]);
+  const img = "aspect-[16/10] w-full object-cover group-hover:scale-[1.02]";
+  return (
+    <button
+      ref={btn}
+      type="button"
+      onClick={(e) => onOpen(cur, e.currentTarget)}
+      aria-haspopup="dialog"
+      aria-label={`Open photo: ${items[cur].caption}`}
+      className="group/photo relative block w-full cursor-zoom-in overflow-hidden rounded-2xl border border-line bg-bg-2 transition-[scale] duration-200 ease-glide active:scale-[0.97]"
+    >
+      {items.map((it, i) => (
+        // eslint-disable-next-line @next/next/no-img-element -- static export, pre-sized responsive webp
+        <img
+          key={it.src}
+          src={it.thumb}
+          srcSet={it.thumbSet}
+          sizes="(min-width: 1152px) 540px, (min-width: 768px) 48vw, 92vw"
+          alt={i === cur ? it.alt : ""}
+          aria-hidden={i === cur ? undefined : true}
+          width={it.width}
+          height={it.height}
+          loading="lazy"
+          decoding="async"
+          className={`${img} ${i === 0 ? "relative" : "absolute inset-0 h-full"} transition-[opacity,scale] duration-[1200ms] ease-in-out ${i === cur ? "opacity-100" : "opacity-0"}`}
+        />
+      ))}
+      <span className="absolute left-3 top-3 flex items-center gap-1.5 rounded-ctl bg-black/55 px-3 py-1.5 text-[12px] font-medium text-white opacity-0 backdrop-blur-md transition-opacity duration-300 group-hover/photo:opacity-100 group-focus-visible/photo:opacity-100 max-md:opacity-100">
+        <ArrowsOut size={14} weight="bold" />
+        Full photo
+      </span>
+      {items.length > 1 && (
+        <span aria-hidden className="absolute bottom-3 left-1/2 flex -translate-x-1/2 gap-1.5">
+          {items.map((it, i) => (
+            <span key={it.src} className={`h-1.5 rounded-full bg-white shadow-[0_0_4px_rgb(0_0_0/0.4)] transition-all duration-500 ${i === cur ? "w-4 opacity-100" : "w-1.5 opacity-60"}`} />
+          ))}
+        </span>
+      )}
+    </button>
   );
 }
