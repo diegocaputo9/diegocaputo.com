@@ -23,6 +23,8 @@ export const researchIntro = {
     "My dissertation studies how Lean manufacturing training is designed, delivered and evaluated, and what changes when training itself is built with Lean principles.",
   thread:
     "The three papers below follow one line of work: what industry needs to sustain improvement, how Lean is taught today and what that teaching wastes, and a platform designed to remove that waste.",
+  context:
+    "I am a PhD student in Industrial and Systems Engineering at Auburn University. The research grows out of teaching: I run the labs and give lectures in Auburn's Lean Systems course each semester, and I am the lead developer of the Tiger Motors Lean Education Center, the NSF-funded (DUE-2417082) learning platform for Auburn's Integrated Manufacturing Facility.",
 };
 
 export const papers: Paper[] = [

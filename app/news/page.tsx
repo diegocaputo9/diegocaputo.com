@@ -13,11 +13,11 @@ const description =
   "Press coverage: the INCOSE Systems Showdown win, the Germany 2026 Lean Six Sigma cohort, the Tiger Motors Lab, the continuous improvement roundtable and the JT Black Lean Engineering award.";
 
 export const metadata: Metadata = {
-  title: `In the news, ${site.name}`,
+  title: `${site.name} in the News: Auburn Engineering Coverage`,
   description,
   alternates: { canonical: "/news/" },
   openGraph: {
-    title: `In the news, ${site.name}`,
+    title: `${site.name} in the News: Auburn Engineering Coverage`,
     description,
     url: `${site.url}/news/`,
     type: "website",

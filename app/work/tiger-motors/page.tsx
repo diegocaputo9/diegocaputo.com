@@ -13,11 +13,11 @@ import { site } from "@/content/site";
 import { tigerMotors as t } from "@/content/tiger-motors";
 
 export const metadata: Metadata = {
-  title: `${t.title}, ${site.name}`,
+  title: `Tiger Motors Lean Lab at Auburn University, ${site.name}`,
   description: t.lede,
   alternates: { canonical: "/work/tiger-motors/" },
   openGraph: {
-    title: `${t.title}, ${site.name}`,
+    title: `Tiger Motors Lean Lab at Auburn University, ${site.name}`,
     description: t.lede,
     url: `${site.url}/work/tiger-motors/`,
     type: "article",

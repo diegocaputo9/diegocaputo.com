@@ -7,7 +7,9 @@ import { LoopVideo } from "./LoopVideo";
 import { Reveal } from "./Reveal";
 
 // phoneCompact: hide the bullet list on phones (home page).
-export function Featured({ title = "Selected work", phoneCompact }: { title?: string; phoneCompact?: boolean }) {
+// asH1: on /work/ the section title is the page heading; intro adds a short paragraph under it
+export function Featured({ title = "Selected work", phoneCompact, asH1, intro }: { title?: string; phoneCompact?: boolean; asH1?: boolean; intro?: string }) {
+  const H = asH1 ? "h1" : "h2";
   return (
     <section id="work" className="relative mx-auto max-w-[1274px] px-5 pt-14 md:px-8 md:pt-16">
       {/* edge drawing in the side margin (wide screens) */}
@@ -15,7 +17,8 @@ export function Featured({ title = "Selected work", phoneCompact }: { title?: st
       {/* drafting rule: draws across as the section scrolls in */}
       <div aria-hidden className="sheet-rule mb-8 md:mb-10" />
       <Reveal>
-        <h2 className="text-4xl font-semibold tracking-[-0.03em] text-ink md:text-5xl">{title}</h2>
+        <H className="text-4xl font-semibold tracking-[-0.03em] text-ink md:text-5xl">{title}</H>
+        {intro && <p className="mt-5 max-w-[62ch] text-lg leading-relaxed text-ink-2">{intro}</p>}
       </Reveal>
 
       <Reveal delay={0.08} className="mt-12">

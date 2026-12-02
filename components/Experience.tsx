@@ -12,7 +12,7 @@ import { RoleDetails } from "./RoleDetails";
 const flags = { DE, ES, US };
 
 // phoneLimit: on phones show only the first N roles and link to /experience/ for the rest.
-export function Experience({ phoneLimit, title = "Experience" }: { phoneLimit?: number; title?: string }) {
+export function Experience({ phoneLimit, title = "Experience", asH1 }: { phoneLimit?: number; title?: string; asH1?: boolean }) {
   return (
     <section
       id="experience"
@@ -22,9 +22,11 @@ export function Experience({ phoneLimit, title = "Experience" }: { phoneLimit?: 
       <div aria-hidden className="sheet-rule mb-8 md:mb-10" />
       <Gears className="absolute right-[3%] top-16 -z-10 hidden w-[200px] xl:block" />
       <Reveal>
-        <h2 className="text-4xl font-semibold tracking-[-0.03em] text-ink md:text-5xl">
-          {title}
-        </h2>
+        {asH1 ? (
+          <h1 className="text-4xl font-semibold tracking-[-0.03em] text-ink md:text-5xl">{title}</h1>
+        ) : (
+          <h2 className="text-4xl font-semibold tracking-[-0.03em] text-ink md:text-5xl">{title}</h2>
+        )}
       </Reveal>
 
       {/* Timeline: a drafting line with "+" nodes, period on the left */}

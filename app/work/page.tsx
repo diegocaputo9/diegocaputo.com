@@ -10,14 +10,14 @@ import { Work } from "@/components/Work";
 import { site } from "@/content/site";
 
 const description =
-  "Every project: the Tiger Motors Lean Education Center, the International Lean Six Sigma Green Belt programs, sawmill diagnostics, AI tools, capstone advising, lab standard work and ChapterCore.";
+  "Lean manufacturing, Six Sigma and AI engineering projects by Diego Caputo: the Tiger Motors Lean Education Center at Auburn, International Lean Six Sigma Green Belt programs, sawmill diagnostics, a digital Heijunka and Kanban system, capstone advising and ChapterCore.";
 
 export const metadata: Metadata = {
-  title: `Projects, ${site.name}`,
+  title: `Lean Manufacturing & AI Engineering Projects, ${site.name}`,
   description,
   alternates: { canonical: "/work/" },
   openGraph: {
-    title: `Projects, ${site.name}`,
+    title: `Lean Manufacturing & AI Engineering Projects, ${site.name}`,
     description,
     url: `${site.url}/work/`,
     type: "website",
@@ -38,7 +38,11 @@ export default function WorkPage() {
             Home
           </HomeLink>
         </div>
-        <Featured title="All projects" />
+        <Featured
+          asH1
+          title="Lean manufacturing and AI engineering projects"
+          intro="Projects from my work at Auburn University: a lean learning lab for manufacturing training, Lean Six Sigma Green Belt programs in the United States, Germany and Spain, process diagnostics for rural manufacturers, and software I build with AI-assisted development, from a digital Heijunka and Kanban system to student organization tools."
+        />
         <Work phoneOrder={["Lean Six Sigma Green Belt programs", "ChapterCore"]} />
         <BackHome fallback="/#work" />
       </main>

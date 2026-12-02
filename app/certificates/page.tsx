@@ -12,11 +12,11 @@ import { allCredentials, certificates, manufacturingAcademy, site } from "@/cont
 const description = `Credentials, certificates and training completed by ${site.name}, with the original certificates.`;
 
 export const metadata: Metadata = {
-  title: `Certificates, ${site.name}`,
+  title: `Lean Six Sigma and Engineering Certificates, ${site.name}`,
   description,
   alternates: { canonical: "/certificates/" },
   openGraph: {
-    title: `Certificates, ${site.name}`,
+    title: `Lean Six Sigma and Engineering Certificates, ${site.name}`,
     description,
     url: `${site.url}/certificates/`,
     type: "website",

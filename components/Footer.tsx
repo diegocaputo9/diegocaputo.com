@@ -1,4 +1,16 @@
+import Link from "next/link";
 import { site } from "@/content/site";
+
+// Plain links to every inner page: helps visitors past the home page and lets
+// search engines discover each page from anywhere on the site.
+const explore = [
+  { href: "/research/", label: "Lean training research" },
+  { href: "/work/", label: "All projects" },
+  { href: "/work/tiger-motors/", label: "Tiger Motors lean lab case study" },
+  { href: "/experience/", label: "Work history" },
+  { href: "/certificates/", label: "Certificates" },
+  { href: "/news/", label: "In the news" },
+];
 
 // Footer laid out like the title block of an engineering drawing.
 export function Footer() {
@@ -10,6 +22,18 @@ export function Footer() {
   ];
   return (
     <footer className="mx-auto max-w-[1274px] px-5 pb-12 pt-4 md:px-8">
+      <nav aria-label="Explore the site" className="mb-4 border border-line px-4 py-3">
+        <p className="text-[12px] font-medium uppercase tracking-[0.08em] text-ink-3">Explore</p>
+        <ul className="mt-1 flex flex-wrap gap-x-5">
+          {explore.map((l) => (
+            <li key={l.href}>
+              <Link href={l.href} className="inline-flex min-h-11 items-center text-[14px] text-ink-2 underline-offset-4 transition-colors hover:text-accent hover:underline">
+                {l.label}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </nav>
       <dl className="grid grid-cols-2 border border-line md:grid-cols-4">
         {cells.map(([k, v], i) => (
           <div

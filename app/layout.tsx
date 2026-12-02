@@ -17,7 +17,7 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: `${site.name}, ${site.role}`,
+  title: `${site.name}, ${site.role} at Auburn University`,
   description: site.intro,
   applicationName: site.name,
   authors: [{ name: site.name, url: site.url }],
@@ -39,7 +39,7 @@ export const metadata: Metadata = {
     googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 },
   },
   openGraph: {
-    title: `${site.name}, ${site.role}`,
+    title: `${site.name}, ${site.role} at Auburn University`,
     description: site.intro,
     url: site.url,
     siteName: site.name,
@@ -49,7 +49,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: `${site.name}, ${site.role}`,
+    title: `${site.name}, ${site.role} at Auburn University`,
     description: site.intro,
     images: ["/og-card.png"],
   },

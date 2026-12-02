@@ -12,11 +12,11 @@ const description =
   "Full work history: Auburn University research, teaching and the International Lean Six Sigma Green Belt program, plus earlier roles in data, systems engineering and production.";
 
 export const metadata: Metadata = {
-  title: `Work history, ${site.name}`,
+  title: `Industrial Engineering Experience, ${site.name}`,
   description,
   alternates: { canonical: "/experience/" },
   openGraph: {
-    title: `Work history, ${site.name}`,
+    title: `Industrial Engineering Experience, ${site.name}`,
     description,
     url: `${site.url}/experience/`,
     type: "website",
@@ -37,7 +37,7 @@ export default function ExperiencePage() {
             Home
           </Link>
         </div>
-        <Experience title="Work history" />
+        <Experience asH1 title="Work history" />
         <BackHome fallback="/#experience" />
       </main>
       <Footer />

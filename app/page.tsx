@@ -46,6 +46,13 @@ const personJsonLd = {
         : { "@type": "CollegeOrUniversity", name: "Auburn University" },
     })),
   identifier: { "@type": "PropertyValue", propertyID: "ORCID", value: "0009-0009-5492-0076" },
+  // the learning platform he leads development of (cross-link with tigermotorslean.com)
+  workExample: {
+    "@type": "WebSite",
+    name: "Tiger Motors Lean Education Center",
+    url: "https://tigermotorslean.com",
+    creator: { "@type": "Person", name: site.name },
+  },
   sameAs: [site.links.linkedin, site.links.github, site.links.orcid, site.links.webofscience, site.links.scholar, site.links.researchgate, outside.brand.youtube.href].filter(
     Boolean,
   ),

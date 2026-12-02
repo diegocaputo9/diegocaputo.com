@@ -12,13 +12,17 @@ import { Reveal } from "@/components/Reveal";
 import { papers, presentations, reports, researchIntro } from "@/content/research";
 import { site } from "@/content/site";
 
+// Search result text: what the research is about, then why the page is worth a click.
+const researchDescription =
+  "PhD research at Auburn University on how Lean manufacturing training is designed, delivered and evaluated: three papers, from what industry needs to sustain improvement to a training platform built on Lean principles.";
+
 export const metadata: Metadata = {
-  title: `Research, ${site.name}`,
-  description: researchIntro.dissertation,
+  title: `Lean Manufacturing Training Research, ${site.name}`,
+  description: researchDescription,
   alternates: { canonical: "/research/" },
   openGraph: {
-    title: `Research, ${site.name}`,
-    description: researchIntro.dissertation,
+    title: `Lean Manufacturing Training Research, ${site.name}`,
+    description: researchDescription,
     url: `${site.url}/research/`,
     type: "website",
     images: [{ url: "/og-card.png", width: 1200, height: 630 }],
@@ -60,9 +64,10 @@ export default function ResearchPage() {
               <ArrowLeft size={14} />
               {site.name}
             </Link>
-            <h1 className="mt-6 text-5xl font-semibold tracking-[-0.035em] text-ink md:text-6xl">Research</h1>
+            <h1 className="mt-6 text-4xl font-semibold tracking-[-0.035em] text-ink sm:text-5xl md:text-6xl">Lean manufacturing training research</h1>
             <p className="mt-6 max-w-[60ch] text-lg leading-relaxed text-ink-2">{researchIntro.dissertation}</p>
             <p className="mt-4 max-w-[60ch] text-[15px] leading-relaxed text-ink-3">{researchIntro.thread}</p>
+            <p className="mt-4 max-w-[60ch] text-[15px] leading-relaxed text-ink-3">{researchIntro.context}</p>
             <ul className="mt-8 flex flex-wrap gap-2">
               {academicProfiles.map(({ label, href, Icon }) => (
                 <li key={label}>
