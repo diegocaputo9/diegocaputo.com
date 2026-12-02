@@ -289,10 +289,21 @@ export const projects: Project[] = [
       src: "/work/sawmill/log-yard-1200.webp",
       alt: "Aerial view of a sawmill: the log yard with stacked logs and a loader, conveyors, the mill buildings and a rail line",
       caption: "The sawmill and its log yard, where the process flow starts",
-      credit: "Partner sawmill, aerial view",
+      credit: "Partner sawmill: aerial view and site visit",
       width: 1200,
       height: 799,
     },
+    photoMore: [
+      {
+        thumb: "/work/sawmill/mill-visit-800.webp",
+        thumbSet: "/work/sawmill/mill-visit-800.webp 800w, /work/sawmill/mill-visit-1200.webp 1200w",
+        src: "/work/sawmill/mill-visit-2000.webp",
+        alt: "Diego Caputo and two AURPI team members in hard hats and safety vests at the sawmill's entrance sign",
+        caption: "Site visit at the partner sawmill with the AURPI team",
+        width: 2000,
+        height: 1125,
+      },
+    ],
     gallery: {
       label: "Process flow for the VSM",
       wide: true,
