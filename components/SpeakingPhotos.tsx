@@ -30,6 +30,7 @@ export function SpeakingPhotos() {
             <button
               type="button"
               data-open={i}
+              data-dot-hover-box
               aria-haspopup="dialog"
               aria-label={`Open photo: ${p.title}`}
               className="group relative flex h-full w-full cursor-zoom-in flex-col justify-start text-left"
@@ -46,7 +47,9 @@ export function SpeakingPhotos() {
                     className="aspect-[4/3] w-full object-cover md:aspect-auto md:h-[clamp(260px,calc(calc(100*var(--dvh))-510px),520px)]"
                   />
                 </span>
-                <span className="absolute right-4 top-4 grid h-8 w-8 place-items-center rounded-ctl bg-black/45 text-white opacity-0 backdrop-blur-md transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100">
+                <span
+                  data-dot-hover
+                  className="absolute right-4 top-4 grid h-8 w-8 place-items-center rounded-ctl bg-black/45 text-white opacity-0 backdrop-blur-md transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100">
                   <ArrowsOut size={14} weight="bold" />
                 </span>
               </span>

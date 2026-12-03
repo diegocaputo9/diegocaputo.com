@@ -35,7 +35,7 @@ export function Leadership() {
                 <div key={l}>
                   <dt className="sr-only">{l}</dt>
                   <dd>
-                    <p className="font-mono text-2xl text-ink">
+                    <p data-dot={l === "raised" ? "tint" : undefined} className="guide-tint font-mono text-2xl text-ink">
                       <CountUp value={v} />
                     </p>
                     <p className="text-[13px] text-ink-3">{l}</p>
@@ -60,7 +60,7 @@ export function Leadership() {
       {/* Education + honors side by side */}
       <div className="mx-auto mt-14 grid max-w-[1060px] gap-12 md:mt-20 md:grid-cols-2 md:gap-14">
         <Reveal>
-          <h3 className="text-xl font-semibold tracking-tight text-ink">Education</h3>
+          <h3 data-dot="underline" className="w-fit text-xl font-semibold tracking-tight text-ink">Education</h3>
           <ul className="mt-5">
             {education.map((e) => (
               <RevealItem key={e.degree} className="flex min-h-[82px] items-start gap-3 border-t border-line py-4">
@@ -74,7 +74,14 @@ export function Leadership() {
                 <div className="min-w-0 flex-1">
                   <p className="text-[15px] font-medium text-ink">
                     {e.degree}
-                    {e.honor && <span className="font-normal text-accent"> · {e.honor}</span>}
+                    {e.honor && (
+                      <>
+                        {" · "}
+                        <span data-dot="tint" className="guide-tint font-normal text-ink-2">
+                          {e.honor}
+                        </span>
+                      </>
+                    )}
                   </p>
                   <p className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[14px] text-ink-3">
                     {e.school}
@@ -87,7 +94,7 @@ export function Leadership() {
           </ul>
         </Reveal>
         <Reveal delay={0.06}>
-          <h3 className="text-xl font-semibold tracking-tight text-ink">Honors</h3>
+          <h3 data-dot="underline" className="w-fit text-xl font-semibold tracking-tight text-ink">Honors</h3>
           <ul className="mt-5">
             {honors.map((h) => (
               <RevealItem key={h.title} className="flex min-h-[82px] items-start gap-3 border-t border-line py-4">
@@ -160,7 +167,11 @@ export function Leadership() {
 function DegreeMark({ level }: { level: 1 | 2 | 3 }) {
   const plat = level === 3;
   return (
-    <span aria-hidden className={`flex w-[22px] shrink-0 flex-col items-center gap-[3px] ${plat ? "" : "text-ink-3"}`}>
+    <span
+      aria-hidden
+      data-dot={plat ? "tint" : undefined}
+      className={`relative flex w-[22px] shrink-0 flex-col items-center gap-[3px] ${plat ? "guide-tint" : "text-ink-3"}`}
+    >
       {plat && (
         <svg width="0" height="0" className="absolute">
           <defs>
@@ -179,6 +190,8 @@ function DegreeMark({ level }: { level: 1 | 2 | 3 }) {
         style={plat ? { fill: "url(#platinum)" } : undefined}
         className={plat ? "drop-shadow-[0_1px_0_var(--plat-glow)]" : undefined}
       />
+      {/* the guide dot turns the doctorate cap accent when it reaches it */}
+      {plat && <GraduationCap size={22} weight="light" className="guide-glow absolute left-0 top-0 text-accent" />}
       {Array.from({ length: level }, (_, i) => (
         <span key={i} className={`h-[1.5px] w-3 rounded-full ${plat ? "platinum-bar" : "bg-current"}`} />
       ))}

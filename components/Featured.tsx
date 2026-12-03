@@ -77,6 +77,7 @@ export function Featured({ title = "Selected work", phoneCompact, asH1, intro }:
                   href={featured.href}
                   target="_blank"
                   rel="noreferrer"
+                  data-dot="ring"
                   style={{ "--nudge": "2px -2px" } as React.CSSProperties}
                   className="btn btn-sm btn-frame w-fit"
                 >

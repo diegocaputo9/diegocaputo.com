@@ -75,6 +75,7 @@ export function LessonBanner() {
           {open ? "Close" : "Open the 3D lesson"}
         </span>
         <Plus
+          data-dot="square"
           size={16}
           weight="bold"
           aria-hidden

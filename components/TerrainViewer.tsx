@@ -25,6 +25,7 @@ export function TerrainViewer({ wide = false }: { wide?: boolean }) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const handle = useRef<TerrainHandle | null>(null);
   const readout = useRef<HTMLSpanElement>(null);
+  const marker = useRef<HTMLSpanElement>(null);
   const [status, setStatus] = useState<"idle" | "ready" | "error">("idle");
   const [mode, setMode] = useState<Mode>("relief");
   const [flight, setFlight] = useState(true);
@@ -44,6 +45,7 @@ export function TerrainViewer({ wide = false }: { wide?: boolean }) {
           if (disposed || !canvas.current) return;
           handle.current = createTerrain(canvas.current, {
             reduceMotion: window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+            marker: marker.current,
             onHover: (m) => {
               if (readout.current) readout.current.textContent = m == null ? "Hover or tap" : `${m.toLocaleString("en-US")} m`;
             },
@@ -66,6 +68,12 @@ export function TerrainViewer({ wide = false }: { wide?: boolean }) {
 
   useEffect(() => handle.current?.setMode(mode), [mode, status]);
   useEffect(() => handle.current?.setFlight(flight), [flight, status]);
+  useEffect(() => {
+    const el = marker.current;
+    const on = (e: Event) => handle.current?.setHighlight((e as CustomEvent<boolean>).detail);
+    el?.addEventListener("guide-lit", on);
+    return () => el?.removeEventListener("guide-lit", on);
+  }, []);
 
   const iconBtn =
     "grid h-9 w-9 place-items-center rounded-ctl text-ink-2 transition-[color,background-color,scale] hover:bg-ink/[0.06] hover:text-ink active:scale-[0.97] dark:hover:bg-white/[0.08]";
@@ -77,6 +85,8 @@ export function TerrainViewer({ wide = false }: { wide?: boolean }) {
       className={wide ? "ml-[calc(50%-calc(50*var(--vw)))] w-[calc(100*var(--vw))] overflow-hidden border-t border-line" : "glass overflow-hidden rounded-card"}
     >
       <div className={wide ? "night-band relative aspect-[4/3] sm:aspect-auto sm:h-[clamp(300px,calc(calc(100*var(--dvh))-400px),460px)]" : "relative aspect-[4/3]"}>
+        {/* invisible spot the guide dot lands on: the start of the flight plan */}
+        <span ref={marker} aria-hidden data-dot="tint" className="pointer-events-none absolute left-1/2 top-1/2 h-1 w-1" />
         <canvas
           ref={canvas}
           role="img"

@@ -5,6 +5,7 @@ import { Contact } from "@/components/Contact";
 import { Experience } from "@/components/Experience";
 import { Featured } from "@/components/Featured";
 import { Footer } from "@/components/Footer";
+import { GuideDot } from "@/components/GuideDot";
 import { Hero } from "@/components/Hero";
 import { Leadership } from "@/components/Leadership";
 import { Nav } from "@/components/Nav";
@@ -101,6 +102,7 @@ export default function Home() {
         <Contact />
       </main>
       <Footer />
+      <GuideDot />
     </>
   );
 }

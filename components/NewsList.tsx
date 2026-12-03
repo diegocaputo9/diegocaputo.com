@@ -87,6 +87,7 @@ export function NewsList({ phoneLimit, limit }: { phoneLimit?: number; limit?: n
       {phoneLimit !== undefined && news.length > phoneLimit && (
         <Link
           href="/news/"
+          data-dot="underline"
           className={`group mt-6 inline-flex items-center gap-1.5 text-[14px] font-medium text-ink-2 transition-colors hover:text-accent ${limit !== undefined && news.length > limit ? "" : "md:hidden"}`}
         >
           All news ({news.length})

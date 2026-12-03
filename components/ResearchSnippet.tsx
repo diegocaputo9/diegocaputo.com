@@ -17,7 +17,7 @@ export function ResearchSnippet() {
       </Reveal>
 
       {/* Papers as ledger rows: venue/status | title + summary | arrow */}
-      <ol className="mt-12">
+      <ol data-dot="vline" className="mt-12">
         {papers.map((p, i) => (
           <Reveal as="li" key={p.slug} delay={i * 0.06} className="border-t border-line last:border-b">
             <Link

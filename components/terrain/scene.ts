@@ -38,6 +38,8 @@ export const ELEV_MAX = 1480;
 export type TerrainHandle = {
   setMode: (m: Mode) => void;
   setFlight: (on: boolean) => void;
+  // the guide dot landed on the flight plan: draw the path at full accent
+  setHighlight: (on: boolean) => void;
   zoom: (factor: number) => void;
   reset: () => void;
   dispose: () => void;
@@ -46,6 +48,8 @@ export type TerrainHandle = {
 type Opts = {
   reduceMotion: boolean;
   onHover: (meters: number | null) => void;
+  // kept over the start of the flight path on screen (percent of the canvas)
+  marker?: HTMLElement | null;
 };
 
 const SIZE = 10; // world units across the tile
@@ -627,8 +631,23 @@ export function createTerrain(canvas: HTMLCanvasElement, opts: Opts): TerrainHan
     }
     controls.update(dt);
     updateHover();
+    if (opts.marker && flight.visible) {
+      // the first point of the flight path that is inside the frame (the
+      // start can sit outside it on narrow screens), kept off the very edge
+      let m = pathMark.copy(path[0]).project(camera);
+      for (let i = 0; i < path.length && (Math.abs(m.x) > 0.85 || Math.abs(m.y) > 0.85); i += 4)
+        m = pathMark.copy(path[i]).project(camera);
+      opts.marker.style.left = `${(Math.max(-0.9, Math.min(0.9, m.x)) * 0.5 + 0.5) * 100}%`;
+      opts.marker.style.top = `${(Math.max(-0.9, Math.min(0.9, -m.y)) * 0.5 + 0.5) * 100}%`;
+    }
     renderer.render(scene, camera);
   };
+  const pathMark = new Vector3();
+
+  function setHighlight(on: boolean) {
+    pathMat.opacity = on ? 1 : 0.55;
+    footMat.opacity = on ? 1 : 0.85;
+  }
 
   let running = false;
   const setRunning = (on: boolean) => {
@@ -646,6 +665,7 @@ export function createTerrain(canvas: HTMLCanvasElement, opts: Opts): TerrainHan
   return {
     setMode,
     setFlight,
+    setHighlight,
     zoom,
     reset,
     dispose() {

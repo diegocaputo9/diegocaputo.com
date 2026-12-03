@@ -55,6 +55,7 @@ export function Work({ phoneKeep, phoneOrder }: { phoneKeep?: string[]; phoneOrd
               className={`${spans[i]} ${phoneKeep && !phoneKeep.includes(p.title) ? "max-md:hidden" : ""} ${phoneOrder ? (["max-md:order-1", "max-md:order-2", "max-md:order-3"][phoneOrder.indexOf(p.title)] ?? "max-md:order-4") : ""}`}
             >
               <GlassCard tilt={2.5} className="group flex h-full flex-col rounded-card p-3">
+                {i % 2 === 0 && <span aria-hidden data-dot="spot" className="pointer-events-none absolute left-[21px] top-[21px] h-0.5 w-0.5" />}
                 {p.image ? (
                   <figure className="relative">
                     <PressLightbox image={p.image} articleHref={p.press?.href} />

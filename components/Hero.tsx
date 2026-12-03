@@ -44,6 +44,7 @@ export function Hero() {
             <p className="mt-7 flex items-start gap-3.5 text-[15px] leading-snug text-ink-3">
               <span
                 aria-hidden
+                data-dot="cap"
                 className="mt-[10px] h-px w-9 shrink-0 bg-ink-3/70"
               />
               <span>
@@ -59,6 +60,7 @@ export function Hero() {
             <div className="mt-10 flex flex-wrap items-center gap-x-3 gap-y-3">
               <a
                 href="#work"
+                data-dot="ring"
                 className="btn btn-primary"
                 style={{ "--nudge": "0 2px" } as CSSProperties}
               >

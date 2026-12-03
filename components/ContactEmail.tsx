@@ -35,7 +35,7 @@ export function ContactEmail({ email }: { email: string }) {
 
   return (
     // one outlined box: the address (opens the form) | a thin divider | copy
-    <span className="relative inline-flex h-12 items-stretch rounded-ctl shadow-[inset_0_0_0_1px_color-mix(in_oklab,var(--ink)_16%,transparent)] transition-shadow duration-300 hover:shadow-[inset_0_0_0_1px_color-mix(in_oklab,var(--ink)_45%,transparent)]">
+    <span data-dot="ring" className="relative inline-flex h-12 items-stretch rounded-ctl shadow-[inset_0_0_0_1px_color-mix(in_oklab,var(--ink)_16%,transparent)] transition-shadow duration-300 hover:shadow-[inset_0_0_0_1px_color-mix(in_oklab,var(--ink)_45%,transparent)]">
       <InviteForm
         kind="contact"
         label="Send me a message"
