@@ -17,6 +17,7 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
+  verification: { other: { "msvalidate.01": "2C5178B852F65B8CDD26FEFAF6FAFA2F" } },
   title: `${site.name}, ${site.role} at Auburn University`,
   description: site.intro,
   applicationName: site.name,
