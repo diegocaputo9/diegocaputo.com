@@ -10,7 +10,6 @@ import {
   DoubleSide,
   Float32BufferAttribute,
   Group,
-  InterleavedBufferAttribute,
   Line,
   LineBasicMaterial,
   LineDashedMaterial,
@@ -29,9 +28,6 @@ import {
   WebGLRenderer,
 } from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
-import { Line2 } from "three/examples/jsm/lines/Line2.js";
-import { LineGeometry } from "three/examples/jsm/lines/LineGeometry.js";
-import { LineMaterial } from "three/examples/jsm/lines/LineMaterial.js";
 import { ImprovedNoise } from "three/examples/jsm/math/ImprovedNoise.js";
 
 export type Mode = "relief" | "elevation" | "points";
@@ -405,31 +401,23 @@ export function createTerrain(canvas: HTMLCanvasElement, opts: Opts): TerrainHan
       arc.push(run);
     }
   }
-  // a fat line (screen-space width), so the plan reads clearly and the colour
-  // change is easy to see
-  const pathGeo = new LineGeometry();
-  pathGeo.setPositions(dense.flatMap((v) => [v.x, v.y, v.z]));
-  pathGeo.setColors(new Array(dense.length * 3).fill(0.5));
-  const pathMat = new LineMaterial({ linewidth: 2.6, vertexColors: true, transparent: true, opacity: 0.75 });
-  const pathLine = new Line2(pathGeo, pathMat);
-  pathLine.raycast = () => {}; // decoration: never picked by the hover ray
-  flight.add(pathLine);
+  const pathGeo = new BufferGeometry().setFromPoints(dense);
+  pathGeo.setAttribute("color", new Float32BufferAttribute(new Float32Array(dense.length * 3), 3));
+  const pathMat = new LineBasicMaterial({ transparent: true, opacity: 0.7, vertexColors: true });
+  flight.add(new Line(pathGeo, pathMat));
   let markIdx = 0; // dense index of the point the guide dot sits on
   let spreadFrom = -1; // arc length where the accent started, -1 until lit
   let spreadR = 0; // how far it has spread
   let spreadT = 0; // when it started (ms)
   const grey = new Color(), acc = new Color(), mix = new Color();
   const colorPath = () => {
-    // segment j runs from point j to j + 1: rgb of its start, then of its end
-    const attr = pathGeo.getAttribute("instanceColorStart") as InterleavedBufferAttribute;
-    const a = attr.data.array as Float32Array;
+    const col = pathGeo.getAttribute("color") as Float32BufferAttribute;
     for (let j = 0; j < dense.length; j++) {
-      const s = spreadFrom < 0 ? 0 : Math.min(1, Math.max(0, (spreadR - Math.abs(arc[j] - spreadFrom)) / 1.2));
+      const s = spreadFrom < 0 ? 0 : Math.min(1, Math.max(0, (spreadR - Math.abs(arc[j] - spreadFrom)) / 1.5));
       mix.copy(grey).lerp(acc, s);
-      if (j < dense.length - 1) a.set([mix.r, mix.g, mix.b], j * 6);
-      if (j > 0) a.set([mix.r, mix.g, mix.b], (j - 1) * 6 + 3);
+      col.setXYZ(j, mix.r, mix.g, mix.b);
     }
-    attr.data.needsUpdate = true;
+    col.needsUpdate = true;
   };
 
   const seg: { a: Vector3; b: Vector3; len: number; start: number }[] = [];
@@ -532,7 +520,7 @@ export function createTerrain(canvas: HTMLCanvasElement, opts: Opts): TerrainHan
     uniforms.uMinor.value.set(theme.minor);
     uniforms.uMajor.value.set(theme.major);
     uniforms.uAccent.value.set(theme.accent);
-    grey.set(theme.ink).lerp(new Color(theme.low), 0.6);
+    grey.set(theme.ink).lerp(new Color(theme.low), 0.45);
     acc.set(theme.accent);
     colorPath();
     shotMat.color.set(theme.accent);
@@ -644,7 +632,6 @@ export function createTerrain(canvas: HTMLCanvasElement, opts: Opts): TerrainHan
     const h = canvas.clientHeight;
     if (!w || !h) return;
     renderer.setSize(w, h, false);
-    pathMat.resolution.set(w, h);
     camera.aspect = w / h;
     // keep the whole tile in frame on tall (phone) layouts
     camera.fov = w / h < 1.1 ? 38 : 30;

@@ -30,7 +30,6 @@ export function SpeakingPhotos() {
             <button
               type="button"
               data-open={i}
-              data-dot-hover-box
               aria-haspopup="dialog"
               aria-label={`Open photo: ${p.title}`}
               className="group relative flex h-full w-full cursor-zoom-in flex-col justify-start text-left"
@@ -48,7 +47,6 @@ export function SpeakingPhotos() {
                   />
                 </span>
                 <span
-                  data-dot-hover
                   data-dot="square"
                   className="absolute right-4 top-4 grid h-8 w-8 place-items-center rounded-ctl bg-black/45 text-white opacity-0 backdrop-blur-md transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100 [&.guide-on]:opacity-100">
                   <ArrowsOut size={14} weight="bold" />

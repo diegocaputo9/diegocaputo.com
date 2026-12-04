@@ -1066,7 +1066,6 @@ p, li, figcaption, dd {
   background: color-mix(in oklab, var(--accent) var(--fill, 100%), transparent);
   box-shadow:
     inset 0 0 0 var(--ring-w, 1.5px) color-mix(in oklab, var(--accent) var(--ring, 0%), transparent),
-    var(--halo, 0 0 0 0 transparent),
     0 0 14px color-mix(in oklab, var(--accent) 35%, transparent);
 }
 .guide-tint { transition: color 0.5s ease; }

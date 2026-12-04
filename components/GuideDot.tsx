@@ -307,7 +307,7 @@ export function GuideDot() {
     // link. Only elements already in view are measured, a few dozen rects per
     // visit, so it costs about as much as scrolling. Any input sends it home.
     type Act = "read" | "nudge" | "orbit" | "trace";
-    type Visit = { el: HTMLElement; act: Act; kind: Kind; t0: number; side: number; hit?: boolean; stop?: Stop };
+    type Visit = { el: HTMLElement; act: Act; kind: Kind; t0: number; side: number; dx: number; dy: number; hit?: boolean; stop?: Stop };
     let playing = false;
     let playStart = 0;
     let visit: Visit | null = null;
@@ -328,6 +328,28 @@ export function GuideDot() {
       if (g && g.contains(el)) set.add(g);
       set.forEach((h) => h.classList.add("guide-hover"));
       hovered = [...set];
+    };
+    // is the spot beside rect b (towards x, y) free of text, images and controls?
+    const clear = (b: DOMRect, x: number, y: number) => {
+      const cx = b.left + b.width / 2, cy = b.top + b.height / 2;
+      const gap = x ? 22 : 16;
+      const pts = x
+        ? [[x < 0 ? b.left - gap : b.right + gap, cy]].flatMap(([X, Y]) => [[X, Y], [X - 6 * x, Y], [X + 6 * x, Y]])
+        : [[cx, y < 0 ? b.top - gap : b.bottom + gap]].flatMap(([X, Y]) => [[X, Y], [X - 8, Y], [X + 8, Y], [X, Y - 6 * y]]);
+      return pts.every(([X, Y]) => {
+        if (X < 8 || Y < 8 || X > window.innerWidth - 8 || Y > window.innerHeight - 8) return false;
+        const hit = document.elementFromPoint(X, Y);
+        if (!hit || hit === document.body || hit === document.documentElement) return true;
+        if (hit.closest("a, button, img, svg, video, canvas, input, label")) return false;
+        // a text node of its own under the point?
+        for (const n of hit.childNodes) {
+          if (n.nodeType !== 3 || !n.textContent?.trim()) continue;
+          const r = document.createRange();
+          r.selectNodeContents(n);
+          for (const q of r.getClientRects()) if (X >= q.left - 4 && X <= q.right + 4 && Y >= q.top - 4 && Y <= q.bottom + 4) return false;
+        }
+        return true;
+      });
     };
     const HOVERS = "main .group, main .btn, main .bracket, main .thermal-marker, main [class*='hover:']";
     const pickVisit = (now: number): Visit | null => {
@@ -367,7 +389,13 @@ export function GuideDot() {
       lastVisited = p.el;
       const b = p.el.getBoundingClientRect();
       const nx = px.x, cx = (b.left + b.width / 2 - host.getBoundingClientRect().left) / zoomScale(document.body);
-      return { el: p.el, act: p.act, kind: p.kind, stop: p.stop, t0: now, side: nx < cx ? -1 : 1 };
+      const side = nx < cx ? -1 : 1;
+      // which side to sit on: the first one with nothing readable there, so
+      // the dot never parks on the text next to a chip or button. Small things
+      // are tried from above and below first, then the near side, then the far one.
+      const sides: [number, number][] = p.act === "read" ? [[side, 0]] : [[0, -1], [0, 1], [side, 0], [-side, 0]];
+      const [dx, dy] = sides.find(([x, y]) => clear(b, x, y)) ?? sides[0];
+      return { el: p.el, act: p.act, kind: p.kind, stop: p.stop, t0: now, side, dx, dy };
     };
     const breath = (now: number, k = 1) => DOT * (1 + 0.14 * k * Math.sin(now / 420));
     const at = (x: number, y: number, d: number): Shape => ({ x, y, w: d, h: d, r: d / 2, fill: 1, op: 1 });
@@ -381,9 +409,9 @@ export function GuideDot() {
         const v = visit;
         const b = v.el.getBoundingClientRect();
         const bx = (b.left - o.left) / z, by = (b.top - o.top) / z, bw = b.width / z, bh = b.height / z;
-        // creep up beside it (left or right, whichever side it came from)
-        const peekX = v.side < 0 ? bx - 22 : bx + bw + 22;
-        const peekY = v.act === "read" ? by + bh * 0.55 : by + bh / 2;
+        // creep up beside it, on the side picked as free (left, right, above or below)
+        const peekX = v.dx < 0 ? bx - 22 : v.dx > 0 ? bx + bw + 22 : bx + bw / 2;
+        const peekY = v.act === "read" ? by + bh * 0.55 : v.dy < 0 ? by - 16 : v.dy > 0 ? by + bh + 16 : by + bh / 2;
         const e = now - v.t0;
         const APPROACH = 1500, LOOK = 900;
         const done = () => {
@@ -422,24 +450,28 @@ export function GuideDot() {
           }
           case "nudge": {
             // a little run-up, a bump (the element gives), a proud hop back
-            const contactX = v.side < 0 ? bx - 4 : bx + bw + 4;
-            if (a < 260) return { s: at(peekX - v.side * 8, peekY, DOT * 0.9), stop: null, docked: false };
+            const contactX = v.dx < 0 ? bx - 4 : v.dx > 0 ? bx + bw + 4 : peekX;
+            const contactY = v.dy < 0 ? by - 4 : v.dy > 0 ? by + bh + 4 : peekY;
+            if (a < 260) return { s: at(peekX + v.dx * 8, peekY + v.dy * 8, DOT * 0.9), stop: null, docked: false };
             if (a < 420) {
               if (!v.hit) {
                 v.hit = true;
                 v.el.animate(
-                  [{ transform: "translate(0,0)" }, { transform: `translate(${-v.side * 5}px, 0) rotate(${-v.side * 2}deg)` }, { transform: "translate(0,0)" }],
+                  [{ transform: "translate(0,0)" }, { transform: `translate(${-v.dx * 5}px, ${-v.dy * 3}px) rotate(${-(v.dx || v.side) * 2}deg)` }, { transform: "translate(0,0)" }],
                   { duration: 520, easing: "cubic-bezier(0.34, 1.56, 0.64, 1)", composite: "add" },
                 );
                 v.el.dispatchEvent(new CustomEvent("guide-poke"));
                 if (v.el.hasAttribute("data-dot-light")) light(v.el);
               }
-              return { s: at(contactX, peekY, DOT * 0.85), stop: null, docked: false };
+              return { s: at(contactX, contactY, DOT * 0.85), stop: null, docked: false };
             }
-            if (a < 1100) return { s: at(peekX + v.side * 10, peekY - 16 * Math.sin(((a - 420) / 680) * Math.PI), breath(now)), stop: null, docked: false };
+            // the proud hop back goes away from the element, never across it
+            const hop = 16 * Math.sin(((a - 420) / 680) * Math.PI);
+            const backX = peekX + v.dx * 10, backY = peekY + v.dy * 10;
+            if (a < 1100) return { s: at(backX + (v.dy ? v.side * hop * 0.5 : 0), v.dy ? backY + v.dy * hop * 0.4 : backY - hop, breath(now)), stop: null, docked: false };
             if (v.kind === "square" && a < 2300) return { s: measure(v.el, "square"), stop: null, docked: false };
             done();
-            return { s: at(peekX + v.side * 10, peekY, breath(now)), stop: null, docked: false };
+            return { s: at(backX, backY, breath(now)), stop: null, docked: false };
           }
           case "orbit": {
             // once and a bit round the photo, hugging its frame
@@ -597,8 +629,6 @@ export function GuideDot() {
       node.style.setProperty("--fill", `${Math.round(f * 100)}%`);
       node.style.setProperty("--ring", `${Math.round((1 - f) * 100)}%`);
       node.style.setProperty("--ring-w", follow ? "4px" : square ? "2.5px" : "1.5px");
-      // over the busy thermal photo the ring gets a dark outline so it never gets lost
-      node.style.setProperty("--halo", follow ? "0 0 0 1.5px rgb(0 0 0 / 0.5)" : "0 0 0 0 transparent");
       const moving =
         follow ||
         Math.abs(px.v) + Math.abs(py.v) + Math.abs(sw.v) + Math.abs(sh.v) + Math.abs(sf.v) + Math.abs(so.v) > 0.3 ||
