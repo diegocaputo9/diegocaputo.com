@@ -50,6 +50,8 @@ const LEAVE = 0.03; // a stop is let go, whatever else, before it leaves the top
 const VIEW_TOP = 0.06; // the dot never waits outside this band of the screen
 const VIEW_BOTTOM = 0.86;
 const DOCK = 26; // px from its stop at which the dot starts taking the stop's shape
+const IDLE = 15000; // ms with no scrolling, keys, clicks or pointer movement before the dot plays
+const PLAY_FOR = 120000; // ...and it settles back after this long, so an open tab stays quiet
 
 function step(p: { v: number; x: number }, to: number, k: number, c: number, dt: number) {
   p.v += (k * (to - p.x) - c * p.v) * dt;
@@ -234,7 +236,13 @@ export function GuideDot() {
 
     // where the dot should be now, and whether it has docked on its stop
     const target = (now: number): { s: Shape; stop: Stop | null; docked: boolean; waiting?: boolean } | null => {
-      if (hover) return { s: measure(hover, "square"), stop: null, docked: false };
+      if (playing) return play(now);
+      if (hover) {
+        // the photo's square has scrolled off: carry on along the route
+        const b = hover.getBoundingClientRect();
+        if (b.top > window.innerHeight * VIEW_TOP && b.bottom < window.innerHeight * VIEW_BOTTOM)
+          return { s: measure(hover, "square"), stop: null, docked: false };
+      }
       const stop = active(now);
       if (!stop) return null;
       const z = zoomScale(document.body);
@@ -254,6 +262,90 @@ export function GuideDot() {
         dockedAt = now;
       }
       return { s: near ? m : dotAt(m.x, m.y), stop, docked: near };
+    };
+
+    // Idle play. After IDLE ms with nobody touching the page the dot leaves
+    // its stop and drifts around the screen on a slow looping current, now
+    // and then flying to something on screen (a title, a link, a photo, a
+    // stop) and tracing it: a ring round a button, a line under a title, a
+    // frame round a picture. Only elements already in view are measured, a
+    // few dozen rects once per visit, so it costs about as much as scrolling.
+    // Any input sends it straight back to its stop.
+    let playing = false;
+    let playStart = 0;
+    let visit: { el: HTMLElement; kind: Kind; until: number; stop?: Stop } | null = null;
+    let nextVisit = 0;
+    let lastVisited: HTMLElement | null = null;
+    const pickVisit = (now: number) => {
+      const vw = window.innerWidth, vh = window.innerHeight;
+      const seen = new Set<HTMLElement>();
+      const pool: { el: HTMLElement; kind: Kind; stop?: Stop }[] = [];
+      const inView = (el: HTMLElement) => {
+        const b = el.getBoundingClientRect();
+        return b.width > 4 && b.height > 4 && b.top > vh * 0.08 && b.bottom < vh * 0.92 && b.left > 0 && b.right < vw;
+      };
+      for (const s of route)
+        if (s.kind !== "tint" && !seen.has(s.el) && inView(s.el)) {
+          seen.add(s.el);
+          pool.push({ el: s.el, kind: s.kind, stop: s });
+        }
+      document.querySelectorAll<HTMLElement>("main h2, main h3, main a, main button, main img, main video, main canvas").forEach((el) => {
+        if (seen.has(el) || pool.length > 40 || !inView(el)) return;
+        seen.add(el);
+        const b = el.getBoundingClientRect();
+        const tag = el.tagName;
+        const kind: Kind = tag === "H2" || tag === "H3" ? "underline" : b.width > vw * 0.7 ? "rule" : "ring";
+        pool.push({ el, kind });
+      });
+      const options = pool.filter((p) => p.el !== lastVisited);
+      if (!options.length) return null;
+      const p = options[Math.floor(Math.random() * options.length)];
+      lastVisited = p.el;
+      return { ...p, until: now + 1700 + Math.random() * 900 };
+    };
+    const play = (now: number): { s: Shape; stop: Stop | null; docked: boolean } => {
+      const z = zoomScale(document.body);
+      const o = host.getBoundingClientRect();
+      const W = window.innerWidth / z, H = window.innerHeight / z;
+      const L = -o.left / z, T = -o.top / z;
+      if (visit && now > visit.until) {
+        visit = null;
+        nextVisit = now + 2200 + Math.random() * 2200;
+      }
+      if (!visit && now > nextVisit) visit = pickVisit(now);
+      if (visit) {
+        const m = measure(visit.el, visit.kind);
+        const near = Math.hypot(m.x - px.x, m.y - py.x) < DOCK * 2;
+        if (near && (visit.stop?.kind === "tint" || visit.el.hasAttribute("data-dot-light"))) light(visit.el);
+        return { s: near ? m : dotAt(m.x, m.y), stop: null, docked: false };
+      }
+      // the current: two slow, out-of-step loops, so the path never repeats
+      const t = (now - playStart) / 1000;
+      const x = L + W * (0.5 + 0.34 * Math.sin(t * 0.47) * Math.cos(t * 0.19) + 0.08 * Math.sin(t * 1.3));
+      const y = T + H * (0.5 + 0.28 * Math.sin(t * 0.61 + 1.1) + 0.07 * Math.cos(t * 1.7));
+      return { s: dotAt(x, y), stop: null, docked: false };
+    };
+    let idleTimer = 0;
+    const startPlay = () => {
+      if (document.hidden) return;
+      playing = true;
+      playStart = performance.now();
+      nextVisit = playStart + 2500;
+      visit = null;
+      dockedOn = null;
+      wake();
+    };
+    // any input: back to the stop, and play again after IDLE more ms
+    // (rearm false: playtime is over, rest until someone comes back)
+    const active_ = (rearm: unknown = true) => {
+      clearTimeout(idleTimer);
+      if (playing) {
+        playing = false;
+        visit = null;
+        dockedOn = null;
+        wake();
+      }
+      if (rearm !== false) idleTimer = window.setTimeout(startPlay, IDLE);
     };
 
     // a tint stop the dot has touched stays accent
@@ -328,7 +420,9 @@ export function GuideDot() {
         follow ||
         Math.abs(px.v) + Math.abs(py.v) + Math.abs(sw.v) + Math.abs(sh.v) + Math.abs(sf.v) + Math.abs(so.v) > 0.3 ||
         (t && Math.hypot(t.s.x - px.x, t.s.y - py.x) > 0.3) ||
-        (!hover && pending());
+        (!hover && pending()) ||
+        playing;
+      if (playing && now - playStart > PLAY_FOR) active_(false);
       raf = moving ? requestAnimationFrame(tick) : 0;
     };
 
@@ -363,6 +457,10 @@ export function GuideDot() {
     if (process.env.NODE_ENV !== "production")
       (window as unknown as { __guide: unknown }).__guide = () => ({ cur, want: wanted(), route, here, T: () => { const z = zoomScale(document.body); const vh = window.innerHeight / z; return { z, vh, T: handovers(route, vh, (document.documentElement.scrollHeight - window.innerHeight - window.scrollY - host.getBoundingClientRect().top) / z) }; } });
     window.addEventListener("scroll", wake, { passive: true });
+    const inputs = ["scroll", "wheel", "keydown", "pointerdown", "pointermove", "touchstart"] as const;
+    inputs.forEach((e) => window.addEventListener(e, active_ as EventListener, { passive: true }));
+    document.addEventListener("visibilitychange", active_ as EventListener);
+    active_();
     window.addEventListener("resize", rebuild);
     document.addEventListener("pointerover", over, { passive: true });
     const ro = new ResizeObserver(rebuild);
@@ -375,6 +473,9 @@ export function GuideDot() {
       lit.forEach((el) => el.classList.remove("guide-lit"));
       here?.classList.remove("guide-on");
       window.removeEventListener("scroll", wake);
+      inputs.forEach((e) => window.removeEventListener(e, active_ as EventListener));
+      document.removeEventListener("visibilitychange", active_ as EventListener);
+      clearTimeout(idleTimer);
       window.removeEventListener("resize", rebuild);
       document.removeEventListener("pointerover", over);
       ro.disconnect();
