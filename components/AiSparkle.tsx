@@ -31,6 +31,9 @@ export function AiSparkle() {
       ref={ref}
       aria-hidden
       data-dot="tint"
+      data-dot-enter="0.64"
+      data-dot-gate="0.3"
+      data-dot-dwell="1000"
       className={`ai-spark guide-tint relative inline-grid h-[18px] w-[18px] place-items-center text-ink-3 ${on ? "ai-spark-on" : ""}`}
     >
       <Sparkle size={18} weight="fill" className="ai-spark-main" />

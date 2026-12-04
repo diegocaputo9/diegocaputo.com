@@ -45,7 +45,8 @@ export function Hero() {
               <span
                 aria-hidden
                 data-dot="cap"
-                data-dot-gate="0.5"
+                data-dot-scroll="0.08"
+                data-dot-dwell="1000"
                 className="mt-[10px] h-px w-9 shrink-0 bg-ink-3/70"
               />
               <span>
@@ -83,7 +84,7 @@ export function Hero() {
                     size={17}
                     className="text-ink-3 transition-colors group-hover:text-accent"
                   />
-                  <span data-dot="underline" className="underline decoration-ink-3/40 decoration-1 underline-offset-[5px] transition-colors group-hover:decoration-accent">
+                  <span data-dot="underline" data-dot-gate="0.33" data-dot-dwell="900" className="underline decoration-ink-3/40 decoration-1 underline-offset-[5px] transition-colors group-hover:decoration-accent">
                     Résumé
                   </span>
                 </a>

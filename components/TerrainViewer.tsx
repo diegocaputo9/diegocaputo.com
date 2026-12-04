@@ -86,7 +86,7 @@ export function TerrainViewer({ wide = false }: { wide?: boolean }) {
     >
       <div className={wide ? "night-band relative aspect-[4/3] sm:aspect-auto sm:h-[clamp(300px,calc(calc(100*var(--dvh))-400px),460px)]" : "relative aspect-[4/3]"}>
         {/* invisible spot the guide dot lands on: the start of the flight plan */}
-        <span ref={marker} aria-hidden data-dot="tint" className="pointer-events-none absolute left-1/2 top-1/2 h-1 w-1" />
+        <span ref={marker} aria-hidden data-dot="tint" data-dot-gate="0.35" className="pointer-events-none absolute left-1/2 top-1/2 h-1 w-1" />
         <canvas
           ref={canvas}
           role="img"

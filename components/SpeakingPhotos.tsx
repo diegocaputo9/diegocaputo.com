@@ -49,7 +49,7 @@ export function SpeakingPhotos() {
                 </span>
                 <span
                   data-dot-hover
-                  data-dot={i === 0 ? "square" : undefined}
+                  data-dot="square"
                   className="absolute right-4 top-4 grid h-8 w-8 place-items-center rounded-ctl bg-black/45 text-white opacity-0 backdrop-blur-md transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100 [&.guide-on]:opacity-100">
                   <ArrowsOut size={14} weight="bold" />
                 </span>

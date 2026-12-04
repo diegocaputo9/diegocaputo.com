@@ -14,7 +14,9 @@ import { zoomScale } from "./zoomScale";
 // Off for reduced motion; never takes clicks; aria-hidden.
 //
 // Per stop: data-dot-enter="0.6" (take over once at 60% of the screen),
-// data-dot-gate="0.5" (let go at 50%), data-dot-light (turn accent and stay).
+// data-dot-gate="0.5" (let go at 50%), data-dot-scroll="0.1" (let go after
+// scrolling a tenth of a screen), data-dot-dwell="1000" (stay lit at least 1 s),
+// data-dot-light (turn accent and stay).
 //
 // Kinds:
 //   period    the full stop after a section title
@@ -33,7 +35,9 @@ type Kind = "period" | "cap" | "ring" | "square" | "spot" | "vline" | "rule" | "
 type Shape = { x: number; y: number; w: number; h: number; r: number; fill: number; op: number };
 // enter: the stop takes over once its y rises to this fraction of the screen
 // gate: the stop lets go once its y rises to this fraction (instead of GATE)
-type Stop = { el: HTMLElement; kind: Kind; y: number; enter?: number; gate?: number };
+// scroll: the stop lets go after this much scrolling (fraction of the screen)
+// dwell: ms the stop stays lit at least (instead of DWELL)
+type Stop = { el: HTMLElement; kind: Kind; y: number; enter?: number; gate?: number; scroll?: number; dwell?: number };
 
 const DOT = 10;
 const GATE = 0.44; // a stop counts as read once it scrolls above this line (just above the middle)
@@ -82,7 +86,15 @@ function buildRoute(host: HTMLElement): Stop[] {
     const h = b.height / z;
     const y = kind === "vline" ? top + Math.min(h / 2, 160) : kind === "rule" ? top + h : top + h / 2;
     const lights = kind === "tint" || el.hasAttribute("data-dot-light");
-    stops.push({ el, kind, y, enter: num(el.dataset.dotEnter) ?? (lights ? LIGHT_ENTER : undefined), gate: num(el.dataset.dotGate) });
+    stops.push({
+      el,
+      kind,
+      y,
+      enter: num(el.dataset.dotEnter) ?? (lights ? LIGHT_ENTER : undefined),
+      gate: num(el.dataset.dotGate),
+      scroll: num(el.dataset.dotScroll),
+      dwell: num(el.dataset.dotDwell),
+    });
   });
   stops.sort((a, b) => a.y - b.y);
   // stops side by side (Education, Honors) still get visited one after the other
@@ -96,10 +108,18 @@ function buildRoute(host: HTMLElement): Stop[] {
 // the screen, and squeezing the last stops into the scrolling that is left.
 function handovers(route: Stop[], vh: number, maxP: number): number[] {
   const n = route.length;
-  const T = route.map((s) => s.y - (s.gate ?? GATE) * vh);
-  for (let i = 1; i < n; i++) if (route[i].enter !== undefined) T[i - 1] = route[i].y - route[i].enter! * vh;
+  const T = route.map((s) => (s.scroll !== undefined ? s.scroll * vh : s.y - (s.gate ?? GATE) * vh));
+  const set = route.map((s) => s.scroll !== undefined || s.gate !== undefined);
+  for (let i = 1; i < n; i++)
+    if (route[i].enter !== undefined) {
+      const e = route[i].y - route[i].enter! * vh;
+      // a stop's own gate still holds if it comes first
+      T[i - 1] = route[i - 1].gate !== undefined ? Math.min(T[i - 1], e) : e;
+      set[i - 1] = true;
+    }
   T[0] = Math.max(T[0], vh * 0.04);
-  for (let i = 1; i < n; i++) T[i] = Math.max(T[i], T[i - 1] + BAND * vh);
+  // authored handovers are kept as written; the rest get at least a band each
+  for (let i = 1; i < n; i++) if (!set[i]) T[i] = Math.max(T[i], T[i - 1] + BAND * vh);
   for (let i = 0; i < n; i++) T[i] = Math.min(T[i], route[i].y - LEAVE * vh);
   T[n - 1] = Infinity;
   for (let i = n - 2; i >= 0; i--) T[i] = Math.min(T[i], i === n - 2 ? maxP - vh * 0.03 : T[i + 1] - END_BAND * vh);
@@ -206,7 +226,7 @@ export function GuideDot() {
         const z = zoomScale(document.body);
         const o = host.getBoundingClientRect();
         const gone = s.y < (window.innerHeight * LEAVE - o.top) / z;
-        if (gone || (dockedOn === s && now - dockedAt >= (want - cur > 1 ? DWELL_FAST : DWELL))) cur++;
+        if (gone || (dockedOn === s && now - dockedAt >= (want - cur > 1 ? DWELL_FAST : (s.dwell ?? DWELL)))) cur++;
       }
       return route[cur];
     };

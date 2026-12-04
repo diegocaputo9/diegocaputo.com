@@ -632,13 +632,20 @@ export function createTerrain(canvas: HTMLCanvasElement, opts: Opts): TerrainHan
     controls.update(dt);
     updateHover();
     if (opts.marker && flight.visible) {
-      // the first point of the flight path that is inside the frame (the
-      // start can sit outside it on narrow screens), kept off the very edge
-      let m = pathMark.copy(path[0]).project(camera);
-      for (let i = 0; i < path.length && (Math.abs(m.x) > 0.85 || Math.abs(m.y) > 0.85); i += 4)
-        m = pathMark.copy(path[i]).project(camera);
-      opts.marker.style.left = `${(Math.max(-0.9, Math.min(0.9, m.x)) * 0.5 + 0.5) * 100}%`;
-      opts.marker.style.top = `${(Math.max(-0.9, Math.min(0.9, -m.y)) * 0.5 + 0.5) * 100}%`;
+      // the flight-path point nearest the middle of the frame, so the guide
+      // dot lands on the model itself rather than near its top edge
+      let bx = 0, by = 0, best = Infinity;
+      for (let i = 0; i < path.length; i += 4) {
+        const m = pathMark.copy(path[i]).project(camera);
+        const d = m.x * m.x + m.y * m.y;
+        if (d < best) {
+          best = d;
+          bx = m.x;
+          by = m.y;
+        }
+      }
+      opts.marker.style.left = `${(Math.max(-0.9, Math.min(0.9, bx)) * 0.5 + 0.5) * 100}%`;
+      opts.marker.style.top = `${(Math.max(-0.9, Math.min(0.9, -by)) * 0.5 + 0.5) * 100}%`;
     }
     renderer.render(scene, camera);
   };
