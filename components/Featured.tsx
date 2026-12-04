@@ -17,7 +17,8 @@ export function Featured({ title = "Selected work", phoneCompact, asH1, intro }:
       {/* drafting rule: draws across as the section scrolls in */}
       <div aria-hidden className="sheet-rule mb-8 md:mb-10" />
       <Reveal>
-        <H className="text-4xl font-semibold tracking-[-0.03em] text-ink md:text-5xl">{title}</H>
+        {/* guide dot: holds on this title a little longer than the default band */}
+        <H data-dot-gate="0.385" data-dot-dwell="750" className="text-4xl font-semibold tracking-[-0.03em] text-ink md:text-5xl">{title}</H>
         {intro && <p className="mt-5 max-w-[62ch] text-lg leading-relaxed text-ink-2">{intro}</p>}
       </Reveal>
 

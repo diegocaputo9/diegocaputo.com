@@ -23,7 +23,19 @@ export function AiSparkle() {
       { rootMargin: "0px 0px -10% 0px" },
     );
     io.observe(el);
-    return () => io.disconnect();
+    // the guide dot leaving (or poking it while it plays) sets off a fresh turn
+    const kick = () => {
+      el.classList.remove("ai-spark-on");
+      void el.offsetWidth;
+      el.classList.add("ai-spark-on");
+    };
+    el.addEventListener("guide-leave", kick);
+    el.addEventListener("guide-poke", kick);
+    return () => {
+      io.disconnect();
+      el.removeEventListener("guide-leave", kick);
+      el.removeEventListener("guide-poke", kick);
+    };
   }, []);
 
   return (

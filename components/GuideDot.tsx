@@ -49,6 +49,7 @@ const DWELL_FAST = 320; // ...shortened while the dot is two or more stops behin
 const LEAVE = 0.03; // a stop is let go, whatever else, before it leaves the top of the screen
 const VIEW_TOP = 0.06; // the dot never waits outside this band of the screen
 const VIEW_BOTTOM = 0.86;
+const SEEN = 0.96; // a waiting dot is pulled onto its stop as soon as the stop shows above this line
 const DOCK = 26; // px from its stop at which the dot starts taking the stop's shape
 const IDLE = 15000; // ms with no scrolling, keys, clicks or pointer movement before the dot plays
 const PLAY_FOR = 120000; // ...and it settles back after this long, so an open tab stays quiet
@@ -219,6 +220,8 @@ export function GuideDot() {
     // a fling) skips straight there. Going back up it follows at once.
     let cur = -1;
     let dockedAt = 0;
+    let wasWaiting = false;
+    let magnetUntil = 0;
     const active = (now: number): Stop | null => {
       if (!route.length) return null;
       const want = wanted();
@@ -250,10 +253,18 @@ export function GuideDot() {
       const top = (window.innerHeight * VIEW_TOP - o.top) / z;
       const bottom = (window.innerHeight * VIEW_BOTTOM - o.top) / z;
       const m = measure(stop.el, stop.kind);
+      const seen = (window.innerHeight * SEEN - o.top) / z;
       // the next stop is still off screen: wait at the edge as a plain dot
-      if (m.y - m.h / 2 > bottom || m.y + m.h / 2 < top) {
+      if (m.y > seen || m.y + m.h / 2 < top) {
         dockedOn = null;
+        wasWaiting = true;
         return { s: dotAt(m.x, clamp(m.y, top, bottom)), stop, docked: false, waiting: true };
+      }
+      // it just came into view: a magnet snaps the dot onto it, wherever the
+      // scrolling stopped (big gaps such as Lab standard work -> Research)
+      if (wasWaiting) {
+        wasWaiting = false;
+        magnetUntil = now + 650;
       }
       // once docked it stays docked (the elastic overshoot must not undo the shape)
       const near = dockedOn === stop || Math.hypot(m.x - px.x, m.y - py.x) < DOCK;
@@ -264,72 +275,156 @@ export function GuideDot() {
       return { s: near ? m : dotAt(m.x, m.y), stop, docked: near };
     };
 
-    // Idle play. After IDLE ms with nobody touching the page the dot leaves
-    // its stop and drifts around the screen on a slow looping current, now
-    // and then flying to something on screen (a title, a link, a photo, a
-    // stop) and tracing it: a ring round a button, a line under a title, a
-    // frame round a picture. Only elements already in view are measured, a
-    // few dozen rects once per visit, so it costs about as much as scrolling.
-    // Any input sends it straight back to its stop.
+    // Idle play. After IDLE ms with nobody touching the page the dot wakes up
+    // like something curious. It wanders on a slow current that speeds up and
+    // stops, breathing as it goes; now and then it picks something on screen,
+    // creeps up beside it, stops to look, then deals with it: reads a title
+    // word by word and underlines it, nudges a button (which gives a little),
+    // pokes the AI star (it spins), opens the box, circles a photo, rings a
+    // link. Only elements already in view are measured, a few dozen rects per
+    // visit, so it costs about as much as scrolling. Any input sends it home.
+    type Act = "read" | "nudge" | "orbit" | "trace";
+    type Visit = { el: HTMLElement; act: Act; kind: Kind; t0: number; side: number; hit?: boolean; stop?: Stop };
     let playing = false;
     let playStart = 0;
-    let visit: { el: HTMLElement; kind: Kind; until: number; stop?: Stop } | null = null;
+    let visit: Visit | null = null;
     let nextVisit = 0;
     let lastVisited: HTMLElement | null = null;
-    const pickVisit = (now: number) => {
+    let drift = 0; // the current's own clock: it runs at a changing pace
+    let driftLast = 0;
+    const pickVisit = (now: number): Visit | null => {
       const vw = window.innerWidth, vh = window.innerHeight;
       const seen = new Set<HTMLElement>();
-      const pool: { el: HTMLElement; kind: Kind; stop?: Stop }[] = [];
+      const pool: { el: HTMLElement; act: Act; kind: Kind; w: number; stop?: Stop }[] = [];
       const inView = (el: HTMLElement) => {
         const b = el.getBoundingClientRect();
-        return b.width > 4 && b.height > 4 && b.top > vh * 0.08 && b.bottom < vh * 0.92 && b.left > 0 && b.right < vw;
+        return b.width > 4 && b.height > 4 && b.top > vh * 0.1 && b.bottom < vh * 0.9 && b.left > 24 && b.right < vw - 24;
       };
-      for (const s of route)
-        if (s.kind !== "tint" && !seen.has(s.el) && inView(s.el)) {
-          seen.add(s.el);
-          pool.push({ el: s.el, kind: s.kind, stop: s });
-        }
-      document.querySelectorAll<HTMLElement>("main h2, main h3, main a, main button, main img, main video, main canvas").forEach((el) => {
-        if (seen.has(el) || pool.length > 40 || !inView(el)) return;
+      const add = (el: HTMLElement, act: Act, kind: Kind, w: number, stop?: Stop) => {
+        if (seen.has(el) || el === lastVisited || !inView(el)) return;
         seen.add(el);
+        pool.push({ el, act, kind, w, stop });
+      };
+      // favourites first: things that answer back
+      document.querySelectorAll<HTMLElement>(".ai-spark, [data-dot-light]").forEach((el) => add(el, "nudge", "square", 5));
+      document.querySelectorAll<HTMLElement>("main h2, main h3").forEach((el) => add(el, "read", "underline", 3));
+      document.querySelectorAll<HTMLElement>("main a, main button").forEach((el) => {
         const b = el.getBoundingClientRect();
-        const tag = el.tagName;
-        const kind: Kind = tag === "H2" || tag === "H3" ? "underline" : b.width > vw * 0.7 ? "rule" : "ring";
-        pool.push({ el, kind });
+        if (b.width < vw * 0.5 && b.height < 120) add(el, Math.random() < 0.6 ? "nudge" : "trace", "ring", 2);
       });
-      const options = pool.filter((p) => p.el !== lastVisited);
-      if (!options.length) return null;
-      const p = options[Math.floor(Math.random() * options.length)];
+      document.querySelectorAll<HTMLElement>("main img, main video, main canvas").forEach((el) => {
+        const b = el.getBoundingClientRect();
+        if (b.width > 120 && b.width < vw * 0.75) add(el, "orbit", "ring", 2);
+      });
+      for (const s of route) if (s.kind !== "tint" && pool.length < 48) add(s.el, "trace", s.kind, 1, s);
+      if (!pool.length) return null;
+      let r = Math.random() * pool.reduce((n, p) => n + p.w, 0);
+      const p = pool.find((q) => (r -= q.w) <= 0) ?? pool[0];
       lastVisited = p.el;
-      return { ...p, until: now + 1700 + Math.random() * 900 };
+      const b = p.el.getBoundingClientRect();
+      const nx = px.x, cx = (b.left + b.width / 2 - host.getBoundingClientRect().left) / zoomScale(document.body);
+      return { el: p.el, act: p.act, kind: p.kind, stop: p.stop, t0: now, side: nx < cx ? -1 : 1 };
     };
+    const breath = (now: number, k = 1) => DOT * (1 + 0.14 * k * Math.sin(now / 420));
+    const at = (x: number, y: number, d: number): Shape => ({ x, y, w: d, h: d, r: d / 2, fill: 1, op: 1 });
     const play = (now: number): { s: Shape; stop: Stop | null; docked: boolean } => {
       const z = zoomScale(document.body);
       const o = host.getBoundingClientRect();
       const W = window.innerWidth / z, H = window.innerHeight / z;
       const L = -o.left / z, T = -o.top / z;
-      if (visit && now > visit.until) {
-        visit = null;
-        nextVisit = now + 2200 + Math.random() * 2200;
-      }
       if (!visit && now > nextVisit) visit = pickVisit(now);
       if (visit) {
-        const m = measure(visit.el, visit.kind);
-        const near = Math.hypot(m.x - px.x, m.y - py.x) < DOCK * 2;
-        if (near && (visit.stop?.kind === "tint" || visit.el.hasAttribute("data-dot-light"))) light(visit.el);
-        return { s: near ? m : dotAt(m.x, m.y), stop: null, docked: false };
+        const v = visit;
+        const b = v.el.getBoundingClientRect();
+        const bx = (b.left - o.left) / z, by = (b.top - o.top) / z, bw = b.width / z, bh = b.height / z;
+        // creep up beside it (left or right, whichever side it came from)
+        const peekX = v.side < 0 ? bx - 22 : bx + bw + 22;
+        const peekY = v.act === "read" ? by + bh * 0.55 : by + bh / 2;
+        const e = now - v.t0;
+        const APPROACH = 1500, LOOK = 900;
+        const done = () => {
+          visit = null;
+          nextVisit = now + 1800 + Math.random() * 2400;
+        };
+        if (e < APPROACH) return { s: at(peekX, peekY, breath(now)), stop: null, docked: false };
+        if (e < APPROACH + LOOK) {
+          // stops and looks: tiny glances, a held breath
+          const g = Math.sin((e - APPROACH) / 120) * 3 * Math.sin(((e - APPROACH) / LOOK) * Math.PI);
+          return { s: at(peekX + g, peekY - Math.abs(g) * 0.5, DOT * 1.15), stop: null, docked: false };
+        }
+        const a = e - APPROACH - LOOK;
+        switch (v.act) {
+          case "read": {
+            // hop along the words, then lay a line under the whole title
+            const range = document.createRange();
+            range.selectNodeContents(v.el);
+            const first = range.getClientRects()[0] ?? b;
+            const x0 = (first.left - o.left) / z, fw = first.width / z, base = (first.bottom - o.top) / z + 3;
+            const RUN = Math.min(2200, 500 + fw * 4);
+            if (a < RUN) {
+              const p = a / RUN;
+              const words = Math.max(2, ((v.el.textContent ?? "").trim().match(/\s+/g)?.length ?? 0) + 1);
+              const hop = Math.abs(Math.sin(p * words * Math.PI)) * 12;
+              return { s: at(x0 + fw * p, base - 4 - hop, DOT * 0.8), stop: null, docked: false };
+            }
+            if (a > RUN + 1300) done();
+            return { s: measure(v.el, "underline"), stop: null, docked: false };
+          }
+          case "nudge": {
+            // a little run-up, a bump (the element gives), a proud hop back
+            const contactX = v.side < 0 ? bx - 4 : bx + bw + 4;
+            if (a < 260) return { s: at(peekX - v.side * 8, peekY, DOT * 0.9), stop: null, docked: false };
+            if (a < 420) {
+              if (!v.hit) {
+                v.hit = true;
+                v.el.animate(
+                  [{ transform: "translate(0,0)" }, { transform: `translate(${-v.side * 5}px, 0) rotate(${-v.side * 2}deg)` }, { transform: "translate(0,0)" }],
+                  { duration: 520, easing: "cubic-bezier(0.34, 1.56, 0.64, 1)", composite: "add" },
+                );
+                v.el.dispatchEvent(new CustomEvent("guide-poke"));
+                if (v.el.hasAttribute("data-dot-light")) light(v.el);
+              }
+              return { s: at(contactX, peekY, DOT * 0.85), stop: null, docked: false };
+            }
+            if (a < 1100) return { s: at(peekX + v.side * 10, peekY - 16 * Math.sin(((a - 420) / 680) * Math.PI), breath(now)), stop: null, docked: false };
+            if (v.kind === "square" && a < 2300) return { s: measure(v.el, "square"), stop: null, docked: false };
+            done();
+            return { s: at(peekX + v.side * 10, peekY, breath(now)), stop: null, docked: false };
+          }
+          case "orbit": {
+            // once and a bit round the photo, hugging its frame
+            const LAPS = 1.25, RUN = 2600;
+            if (a > RUN) done();
+            const ang = (v.side < 0 ? Math.PI : 0) - Math.min(1, a / RUN) * LAPS * Math.PI * 2 * v.side;
+            const rx = bw / 2 + 16, ry = Math.min(bh / 2 + 16, H * 0.4);
+            // a rounded-rectangle path: squash the circle towards the frame
+            const c = Math.cos(ang), sn = Math.sin(ang);
+            const k = 0.25;
+            const ex = Math.sign(c) * Math.pow(Math.abs(c), k), ey = Math.sign(sn) * Math.pow(Math.abs(sn), k);
+            return { s: at(bx + bw / 2 + rx * ex, by + bh / 2 + ry * ey, DOT * 0.9), stop: null, docked: false };
+          }
+          case "trace": {
+            if (a > 1600) done();
+            return { s: measure(v.el, v.kind), stop: null, docked: false };
+          }
+        }
       }
-      // the current: two slow, out-of-step loops, so the path never repeats
+      // the current: two slow, out-of-step loops, at a pace that comes and goes
       const t = (now - playStart) / 1000;
-      const x = L + W * (0.5 + 0.34 * Math.sin(t * 0.47) * Math.cos(t * 0.19) + 0.08 * Math.sin(t * 1.3));
-      const y = T + H * (0.5 + 0.28 * Math.sin(t * 0.61 + 1.1) + 0.07 * Math.cos(t * 1.7));
-      return { s: dotAt(x, y), stop: null, docked: false };
+      const pace = Math.max(0, Math.sin(t * 0.43)) * 0.9 + 0.1;
+      drift += pace * Math.min(0.05, Math.max(0, (now - driftLast) / 1000));
+      driftLast = now;
+      const d = drift;
+      const x = L + W * (0.5 + 0.34 * Math.sin(d * 0.47) * Math.cos(d * 0.19) + 0.08 * Math.sin(d * 1.3));
+      const y = T + H * (0.5 + 0.28 * Math.sin(d * 0.61 + 1.1) + 0.07 * Math.cos(d * 1.7));
+      return { s: at(x, y, breath(now, 1.3)), stop: null, docked: false };
     };
     let idleTimer = 0;
     const startPlay = () => {
       if (document.hidden) return;
       playing = true;
       playStart = performance.now();
+      driftLast = playStart;
       nextVisit = playStart + 2500;
       visit = null;
       dockedOn = null;
@@ -382,8 +477,9 @@ export function GuideDot() {
         }
         // position: slightly under-damped, so each jump lands with a soft
         // elastic settle; x a touch softer than y, so the travel curves
-        step(px, s.x, 95, 14, dt);
-        step(py, s.y, 120, 15.5, dt);
+        const magnet = now < magnetUntil;
+        step(px, s.x, magnet ? 260 : 95, magnet ? 21 : 14, dt);
+        step(py, s.y, magnet ? 320 : 120, magnet ? 23 : 15.5, dt);
         step(sw, s.w, 300, 26, dt);
         step(sh, s.h, 300, 26, dt);
         step(sr, s.r, 300, 30, dt);
@@ -396,6 +492,7 @@ export function GuideDot() {
         const on = t.docked ? t.stop!.el : null;
         if (on !== here) {
           here?.classList.remove("guide-on");
+          here?.dispatchEvent(new CustomEvent("guide-leave"));
           on?.classList.add("guide-on");
           here = on;
         }
