@@ -46,7 +46,7 @@ export function ResearchSnippet() {
 
       {/* Posters and reports: smaller than the papers; each opens its PDF in the in-page viewer */}
       <Reveal delay={0.06} className="mt-12 hidden sm:block min-[1360px]:-mx-[43px]">
-        <p className="text-[12px] font-medium uppercase tracking-[0.08em] text-ink-3">Posters &amp; reports</p>
+        <p data-dot="underline" data-dot-light className="guide-tint w-fit text-[12px] font-medium uppercase tracking-[0.08em] text-ink-3">Posters &amp; reports</p>
         <ul className="mt-4 grid gap-4 sm:grid-cols-3">
           {researchMaterials.map((m) => (
             <li key={m.href}>

@@ -43,7 +43,7 @@ export default function WorkPage() {
           title="Lean manufacturing and AI engineering projects"
           intro="Projects from my work at Auburn University: a lean learning lab for manufacturing training, Lean Six Sigma Green Belt programs in the United States, Germany and Spain, process diagnostics for rural manufacturers, and software I build with AI-assisted development, from a digital Heijunka and Kanban system to student organization tools."
         />
-        <Work phoneOrder={["Lean Six Sigma Green Belt programs", "ChapterCore"]} />
+        <Work phoneOrder={["International Lean Six Sigma Green Belt programs", "ChapterCore"]} />
         <BackHome fallback="/#work" />
       </main>
       <Footer />

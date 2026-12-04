@@ -68,7 +68,10 @@ export function Work({ phoneKeep, phoneOrder }: { phoneKeep?: string[]; phoneOrd
                         width={192}
                         height={192}
                         loading="lazy"
-                        className="pointer-events-none absolute -bottom-6 right-4 h-[72px] w-[72px] drop-shadow-[0_6px_16px_rgb(0_0_0/0.22)] transition-transform duration-500 ease-glide group-hover:-translate-y-1 group-hover:rotate-[-4deg] md:h-[84px] md:w-[84px]"
+                        data-dot="disc"
+                        data-dot-snap
+                        data-dot-dwell="1100"
+                        className="pointer-events-none absolute -bottom-6 right-4 h-[72px] w-[72px] drop-shadow-[0_6px_16px_rgb(0_0_0/0.22)] transition-transform duration-500 ease-glide group-hover:-translate-y-1 group-hover:rotate-[-4deg] md:h-[84px] md:w-[84px] [&.guide-on]:-translate-y-1 [&.guide-on]:rotate-[-4deg]"
                       />
                     )}
                     <figcaption className="mt-2 px-1 pr-24 text-[12px] leading-snug text-ink-3">
@@ -77,7 +80,7 @@ export function Work({ phoneKeep, phoneOrder }: { phoneKeep?: string[]; phoneOrd
                   </figure>
                 ) : p.photo ? (
                   <figure>
-                    <Gallery variant="hero" label={p.photo.caption} items={[p.photo, ...(p.photoMore ?? [])]} />
+                    <Gallery variant="hero" label={p.photo.caption} items={[p.photo, ...(p.photoMore ?? [])]} dotSweep={p.title === "ChapterCore"} />
                     <figcaption className="mt-2 px-1 text-[12px] leading-snug text-ink-3">
                       {p.photo.credit}
                     </figcaption>

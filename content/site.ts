@@ -199,7 +199,7 @@ export type Project = {
 
 export const projects: Project[] = [
   {
-    title: "Lean Six Sigma Green Belt programs",
+    title: "International Lean Six Sigma Green Belt programs",
     kind: "Program Director",
     year: "Ongoing",
     summary:

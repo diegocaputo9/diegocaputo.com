@@ -121,10 +121,10 @@ export function Outside() {
         <Reveal>
           <h3 className="text-2xl font-semibold tracking-tight text-ink">{c.title}</h3>
           <p className="mt-3 text-[15px] leading-relaxed text-ink-2">{c.text}</p>
-          <ul className="mt-6 space-y-3">
+          <ul data-dot="sweep" data-dot-sweep="light" className="mt-6 space-y-3">
             {c.roles.map((r) => (
               <li key={r.title} className="flex gap-3">
-                <span aria-hidden className="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
+                <span aria-hidden data-dot-item className="guide-tint guide-rm-accent mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full bg-current text-ink-3" />
                 <p className="text-[14px] leading-snug text-ink-2">
                   <span className="font-medium text-ink">{r.title}.</span> {r.detail}
                 </p>

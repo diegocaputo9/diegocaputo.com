@@ -37,7 +37,9 @@ export function Gallery({
   variant = "strip",
   children,
   phoneMax,
+  dotSweep,
 }: {
+  dotSweep?: boolean; // hero: the home page's guide dot walks the slide dots
   items: GalleryItem[];
   label: string;
   variant?: "hero" | "strip" | "mosaic" | "wide";
@@ -184,7 +186,7 @@ export function Gallery({
           {items[0].short && <p className="mt-1.5 text-[13px] leading-snug text-ink-3">{items[0].short}</p>}
         </div>
       ) : variant === "hero" ? (
-        <HeroSlides items={items} onOpen={open} />
+        <HeroSlides items={items} onOpen={open} dotSweep={dotSweep} />
       ) : (
         <div className="mt-5">
           <p className="text-[12px] font-medium uppercase tracking-[0.08em] text-ink-3">{label}</p>
@@ -328,7 +330,7 @@ export function Gallery({
 // crossfade every few seconds (paused off screen, still for reduced motion).
 // Every photo shares the slot's 16:10 cover crop, so the card never changes
 // size. Clicking opens the viewer at the photo on screen.
-function HeroSlides({ items, onOpen }: { items: GalleryItem[]; onOpen: (i: number, trigger?: Element) => void }) {
+function HeroSlides({ items, onOpen, dotSweep }: { items: GalleryItem[]; onOpen: (i: number, trigger?: Element) => void; dotSweep?: boolean }) {
   const [cur, setCur] = useState(0);
   const btn = useRef<HTMLButtonElement>(null);
   useEffect(() => {
@@ -373,9 +375,10 @@ function HeroSlides({ items, onOpen }: { items: GalleryItem[]; onOpen: (i: numbe
         Full photo
       </span>
       {items.length > 1 && (
-        <span aria-hidden className="absolute bottom-3 left-1/2 flex -translate-x-1/2 gap-1.5">
+        // the guide dot walks these on the home page and leaves them accent: "more photos here"
+        <span aria-hidden data-dot={dotSweep ? "sweep" : undefined} data-dot-sweep="light" className="absolute bottom-3 left-1/2 flex -translate-x-1/2 gap-1.5">
           {items.map((it, i) => (
-            <span key={it.src} className={`h-1.5 rounded-full bg-white shadow-[0_0_4px_rgb(0_0_0/0.4)] transition-all duration-500 ${i === cur ? "w-4 opacity-100" : "w-1.5 opacity-60"}`} />
+            <span key={it.src} data-dot-item={dotSweep ? "" : undefined} className={`guide-tint h-1.5 rounded-full bg-current text-white shadow-[0_0_4px_rgb(0_0_0/0.4)] transition-all duration-500 ${i === cur ? "w-4 opacity-100" : "w-1.5 opacity-60"}`} />
           ))}
         </span>
       )}

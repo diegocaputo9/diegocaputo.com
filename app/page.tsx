@@ -94,7 +94,7 @@ export default function Home() {
         </div>
         <Speaking />
         <Featured phoneCompact />
-        <Work phoneKeep={["Lean Six Sigma Green Belt programs", "ChapterCore"]} />
+        <Work phoneKeep={["International Lean Six Sigma Green Belt programs", "ChapterCore"]} />
         <ResearchSnippet />
         <Experience phoneLimit={3} />
         <Leadership />

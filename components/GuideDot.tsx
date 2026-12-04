@@ -30,8 +30,13 @@ import { zoomScale } from "./zoomScale";
 //   tint      melts into the element and turns it accent (it stays accent)
 //   cover     lays over the element in accent
 //   follow    a ring that keeps tracking a moving element
+//   side      a small dot just left of the element (the news dates)
+//   disc      a round ring around a round thing (a badge)
+//   sweep     walks through the element's [data-dot-item] children one by one:
+//             data-dot-sweep="light" becomes each item and turns it accent,
+//             data-dot-sweep="underline" underlines each, alternating direction
 
-type Kind = "period" | "cap" | "ring" | "square" | "spot" | "vline" | "rule" | "underline" | "tint" | "cover" | "follow";
+type Kind = "period" | "cap" | "ring" | "square" | "spot" | "vline" | "rule" | "underline" | "tint" | "cover" | "follow" | "disc" | "sweep" | "side";
 type Shape = { x: number; y: number; w: number; h: number; r: number; fill: number; op: number };
 // enter: the stop takes over once its y rises to this fraction of the screen
 // gate: the stop lets go once its y rises to this fraction (instead of GATE)
@@ -74,6 +79,10 @@ function lastCharRect(el: HTMLElement): DOMRect | null {
   return rects.length ? rects[rects.length - 1] : null;
 }
 
+const SWEEP_STEP = 420; // ms per item of a sweep
+const sweepItems = (el: HTMLElement) =>
+  [...el.querySelectorAll<HTMLElement>("[data-dot-item]")].filter((i) => i.getBoundingClientRect().width > 0);
+
 function buildRoute(host: HTMLElement): Stop[] {
   const z = zoomScale(document.body);
   const o = host.getBoundingClientRect();
@@ -87,7 +96,7 @@ function buildRoute(host: HTMLElement): Stop[] {
     const kind = (el.dataset.dot as Kind) || "period";
     const top = (b.top - o.top) / z;
     const h = b.height / z;
-    const y = kind === "vline" ? top + Math.min(h / 2, 160) : kind === "rule" ? top + h : top + h / 2;
+    const y = kind === "vline" || kind === "sweep" ? top + Math.min(h / 2, 160) : kind === "rule" ? top + h : top + h / 2;
     const lights = kind === "tint" || el.hasAttribute("data-dot-light");
     stops.push({
       el,
@@ -96,7 +105,8 @@ function buildRoute(host: HTMLElement): Stop[] {
       enter: num(el.dataset.dotEnter) ?? (lights ? LIGHT_ENTER : undefined),
       gate: num(el.dataset.dotGate),
       scroll: num(el.dataset.dotScroll),
-      dwell: num(el.dataset.dotDwell),
+      // a sweep holds until it has walked through all its items
+      dwell: kind === "sweep" ? Math.max(num(el.dataset.dotDwell) ?? 0, sweepItems(el).length * SWEEP_STEP + 400) : num(el.dataset.dotDwell),
     });
   });
   stops.sort((a, b) => a.y - b.y);
@@ -171,11 +181,19 @@ export function GuideDot() {
           const d = Math.min(12, Math.max(6, fs * 0.17));
           return { x: X(c.right) + d * 0.5 + fs * 0.06, y: Y(c.bottom) - fs * 0.27, w: d, h: d, r: d / 2, fill: 1, op: 1 };
         }
+        case "side":
+          return { x: X(b.left) - 9, y: cy, w: 6, h: 6, r: 3, fill: 1, op: 1 };
         case "cap":
           return { x: X(b.right) + 7, y: cy, w: 7, h: 7, r: 3.5, fill: 1, op: 1 };
         case "ring":
         case "follow":
           return { x: cx, y: cy, w: W + 10, h: H + 10, r: radius(5), fill: 0, op: 1 };
+        case "disc": {
+          const d = Math.max(W, H) + 10;
+          return { x: cx, y: cy, w: d, h: d, r: d / 2, fill: 0, op: 1 };
+        }
+        case "sweep":
+          return { x: cx, y: cy, w: DOT, h: DOT, r: DOT / 2, fill: 1, op: 1 };
         case "square": {
           const d = Math.max(W, H) + 12;
           return { x: cx, y: cy, w: d, h: d, r: 7, fill: 0, op: 1 };
@@ -231,7 +249,11 @@ export function GuideDot() {
         const z = zoomScale(document.body);
         const o = host.getBoundingClientRect();
         const gone = s.y < (window.innerHeight * LEAVE - o.top) / z;
-        if (gone || (dockedOn === s && now - dockedAt >= (want - cur > 1 ? DWELL_FAST : (s.dwell ?? DWELL)))) cur++;
+        if (gone || (dockedOn === s && now - dockedAt >= (want - cur > 1 ? DWELL_FAST : (s.dwell ?? DWELL)))) {
+          // leaving a data-dot-snap stop: the next one pulls the dot like a magnet
+          if (s.el.hasAttribute("data-dot-snap")) magnetUntil = now + 650;
+          cur++;
+        }
       }
       return route[cur];
     };
@@ -266,6 +288,7 @@ export function GuideDot() {
         wasWaiting = false;
         magnetUntil = now + 650;
       }
+      if (stop.kind === "sweep") return sweep(stop, now);
       // once docked it stays docked (the elastic overshoot must not undo the shape)
       const near = dockedOn === stop || Math.hypot(m.x - px.x, m.y - py.x) < DOCK;
       if (near && dockedOn !== stop) {
@@ -292,6 +315,21 @@ export function GuideDot() {
     let lastVisited: HTMLElement | null = null;
     let drift = 0; // the current's own clock: it runs at a changing pace
     let driftLast = 0;
+    // while the dot visits something, that thing (and the card around it)
+    // shows its hover look: .guide-hover matches the hover: variant (globals.css)
+    let hovered: HTMLElement[] = [];
+    let hoverFor: HTMLElement | null = null;
+    const hoverOn = (el: HTMLElement | null) => {
+      hovered.forEach((h) => h.classList.remove("guide-hover"));
+      hovered = [];
+      if (!el) return void (hoverFor = null);
+      const set = new Set<HTMLElement>([el]);
+      const g = el.closest<HTMLElement>(".group, [class*='group/']");
+      if (g && g.contains(el)) set.add(g);
+      set.forEach((h) => h.classList.add("guide-hover"));
+      hovered = [...set];
+    };
+    const HOVERS = "main .group, main .btn, main .bracket, main .thermal-marker, main [class*='hover:']";
     const pickVisit = (now: number): Visit | null => {
       const vw = window.innerWidth, vh = window.innerHeight;
       const seen = new Set<HTMLElement>();
@@ -311,6 +349,12 @@ export function GuideDot() {
       document.querySelectorAll<HTMLElement>("main a, main button").forEach((el) => {
         const b = el.getBoundingClientRect();
         if (b.width < vw * 0.5 && b.height < 120) add(el, Math.random() < 0.6 ? "nudge" : "trace", "ring", 2);
+      });
+      // anything that answers a hover: buttons, cards, markers
+      document.querySelectorAll<HTMLElement>(HOVERS).forEach((el) => {
+        const b = el.getBoundingClientRect();
+        if (b.width < vw * 0.5 && b.height < 160) add(el, Math.random() < 0.5 ? "nudge" : "trace", "ring", 3);
+        else if (b.height < vh * 0.6) add(el, "orbit", "ring", 1.5);
       });
       document.querySelectorAll<HTMLElement>("main img, main video, main canvas").forEach((el) => {
         const b = el.getBoundingClientRect();
@@ -343,9 +387,15 @@ export function GuideDot() {
         const e = now - v.t0;
         const APPROACH = 1500, LOOK = 900;
         const done = () => {
+          hoverOn(null);
           visit = null;
           nextVisit = now + 1800 + Math.random() * 2400;
         };
+        // arriving beside it counts as pointing at it
+        if (e > APPROACH * 0.85 && hoverFor !== v.el) {
+          hoverFor = v.el;
+          hoverOn(v.el.closest<HTMLElement>("a, button") ?? v.el.closest<HTMLElement>(".group, [class*='hover:']") ?? v.el);
+        }
         if (e < APPROACH) return { s: at(peekX, peekY, breath(now)), stop: null, docked: false };
         if (e < APPROACH + LOOK) {
           // stops and looks: tiny glances, a held breath
@@ -436,11 +486,45 @@ export function GuideDot() {
       clearTimeout(idleTimer);
       if (playing) {
         playing = false;
+        hoverOn(null);
         visit = null;
         dockedOn = null;
         wake();
       }
       if (rearm !== false) idleTimer = window.setTimeout(startPlay, IDLE);
+    };
+
+    // a sweep: arrive on the first item, then walk through the rest
+    const sweep = (stop: Stop, now: number): { s: Shape; stop: Stop; docked: boolean } => {
+      const items = sweepItems(stop.el);
+      if (!items.length) return { s: measure(stop.el, "spot"), stop, docked: false };
+      const mode = stop.el.dataset.dotSweep ?? "light";
+      const z = zoomScale(document.body);
+      const o = host.getBoundingClientRect();
+      const box = (el: HTMLElement) => {
+        const b = el.getBoundingClientRect();
+        return { x: (b.left - o.left) / z, y: (b.top - o.top) / z, w: b.width / z, h: b.height / z };
+      };
+      const first = box(items[0]);
+      if (dockedOn !== stop) {
+        if (Math.hypot(first.x + first.w / 2 - px.x, first.y + first.h / 2 - py.x) < DOCK) {
+          dockedOn = stop;
+          dockedAt = now;
+        } else return { s: dotAt(first.x + (mode === "underline" ? 0 : first.w / 2), first.y + first.h / 2), stop, docked: false };
+      }
+      const e = now - dockedAt;
+      const k = Math.min(items.length - 1, Math.floor(e / SWEEP_STEP));
+      const p = Math.min(1, (e - k * SWEEP_STEP) / (SWEEP_STEP * 0.8));
+      const b = box(items[k]);
+      if (mode === "underline") {
+        // subtle: a short line that runs under each date, left to right, then right to left
+        const w = Math.max(6, b.w * p);
+        const x = k % 2 === 0 ? b.x + w / 2 : b.x + b.w - w / 2;
+        return { s: { x, y: b.y + b.h + 3, w, h: 2, r: 1, fill: 1, op: 1 }, stop, docked: true };
+      }
+      // light: become each item and leave it accent
+      for (let i = 0; i <= k; i++) light(items[i]);
+      return { s: { x: b.x + b.w / 2, y: b.y + b.h / 2, w: b.w + 6, h: b.h + 6, r: (b.h + 6) / 2, fill: 0, op: 1 }, stop, docked: true };
     };
 
     // a tint stop the dot has touched stays accent
@@ -512,12 +596,15 @@ export function GuideDot() {
       const f = clamp(sf.x);
       node.style.setProperty("--fill", `${Math.round(f * 100)}%`);
       node.style.setProperty("--ring", `${Math.round((1 - f) * 100)}%`);
-      node.style.setProperty("--ring-w", follow ? "3px" : square ? "2.5px" : "1.5px");
+      node.style.setProperty("--ring-w", follow ? "4px" : square ? "2.5px" : "1.5px");
+      // over the busy thermal photo the ring gets a dark outline so it never gets lost
+      node.style.setProperty("--halo", follow ? "0 0 0 1.5px rgb(0 0 0 / 0.5)" : "0 0 0 0 transparent");
       const moving =
         follow ||
         Math.abs(px.v) + Math.abs(py.v) + Math.abs(sw.v) + Math.abs(sh.v) + Math.abs(sf.v) + Math.abs(so.v) > 0.3 ||
         (t && Math.hypot(t.s.x - px.x, t.s.y - py.x) > 0.3) ||
         (!hover && pending()) ||
+        (dockedOn?.kind === "sweep" && now - dockedAt < sweepItems(dockedOn.el).length * SWEEP_STEP + 200) ||
         playing;
       if (playing && now - playStart > PLAY_FOR) active_(false);
       raf = moving ? requestAnimationFrame(tick) : 0;
@@ -568,6 +655,7 @@ export function GuideDot() {
       cancelAnimationFrame(raf);
       clearTimeout(timer);
       lit.forEach((el) => el.classList.remove("guide-lit"));
+      hoverOn(null);
       here?.classList.remove("guide-on");
       window.removeEventListener("scroll", wake);
       inputs.forEach((e) => window.removeEventListener(e, active_ as EventListener));

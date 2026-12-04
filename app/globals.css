@@ -1,5 +1,18 @@
 @import "tailwindcss";
 
+/* hover: also matches .guide-hover, which the idle guide dot puts on whatever
+   it is visiting, so buttons and photos react to it as they would to a mouse */
+@custom-variant hover {
+  @media (hover: hover) {
+    &:hover {
+      @slot;
+    }
+  }
+  &.guide-hover {
+    @slot;
+  }
+}
+
 /* ------------------------------------------------------------------
    Tokens. Light is the primary design; dark follows the system.
    Neutral zinc family only, one accent (graphite blue) for focus/links.
@@ -428,11 +441,13 @@ p, li, figcaption, dd {
   bottom: 0;
   border-width: 0 1.5px 1.5px 0;
 }
-.bracket:hover::before {
+.bracket:hover::before,
+.bracket.guide-hover::before {
   transform: translate(-2px, -2px);
   border-color: var(--accent);
 }
-.bracket:hover::after {
+.bracket:hover::after,
+.bracket.guide-hover::after {
   transform: translate(2px, 2px);
   border-color: var(--accent);
 }
@@ -711,8 +726,8 @@ p, li, figcaption, dd {
 }
 .btn-sm .btn-cell { width: 44px; }
 .btn-cell > svg { transition: translate 300ms var(--glide); }
-.btn-primary:hover .btn-cell { background: var(--accent); color: #fff; }
-.btn-primary:hover .btn-cell > svg { translate: var(--nudge, 2px 0); }
+.btn-primary:hover .btn-cell, .btn-primary.guide-hover .btn-cell { background: var(--accent); color: #fff; }
+.btn-primary:hover .btn-cell > svg, .btn-primary.guide-hover .btn-cell > svg { translate: var(--nudge, 2px 0); }
 .btn[disabled] { opacity: 0.7; }
 
 .btn-frame {
@@ -736,6 +751,7 @@ p, li, figcaption, dd {
 }
 .btn-sm.btn-frame { padding: 0 16px; }
 .btn-frame:hover,
+.btn-frame.guide-hover,
 .btn-frame:focus-visible {
   background-color: color-mix(in oklab, var(--ink) 4%, transparent);
   background-size:
@@ -744,7 +760,7 @@ p, li, figcaption, dd {
 }
 /* only the trailing icon (the arrow) nudges; a leading icon stays put */
 .btn-frame > svg:last-of-type { transition: translate 300ms var(--glide), color 200ms; }
-.btn-frame:hover > svg:last-of-type { translate: var(--nudge, 2px 0); color: var(--accent); }
+.btn-frame:hover > svg:last-of-type, .btn-frame.guide-hover > svg:last-of-type { translate: var(--nudge, 2px 0); color: var(--accent); }
 @media (prefers-reduced-motion: reduce) {
   .btn, .btn-cell, .btn-cell > svg, .btn-frame, .btn-frame > svg:last-of-type { transition: none; }
 }
@@ -862,12 +878,13 @@ p, li, figcaption, dd {
   box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--ink) 16%, transparent);
   transition: box-shadow 250ms var(--glide), background-color 250ms, scale 200ms var(--glide);
 }
-.btn-line:hover {
+.btn-line:hover,
+.btn-line.guide-hover {
   background: color-mix(in oklab, var(--ink) 4%, transparent);
   box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--ink) 45%, transparent);
 }
 .btn-line > svg:last-of-type { transition: translate 300ms var(--glide), color 200ms; }
-.btn-line:hover > svg:last-of-type { translate: var(--nudge, 2px 0); color: var(--accent); }
+.btn-line:hover > svg:last-of-type, .btn-line.guide-hover > svg:last-of-type { translate: var(--nudge, 2px 0); color: var(--accent); }
 
 /* ------------------------------------------------------------------
    Mouse pointer: one arrow, drawn to the macOS pointer's size and shape
@@ -930,12 +947,16 @@ p, li, figcaption, dd {
 .night-band > div:not(.bg-bg\/70) { color: rgb(226 232 245 / 0.7); }
 
 /* Thermal: hovering a numbered hot spot on the image lights its finding in the list */
-.thermal-marker:hover { background: var(--accent); border-color: #fff; scale: 1.12; }
+.thermal-marker:hover, .thermal-marker.guide-hover { background: var(--accent); border-color: #fff; scale: 1.12; }
 .finding > span, .finding p, .finding p span { transition: color 200ms, background-color 200ms; }
 #outside:has([data-marker="1"]:hover) [data-finding="1"],
+#outside:has([data-marker="1"].guide-hover) [data-finding="1"],
 #outside:has([data-marker="2"]:hover) [data-finding="2"],
+#outside:has([data-marker="2"].guide-hover) [data-finding="2"],
 #outside:has([data-marker="3"]:hover) [data-finding="3"],
-#outside:has([data-marker="4"]:hover) [data-finding="4"] {
+#outside:has([data-marker="3"].guide-hover) [data-finding="3"],
+#outside:has([data-marker="4"]:hover) [data-finding="4"],
+#outside:has([data-marker="4"].guide-hover) [data-finding="4"] {
   & > span { background: var(--accent); }
   & p, & p span { color: var(--accent); }
 }
@@ -1045,6 +1066,7 @@ p, li, figcaption, dd {
   background: color-mix(in oklab, var(--accent) var(--fill, 100%), transparent);
   box-shadow:
     inset 0 0 0 var(--ring-w, 1.5px) color-mix(in oklab, var(--accent) var(--ring, 0%), transparent),
+    var(--halo, 0 0 0 0 transparent),
     0 0 14px color-mix(in oklab, var(--accent) 35%, transparent);
 }
 .guide-tint { transition: color 0.5s ease; }
@@ -1064,5 +1086,5 @@ p, li, figcaption, dd {
 .guide-lit .platinum-bar::after { opacity: 1; }
 @media (prefers-reduced-motion: reduce), print {
   .guide-layer { display: none; }
-  .ai-spark.guide-tint { color: var(--accent); } /* no dot to light it */
+  .ai-spark.guide-tint, .guide-rm-accent { color: var(--accent); } /* no dot to light them */
 }

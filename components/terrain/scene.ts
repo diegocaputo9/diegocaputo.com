@@ -10,6 +10,7 @@ import {
   DoubleSide,
   Float32BufferAttribute,
   Group,
+  InterleavedBufferAttribute,
   Line,
   LineBasicMaterial,
   LineDashedMaterial,
@@ -28,6 +29,9 @@ import {
   WebGLRenderer,
 } from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
+import { Line2 } from "three/examples/jsm/lines/Line2.js";
+import { LineGeometry } from "three/examples/jsm/lines/LineGeometry.js";
+import { LineMaterial } from "three/examples/jsm/lines/LineMaterial.js";
 import { ImprovedNoise } from "three/examples/jsm/math/ImprovedNoise.js";
 
 export type Mode = "relief" | "elevation" | "points";
@@ -382,9 +386,51 @@ export function createTerrain(canvas: HTMLCanvasElement, opts: Opts): TerrainHan
     const zs = i % 2 === 0 ? [-4.6, 4.6] : [4.6, -4.6];
     path.push(new Vector3(x, fly, zs[0]), new Vector3(x, fly, zs[1]));
   }
-  const pathGeo = new BufferGeometry().setFromPoints(path);
-  const pathMat = new LineBasicMaterial({ transparent: true, opacity: 0.55 });
-  flight.add(new Line(pathGeo, pathMat));
+  // the drawn path is resampled densely so a colour can travel along it: it
+  // starts grey, and when the guide dot lands on it the accent spreads both
+  // ways from that spot until the whole flight plan is lit (and stays lit)
+  const dense: Vector3[] = [];
+  const arc: number[] = [];
+  for (let i = 0, run = 0; i < path.length - 1; i++) {
+    const a = path[i], b = path[i + 1];
+    const len = a.distanceTo(b);
+    const n = Math.max(1, Math.ceil(len / 0.15));
+    for (let k = 0; k < n; k++) {
+      dense.push(a.clone().lerp(b, k / n));
+      arc.push(run + (len * k) / n);
+    }
+    run += len;
+    if (i === path.length - 2) {
+      dense.push(b.clone());
+      arc.push(run);
+    }
+  }
+  // a fat line (screen-space width), so the plan reads clearly and the colour
+  // change is easy to see
+  const pathGeo = new LineGeometry();
+  pathGeo.setPositions(dense.flatMap((v) => [v.x, v.y, v.z]));
+  pathGeo.setColors(new Array(dense.length * 3).fill(0.5));
+  const pathMat = new LineMaterial({ linewidth: 2.6, vertexColors: true, transparent: true, opacity: 0.75 });
+  const pathLine = new Line2(pathGeo, pathMat);
+  pathLine.raycast = () => {}; // decoration: never picked by the hover ray
+  flight.add(pathLine);
+  let markIdx = 0; // dense index of the point the guide dot sits on
+  let spreadFrom = -1; // arc length where the accent started, -1 until lit
+  let spreadR = 0; // how far it has spread
+  let spreadT = 0; // when it started (ms)
+  const grey = new Color(), acc = new Color(), mix = new Color();
+  const colorPath = () => {
+    // segment j runs from point j to j + 1: rgb of its start, then of its end
+    const attr = pathGeo.getAttribute("instanceColorStart") as InterleavedBufferAttribute;
+    const a = attr.data.array as Float32Array;
+    for (let j = 0; j < dense.length; j++) {
+      const s = spreadFrom < 0 ? 0 : Math.min(1, Math.max(0, (spreadR - Math.abs(arc[j] - spreadFrom)) / 1.2));
+      mix.copy(grey).lerp(acc, s);
+      if (j < dense.length - 1) a.set([mix.r, mix.g, mix.b], j * 6);
+      if (j > 0) a.set([mix.r, mix.g, mix.b], (j - 1) * 6 + 3);
+    }
+    attr.data.needsUpdate = true;
+  };
 
   const seg: { a: Vector3; b: Vector3; len: number; start: number }[] = [];
   let total = 0;
@@ -486,7 +532,9 @@ export function createTerrain(canvas: HTMLCanvasElement, opts: Opts): TerrainHan
     uniforms.uMinor.value.set(theme.minor);
     uniforms.uMajor.value.set(theme.major);
     uniforms.uAccent.value.set(theme.accent);
-    pathMat.color.set(theme.accent);
+    grey.set(theme.ink).lerp(new Color(theme.low), 0.6);
+    acc.set(theme.accent);
+    colorPath();
     shotMat.color.set(theme.accent);
     markMat.color.set(theme.accent);
     footMat.color.set(theme.accent);
@@ -596,6 +644,7 @@ export function createTerrain(canvas: HTMLCanvasElement, opts: Opts): TerrainHan
     const h = canvas.clientHeight;
     if (!w || !h) return;
     renderer.setSize(w, h, false);
+    pathMat.resolution.set(w, h);
     camera.aspect = w / h;
     // keep the whole tile in frame on tall (phone) layouts
     camera.fov = w / h < 1.1 ? 38 : 30;
@@ -608,6 +657,10 @@ export function createTerrain(canvas: HTMLCanvasElement, opts: Opts): TerrainHan
   const clock = new Clock();
   let s = 0;
   const loop = () => {
+    if (spreadFrom >= 0 && spreadR < arc[arc.length - 1] + 2) {
+      spreadR = ((performance.now() - spreadT) / 1000) * 64; // the whole plan in about 1.3 s
+      colorPath();
+    }
     const dt = Math.min(clock.getDelta(), 0.05);
     if (tween) {
       tween.t = Math.min(1, tween.t + dt / 0.6);
@@ -635,13 +688,14 @@ export function createTerrain(canvas: HTMLCanvasElement, opts: Opts): TerrainHan
       // the flight-path point nearest the middle of the frame, so the guide
       // dot lands on the model itself rather than near its top edge
       let bx = 0, by = 0, best = Infinity;
-      for (let i = 0; i < path.length; i += 4) {
-        const m = pathMark.copy(path[i]).project(camera);
+      for (let i = 0; i < dense.length; i += 6) {
+        const m = pathMark.copy(dense[i]).project(camera);
         const d = m.x * m.x + m.y * m.y;
         if (d < best) {
           best = d;
           bx = m.x;
           by = m.y;
+          markIdx = i;
         }
       }
       opts.marker.style.left = `${(Math.max(-0.9, Math.min(0.9, bx)) * 0.5 + 0.5) * 100}%`;
@@ -652,8 +706,13 @@ export function createTerrain(canvas: HTMLCanvasElement, opts: Opts): TerrainHan
   const pathMark = new Vector3();
 
   function setHighlight(on: boolean) {
-    pathMat.opacity = on ? 1 : 0.55;
     footMat.opacity = on ? 1 : 0.85;
+    if (on && spreadFrom < 0) {
+      spreadFrom = arc[markIdx];
+      spreadR = 0;
+      spreadT = performance.now();
+      pathMat.opacity = 1;
+    }
   }
 
   let running = false;

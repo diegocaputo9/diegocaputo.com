@@ -29,10 +29,12 @@ export function AiSparkle() {
       void el.offsetWidth;
       el.classList.add("ai-spark-on");
     };
+    el.addEventListener("guide-lit", kick);
     el.addEventListener("guide-leave", kick);
     el.addEventListener("guide-poke", kick);
     return () => {
       io.disconnect();
+      el.removeEventListener("guide-lit", kick);
       el.removeEventListener("guide-leave", kick);
       el.removeEventListener("guide-poke", kick);
     };

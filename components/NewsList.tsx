@@ -27,7 +27,9 @@ export function NewsList({ phoneLimit, limit }: { phoneLimit?: number; limit?: n
                   className="aspect-video w-full object-cover"
                 />
               </span>
-              <span className="mt-2 block font-mono text-[12px] text-ink-3">{n.date}</span>
+              <span className="mt-2 block font-mono text-[12px] text-ink-3">
+                <span data-dot="side" data-dot-gate="0.46" data-dot-dwell="450">{n.date}</span>
+              </span>
               <span
                 lang={n.lang}
                 className="mt-0.5 line-clamp-3 text-[14px] font-medium leading-snug text-ink transition-colors group-hover:text-accent"
@@ -48,7 +50,9 @@ export function NewsList({ phoneLimit, limit }: { phoneLimit?: number; limit?: n
               hrefLang={n.lang}
               className="group grid grid-cols-[112px_1fr] gap-x-4 gap-y-1.5 py-5 sm:grid-cols-[176px_1fr] sm:gap-x-6 md:grid-cols-[110px_208px_1fr_auto] md:items-center md:gap-x-8"
             >
-              <p className="col-start-2 row-start-1 font-mono text-[12px] text-ink-3 md:col-start-1">{n.date}</p>
+              <p className="col-start-2 row-start-1 font-mono text-[12px] text-ink-3 md:col-start-1">
+                <span data-dot="side" data-dot-gate="0.46" data-dot-dwell="450">{n.date}</span>
+              </p>
               <div className="col-start-1 row-span-2 row-start-1 self-start overflow-hidden rounded-xl border border-line bg-bg-2 md:col-start-2 md:row-span-1 md:self-center">
                 {/* eslint-disable-next-line @next/next/no-img-element -- static export, pre-sized responsive webp */}
                 <img
