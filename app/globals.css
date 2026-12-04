@@ -101,6 +101,13 @@
 html {
   scroll-behavior: smooth;
 }
+/* full-bleed rows and drawings may poke past the edge: never let a trackpad
+   swipe the page sideways (clip, unlike hidden, keeps position: sticky working) */
+html,
+body {
+  overflow-x: clip;
+  overscroll-behavior-x: none;
+}
 
 /* Nav jumps: sections have 96-128px of top padding, so pull them up so the
    heading lands just below the floating nav (bottom edge at 72px). */
@@ -1057,4 +1064,5 @@ p, li, figcaption, dd {
 .guide-lit .platinum-bar::after { opacity: 1; }
 @media (prefers-reduced-motion: reduce), print {
   .guide-layer { display: none; }
+  .ai-spark.guide-tint { color: var(--accent); } /* no dot to light it */
 }

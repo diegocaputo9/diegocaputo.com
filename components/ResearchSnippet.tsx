@@ -17,7 +17,7 @@ export function ResearchSnippet() {
       </Reveal>
 
       {/* Papers as ledger rows: venue/status | title + summary | arrow */}
-      <ol data-dot="vline" className="mt-12">
+      <ol data-dot="vline" data-dot-enter="0.82" className="mt-12">
         {papers.map((p, i) => (
           <Reveal as="li" key={p.slug} delay={i * 0.06} className="border-t border-line last:border-b">
             <Link
@@ -92,6 +92,8 @@ export function ResearchSnippet() {
       <Reveal delay={0.1}>
         <Link
           href="/research/"
+          data-dot="ring"
+          data-dot-gate="0.45"
           className="btn btn-primary mt-10"
         >
           <span className="btn-label">Read about the research</span>

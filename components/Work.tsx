@@ -14,6 +14,7 @@ import { GlassCard } from "./GlassCard";
 import { PressLightbox } from "./PressLightbox";
 import { Reveal } from "./Reveal";
 import { LoopVideo } from "./LoopVideo";
+import { OpeningBox } from "./OpeningBox";
 import { RunSheets } from "./RunSheets";
 import { SawmillFlow } from "./SawmillFlow";
 
@@ -24,7 +25,7 @@ const icon = {
   germany: GlobeHemisphereEast,
   plant: Factory,
   ai: Brain,
-  asrs: Package,
+  asrs: Package, // drawn by OpeningBox, which the guide dot opens
   standard: ClipboardText,
   app: UsersThree,
 };
@@ -104,11 +105,15 @@ export function Work({ phoneKeep, phoneOrder }: { phoneKeep?: string[]; phoneOrd
                   <div
                     className={`relative min-h-28 flex-1 overflow-hidden rounded-2xl bg-gradient-to-br from-zinc-100/80 to-zinc-200/40 dark:from-zinc-800/50 dark:to-zinc-900/30 ${texture[p.visual]}`}
                   >
-                    <Icon
-                      size={38}
-                      weight="thin"
-                      className="absolute bottom-4 left-4 text-ink-3 transition-transform duration-500 ease-glide group-hover:-translate-y-1"
-                    />
+                    {p.visual === "asrs" ? (
+                      <OpeningBox className="absolute bottom-4 left-4 transition-transform duration-500 ease-glide group-hover:-translate-y-1" />
+                    ) : (
+                      <Icon
+                        size={38}
+                        weight="thin"
+                        className="absolute bottom-4 left-4 text-ink-3 transition-transform duration-500 ease-glide group-hover:-translate-y-1"
+                      />
+                    )}
                     <span className="absolute right-4 top-3 font-mono text-[12px] text-ink-3">{p.year}</span>
                   </div>
                 )}

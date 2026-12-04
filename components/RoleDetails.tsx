@@ -9,7 +9,9 @@ export function RoleDetails({
   title,
   details,
   children,
+  dotEnter,
 }: {
+  dotEnter?: string; // guide dot: the first role's + takes over earlier, right under the title
   title: string;
   details?: string[];
   children: React.ReactNode;
@@ -44,6 +46,7 @@ export function RoleDetails({
         aria-label={`${open ? "Hide" : "Show"} details: ${title}`}
         title={open ? "Hide details" : "Show details"}
         data-dot="ring"
+        data-dot-enter={dotEnter}
         className={`glass group/plus absolute -left-[10.5px] top-[-4px] grid h-8 w-8 place-items-center rounded-ctl text-ink transition-[scale,color,box-shadow] duration-300 ${ease} hover:scale-110 hover:text-accent active:scale-[0.97] ${
           open ? "text-accent shadow-[0_0_0_1px_color-mix(in_oklab,var(--accent)_35%,transparent)]" : ""
         }`}

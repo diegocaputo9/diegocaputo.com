@@ -76,6 +76,7 @@ export function LessonBanner() {
         </span>
         <Plus
           data-dot="square"
+          data-dot-enter="0.66"
           size={16}
           weight="bold"
           aria-hidden

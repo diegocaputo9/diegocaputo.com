@@ -35,7 +35,7 @@ export function Leadership() {
                 <div key={l}>
                   <dt className="sr-only">{l}</dt>
                   <dd>
-                    <p data-dot={l === "raised" ? "tint" : undefined} className="guide-tint font-mono text-2xl text-ink">
+                    <p data-dot={l === "raised" ? "tint" : undefined} data-dot-enter={l === "raised" ? "0.84" : undefined} className="guide-tint font-mono text-2xl text-ink">
                       <CountUp value={v} />
                     </p>
                     <p className="text-[13px] text-ink-3">{l}</p>
@@ -60,7 +60,7 @@ export function Leadership() {
       {/* Education + honors side by side */}
       <div className="mx-auto mt-14 grid max-w-[1060px] gap-12 md:mt-20 md:grid-cols-2 md:gap-14">
         <Reveal>
-          <h3 data-dot="underline" className="w-fit text-xl font-semibold tracking-tight text-ink">Education</h3>
+          <h3 data-dot="underline" data-dot-enter="0.8" className="w-fit text-xl font-semibold tracking-tight text-ink">Education</h3>
           <ul className="mt-5">
             {education.map((e) => (
               <RevealItem key={e.degree} className="flex min-h-[82px] items-start gap-3 border-t border-line py-4">
@@ -94,7 +94,7 @@ export function Leadership() {
           </ul>
         </Reveal>
         <Reveal delay={0.06}>
-          <h3 data-dot="underline" className="w-fit text-xl font-semibold tracking-tight text-ink">Honors</h3>
+          <h3 className="w-fit text-xl font-semibold tracking-tight text-ink">Honors</h3>
           <ul className="mt-5">
             {honors.map((h) => (
               <RevealItem key={h.title} className="flex min-h-[82px] items-start gap-3 border-t border-line py-4">

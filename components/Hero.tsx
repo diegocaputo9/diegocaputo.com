@@ -45,6 +45,7 @@ export function Hero() {
               <span
                 aria-hidden
                 data-dot="cap"
+                data-dot-gate="0.5"
                 className="mt-[10px] h-px w-9 shrink-0 bg-ink-3/70"
               />
               <span>
@@ -60,7 +61,6 @@ export function Hero() {
             <div className="mt-10 flex flex-wrap items-center gap-x-3 gap-y-3">
               <a
                 href="#work"
-                data-dot="ring"
                 className="btn btn-primary"
                 style={{ "--nudge": "0 2px" } as CSSProperties}
               >
@@ -83,7 +83,7 @@ export function Hero() {
                     size={17}
                     className="text-ink-3 transition-colors group-hover:text-accent"
                   />
-                  <span className="underline decoration-ink-3/40 decoration-1 underline-offset-[5px] transition-colors group-hover:decoration-accent">
+                  <span data-dot="underline" className="underline decoration-ink-3/40 decoration-1 underline-offset-[5px] transition-colors group-hover:decoration-accent">
                     Résumé
                   </span>
                 </a>

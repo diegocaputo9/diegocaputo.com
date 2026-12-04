@@ -5,18 +5,22 @@ import { zoomScale } from "./zoomScale";
 
 // One accent dot that reads the home page with the visitor. It follows an
 // authored route: every element marked data-dot="kind", plus each section
-// title, in reading order. The dot sits on the next stop ahead of the reader;
-// once that stop scrolls past the gate line, the dot springs on its own to
-// the next one and takes its shape there. If the next stop is still below the
-// screen, the dot waits at the lower edge and rides in with it, so it is never
-// lost. Hovering a speaking photo pulls it onto the photo's expand button.
+// title, in reading order. Each stop owns a stretch of scrolling: once it
+// rises past the gate line (upper middle of the screen) the dot springs on its
+// own to the next one and takes its shape there, but never before the stop
+// has been lit for a moment. If the next stop is still below the screen, the
+// dot waits at the lower edge and rides in with it, so it is never lost.
+// Hovering a speaking photo pulls it onto the photo's expand button.
 // Off for reduced motion; never takes clicks; aria-hidden.
+//
+// Per stop: data-dot-enter="0.6" (take over once at 60% of the screen),
+// data-dot-gate="0.5" (let go at 50%), data-dot-light (turn accent and stay).
 //
 // Kinds:
 //   period    the full stop after a section title
 //   cap       a dot at the end of a thin rule
 //   ring      outlines the element (buttons, timeline nodes, email)
-//   square    a small rounded square around an icon (the lesson's +)
+//   square    a small rounded square around an icon (the lesson's +, a photo's expand button)
 //   spot      a small dot at the element's centre
 //   vline     a vertical line down the element's left edge (a group of rows)
 //   rule      a line along the element's bottom edge
@@ -27,11 +31,18 @@ import { zoomScale } from "./zoomScale";
 
 type Kind = "period" | "cap" | "ring" | "square" | "spot" | "vline" | "rule" | "underline" | "tint" | "cover" | "follow";
 type Shape = { x: number; y: number; w: number; h: number; r: number; fill: number; op: number };
-type Stop = { el: HTMLElement; kind: Kind; y: number };
+// enter: the stop takes over once its y rises to this fraction of the screen
+// gate: the stop lets go once its y rises to this fraction (instead of GATE)
+type Stop = { el: HTMLElement; kind: Kind; y: number; enter?: number; gate?: number };
 
 const DOT = 10;
-const GATE = 0.16; // a stop counts as read once it scrolls above this line
-const GATE_END = 0.62; // ...lowered over the last screen, where stops can never reach the top
+const GATE = 0.44; // a stop counts as read once it scrolls above this line (just above the middle)
+const LIGHT_ENTER = 0.76; // stops that change colour take over this low, so the change is seen
+const BAND = 0.24; // every stop owns at least this much scrolling (fraction of the screen)
+const END_BAND = 0.14; // ...squeezed to this near the page end, so the last stops still get a turn
+const DWELL = 650; // ms a stop stays lit before the dot moves on, however fast the scroll
+const DWELL_FAST = 320; // ...shortened while the dot is two or more stops behind, so it keeps up
+const LEAVE = 0.03; // a stop is let go, whatever else, before it leaves the top of the screen
 const VIEW_TOP = 0.06; // the dot never waits outside this band of the screen
 const VIEW_BOTTOM = 0.86;
 const DOCK = 26; // px from its stop at which the dot starts taking the stop's shape
@@ -41,6 +52,7 @@ function step(p: { v: number; x: number }, to: number, k: number, c: number, dt:
   p.x += p.v * dt;
 }
 const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const num = (v?: string) => (v ? parseFloat(v) : undefined);
 
 function lastCharRect(el: HTMLElement): DOMRect | null {
   const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
@@ -69,12 +81,30 @@ function buildRoute(host: HTMLElement): Stop[] {
     const top = (b.top - o.top) / z;
     const h = b.height / z;
     const y = kind === "vline" ? top + Math.min(h / 2, 160) : kind === "rule" ? top + h : top + h / 2;
-    stops.push({ el, kind, y });
+    const lights = kind === "tint" || el.hasAttribute("data-dot-light");
+    stops.push({ el, kind, y, enter: num(el.dataset.dotEnter) ?? (lights ? LIGHT_ENTER : undefined), gate: num(el.dataset.dotGate) });
   });
   stops.sort((a, b) => a.y - b.y);
   // stops side by side (Education, Honors) still get visited one after the other
   for (let i = 1; i < stops.length; i++) if (stops[i].y < stops[i - 1].y + 60) stops[i].y = stops[i - 1].y + 60;
   return stops;
+}
+
+// The scroll position (viewport top, page units) at which each stop hands over
+// to the next. Starts from the gate line, then: authored enter/gate overrides,
+// a minimum band of scrolling per stop, never holding a stop after it has left
+// the screen, and squeezing the last stops into the scrolling that is left.
+function handovers(route: Stop[], vh: number, maxP: number): number[] {
+  const n = route.length;
+  const T = route.map((s) => s.y - (s.gate ?? GATE) * vh);
+  for (let i = 1; i < n; i++) if (route[i].enter !== undefined) T[i - 1] = route[i].y - route[i].enter! * vh;
+  T[0] = Math.max(T[0], vh * 0.04);
+  for (let i = 1; i < n; i++) T[i] = Math.max(T[i], T[i - 1] + BAND * vh);
+  for (let i = 0; i < n; i++) T[i] = Math.min(T[i], route[i].y - LEAVE * vh);
+  T[n - 1] = Infinity;
+  for (let i = n - 2; i >= 0; i--) T[i] = Math.min(T[i], i === n - 2 ? maxP - vh * 0.03 : T[i + 1] - END_BAND * vh);
+  for (let i = 1; i < n; i++) T[i] = Math.max(T[i], T[i - 1]);
+  return T;
 }
 
 export function GuideDot() {
@@ -95,7 +125,9 @@ export function GuideDot() {
     const lit = new Set<HTMLElement>();
     let current: Stop | null = null;
     let dockedOn: Stop | null = null;
+    let here: HTMLElement | null = null;
     let follow = false;
+    let square = false;
     const px = { x: 0, v: 0 }, py = { x: 0, v: 0 };
     const sw = { x: DOT, v: 0 }, sh = { x: DOT, v: 0 }, sr = { x: DOT / 2, v: 0 }, sf = { x: 1, v: 0 }, so = { x: 1, v: 0 };
 
@@ -146,29 +178,44 @@ export function GuideDot() {
 
     const dotAt = (x: number, y: number): Shape => ({ x, y, w: DOT, h: DOT, r: DOT / 2, fill: 1, op: 1 });
 
-    // the stop the dot belongs to: the first one not yet scrolled past the gate
-    const active = (): Stop | null => {
-      if (!route.length) return null;
+    // the stop the scroll position asks for
+    const wanted = (): number => {
       const z = zoomScale(document.body);
       const o = host.getBoundingClientRect();
-      // the gate slides down from the top over the first bit of scrolling, so
-      // the hero's stops are visited on the way rather than skipped at load
-      const vh = window.innerHeight;
-      const ramp = clamp(window.scrollY / (vh * 0.3));
-      // near the bottom the last stops can't scroll up to the gate, so the
-      // gate comes down to meet them and the dot moves on without waiting
-      const maxScroll = document.documentElement.scrollHeight - vh;
-      const tail = clamp((window.scrollY - (maxScroll - vh * 1.1)) / (vh * 0.8));
-      const gate = (vh * (GATE + (GATE_END - GATE) * tail) * ramp - o.top) / z;
-      const atEnd = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
-      if (atEnd) return route[route.length - 1];
-      return route.find((s) => s.y >= gate) ?? route[route.length - 1];
+      const vh = window.innerHeight / z;
+      const P = -o.top / z;
+      const left = (document.documentElement.scrollHeight - window.innerHeight - window.scrollY) / z;
+      if (left <= 4) return route.length - 1;
+      const T = handovers(route, vh, P + left);
+      const i = T.findIndex((t) => t > P);
+      return i < 0 ? route.length - 1 : i;
     };
 
+    // the stop the dot belongs to. Going down it moves one stop at a time and
+    // only after the current one has been lit for DWELL ms (or has left the
+    // screen), so a quick flick still shows every stop; a long jump (the nav,
+    // a fling) skips straight there. Going back up it follows at once.
+    let cur = -1;
+    let dockedAt = 0;
+    const active = (now: number): Stop | null => {
+      if (!route.length) return null;
+      const want = wanted();
+      if (cur < 0 || cur >= route.length || want <= cur || want - cur > 3) cur = want;
+      else {
+        const s = route[cur];
+        const z = zoomScale(document.body);
+        const o = host.getBoundingClientRect();
+        const gone = s.y < (window.innerHeight * LEAVE - o.top) / z;
+        if (gone || (dockedOn === s && now - dockedAt >= (want - cur > 1 ? DWELL_FAST : DWELL))) cur++;
+      }
+      return route[cur];
+    };
+    const pending = () => route.length > 0 && wanted() !== cur;
+
     // where the dot should be now, and whether it has docked on its stop
-    const target = (): { s: Shape; stop: Stop | null; docked: boolean; waiting?: boolean } | null => {
+    const target = (now: number): { s: Shape; stop: Stop | null; docked: boolean; waiting?: boolean } | null => {
       if (hover) return { s: measure(hover, "square"), stop: null, docked: false };
-      const stop = active();
+      const stop = active(now);
       if (!stop) return null;
       const z = zoomScale(document.body);
       const o = host.getBoundingClientRect();
@@ -182,7 +229,10 @@ export function GuideDot() {
       }
       // once docked it stays docked (the elastic overshoot must not undo the shape)
       const near = dockedOn === stop || Math.hypot(m.x - px.x, m.y - py.x) < DOCK;
-      if (near) dockedOn = stop;
+      if (near && dockedOn !== stop) {
+        dockedOn = stop;
+        dockedAt = now;
+      }
       return { s: near ? m : dotAt(m.x, m.y), stop, docked: near };
     };
 
@@ -197,7 +247,7 @@ export function GuideDot() {
     const tick = (now: number) => {
       const dt = Math.min(0.032, (now - last) / 1000);
       last = now;
-      const t = target();
+      const t = target(now);
       if (t) {
         const s = t.s;
         if (!shown) {
@@ -228,8 +278,17 @@ export function GuideDot() {
         step(sf, s.fill, 240, 30, dt);
         step(so, s.op, 200, 28, dt);
         // a tint lights as the dot arrives, so a quick scroll still leaves it lit
-        if (t.stop?.kind === "tint" && !t.waiting && Math.hypot(s.x - px.x, s.y - py.x) < 90) light(t.stop.el);
+        const lights = t.stop && (t.stop.kind === "tint" || t.stop.el.hasAttribute("data-dot-light"));
+        if (lights && !t.waiting && Math.hypot(s.x - px.x, s.y - py.x) < 90) light(t.stop!.el);
+        // the element the dot sits on knows it (the photo shows its expand button)
+        const on = t.docked ? t.stop!.el : null;
+        if (on !== here) {
+          here?.classList.remove("guide-on");
+          on?.classList.add("guide-on");
+          here = on;
+        }
         follow = t.docked && t.stop?.kind === "follow";
+        square = hover !== null || t.stop?.kind === "square";
       }
       const speed = Math.hypot(px.v, py.v);
       const round = Math.abs(sw.x - sh.x) < 2 ? 1 : 0;
@@ -244,11 +303,12 @@ export function GuideDot() {
       const f = clamp(sf.x);
       node.style.setProperty("--fill", `${Math.round(f * 100)}%`);
       node.style.setProperty("--ring", `${Math.round((1 - f) * 100)}%`);
-      node.style.setProperty("--ring-w", follow ? "3px" : "1.5px");
+      node.style.setProperty("--ring-w", follow ? "3px" : square ? "2.5px" : "1.5px");
       const moving =
         follow ||
         Math.abs(px.v) + Math.abs(py.v) + Math.abs(sw.v) + Math.abs(sh.v) + Math.abs(sf.v) + Math.abs(so.v) > 0.3 ||
-        (t && Math.hypot(t.s.x - px.x, t.s.y - py.x) > 0.3);
+        (t && Math.hypot(t.s.x - px.x, t.s.y - py.x) > 0.3) ||
+        (!hover && pending());
       raf = moving ? requestAnimationFrame(tick) : 0;
     };
 
@@ -280,6 +340,8 @@ export function GuideDot() {
 
     route = buildRoute(host);
     wake();
+    if (process.env.NODE_ENV !== "production")
+      (window as unknown as { __guide: unknown }).__guide = () => ({ cur, want: wanted(), route, here, T: () => { const z = zoomScale(document.body); const vh = window.innerHeight / z; return { z, vh, T: handovers(route, vh, (document.documentElement.scrollHeight - window.innerHeight - window.scrollY - host.getBoundingClientRect().top) / z) }; } });
     window.addEventListener("scroll", wake, { passive: true });
     window.addEventListener("resize", rebuild);
     document.addEventListener("pointerover", over, { passive: true });
@@ -291,6 +353,7 @@ export function GuideDot() {
       cancelAnimationFrame(raf);
       clearTimeout(timer);
       lit.forEach((el) => el.classList.remove("guide-lit"));
+      here?.classList.remove("guide-on");
       window.removeEventListener("scroll", wake);
       window.removeEventListener("resize", rebuild);
       document.removeEventListener("pointerover", over);

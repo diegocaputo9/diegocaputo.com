@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Sparkle } from "@phosphor-icons/react";
 
-// AI sparkle: still until it scrolls into view, then every 4.8 s it does one
+// AI sparkle: grey until the guide dot melts into it and turns it accent; still until it scrolls into view, then every 4.8 s it does one
 // full springy turn (ending exactly where it started, so the loop is seamless)
 // while two tiny stars pop out and fade. See .ai-spark-* in globals.css.
 export function AiSparkle() {
@@ -30,7 +30,8 @@ export function AiSparkle() {
     <span
       ref={ref}
       aria-hidden
-      className={`ai-spark relative inline-grid h-[18px] w-[18px] place-items-center text-accent ${on ? "ai-spark-on" : ""}`}
+      data-dot="tint"
+      className={`ai-spark guide-tint relative inline-grid h-[18px] w-[18px] place-items-center text-ink-3 ${on ? "ai-spark-on" : ""}`}
     >
       <Sparkle size={18} weight="fill" className="ai-spark-main" />
       <Sparkle size={7} weight="fill" className="ai-spark-pop ai-spark-pop-1 absolute" />
