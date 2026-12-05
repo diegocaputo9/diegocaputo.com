@@ -11,7 +11,7 @@ import Link from "next/link";
 import { projects, type Project } from "@/content/site";
 import { Gallery } from "./Gallery";
 import { GlassCard } from "./GlassCard";
-import { PressLightbox } from "./PressLightbox";
+import { PressSlider } from "./PressSlider";
 import { Reveal } from "./Reveal";
 import { LoopVideo } from "./LoopVideo";
 import { OpeningBox } from "./OpeningBox";
@@ -59,7 +59,7 @@ export function Work({ phoneKeep, phoneOrder }: { phoneKeep?: string[]; phoneOrd
                 {i % 2 === 0 && <span aria-hidden data-dot="spot" className="pointer-events-none absolute left-[21px] top-[21px] h-0.5 w-0.5" />}
                 {p.image ? (
                   <figure className="relative">
-                    <PressLightbox image={p.image} articleHref={p.press?.href} />
+                    <PressSlider image={p.image} articleHref={p.press?.href} />
                     {p.badge && (
                       // eslint-disable-next-line @next/next/no-img-element -- small static badge
                       <img
@@ -74,9 +74,7 @@ export function Work({ phoneKeep, phoneOrder }: { phoneKeep?: string[]; phoneOrd
                         className="pointer-events-none absolute -bottom-6 right-4 h-[72px] w-[72px] drop-shadow-[0_6px_16px_rgb(0_0_0/0.22)] transition-transform duration-500 ease-glide group-hover:-translate-y-1 group-hover:rotate-[-4deg] md:h-[84px] md:w-[84px] [&.guide-on]:-translate-y-1 [&.guide-on]:rotate-[-4deg]"
                       />
                     )}
-                    <figcaption className="mt-2 px-1 pr-24 text-[12px] leading-snug text-ink-3">
-                      {p.image.credit}
-                    </figcaption>
+
                   </figure>
                 ) : p.photo ? (
                   <figure>

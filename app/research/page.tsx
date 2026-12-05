@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Backdrop } from "@/components/Backdrop";
 import { Gears } from "@/components/Blueprint";
 import { BackHome } from "@/components/BackHome";
+import { CycleIcon } from "@/components/CycleIcon";
 import { Footer } from "@/components/Footer";
 import { GlassCard } from "@/components/GlassCard";
 import { Nav } from "@/components/Nav";
@@ -123,6 +124,15 @@ export default function ResearchPage() {
                           </li>
                         ))}
                       </ul>
+                      {p.slug === "ci-opex" && (
+                        <Link
+                          href="/research/opex-framework/"
+                          className="group/cycle mt-6 flex items-center gap-2 text-[14px] font-medium text-ink hover:text-accent"
+                        >
+                          <CycleIcon size={22} className="text-ink-3" />
+                          Walk through the framework
+                        </Link>
+                      )}
                       {p.link && (
                         <a
                           href={p.link.href}

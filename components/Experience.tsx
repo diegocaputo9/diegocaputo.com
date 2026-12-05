@@ -42,7 +42,7 @@ export function Experience({ phoneLimit, title = "Experience", asH1 }: { phoneLi
             delay={Math.min(i, 4) * 0.04}
             className={`relative pb-10 pl-9 last:pb-0 ${phoneLimit !== undefined && i >= phoneLimit ? "max-md:hidden" : ""}`}
           >
-            <RoleDetails title={r.role} details={r.details} dotEnter={i === 0 ? "0.82" : undefined}>
+            <RoleDetails title={r.role} details={r.details} log={r.log} dotEnter={i === 0 ? "0.82" : undefined}>
               <p className="font-mono text-[12px] text-ink-3 md:absolute md:-left-[150px] md:top-[3px] md:w-[130px] md:text-right">
                 {r.period}
               </p>

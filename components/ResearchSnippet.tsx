@@ -2,6 +2,7 @@ import { ArrowRight, ArrowUpRight, FilePdf } from "@phosphor-icons/react/dist/ss
 import Link from "next/link";
 import { papers, researchIntro, researchMaterials } from "@/content/research";
 import { ValueStream } from "./Blueprint";
+import { CycleIcon } from "./CycleIcon";
 import { Reveal } from "./Reveal";
 
 export function ResearchSnippet() {
@@ -20,26 +21,38 @@ export function ResearchSnippet() {
       <ol data-dot="vline" data-dot-enter="0.82" className="mt-12">
         {papers.map((p, i) => (
           <Reveal as="li" key={p.slug} delay={i * 0.06} className="border-t border-line last:border-b">
-            <Link
-              href={`/research/#${p.slug}`}
-              className="group grid gap-3 py-7 transition-colors md:grid-cols-[220px_1fr_auto] md:gap-10"
-            >
-              <div>
+            {/* the whole row links to the paper; the cycle icon (CI/OpEx) opens the framework walkthrough */}
+            <div className="group relative grid gap-3 py-7 transition-colors md:grid-cols-[220px_1fr_auto_auto] md:gap-10">
+              <div className={p.slug === "ci-opex" ? "max-md:pr-12" : undefined}>
                 <p className="font-mono text-[12px] text-ink-3">{p.year}</p>
                 <p className="mt-1 text-[14px] font-medium leading-snug text-ink">{p.venue}</p>
                 <p className="mt-1 text-[13px] text-ink-3">{p.status}</p>
               </div>
               <div>
                 <h3 className="text-xl font-semibold tracking-tight text-ink transition-colors group-hover:text-accent">
-                  {p.short}
+                  <Link href={`/research/#${p.slug}`} className="after:absolute after:inset-0 after:content-['']">
+                    {p.short}
+                  </Link>
                 </h3>
                 <p className="mt-2 max-w-[62ch] text-[15px] leading-relaxed text-ink-2">{p.summary}</p>
               </div>
+              {p.slug === "ci-opex" ? (
+                <Link
+                  href="/research/opex-framework/"
+                  aria-label="Walk through the five-phase framework"
+                  title="Walk through the framework"
+                  className="group/cycle relative z-10 -my-2 grid h-10 w-10 place-items-center self-center rounded-ctl text-ink-3 transition-[color,background-color,scale] duration-300 ease-glide hover:bg-accent/[0.06] hover:text-ink active:scale-[0.97] max-md:absolute max-md:right-0 max-md:top-6"
+                >
+                  <CycleIcon size={24} />
+                </Link>
+              ) : (
+                <span aria-hidden className="hidden md:block md:w-10" />
+              )}
               <ArrowUpRight
                 size={20}
                 className="hidden self-center text-ink-3 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-ink md:block"
               />
-            </Link>
+            </div>
           </Reveal>
         ))}
       </ol>

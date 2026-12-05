@@ -36,7 +36,7 @@ export const papers: Paper[] = [
     authors: "Diego Caputo, Caitlin Tran, Ethan Andrews, Allison Ledford, Gregory Harris",
     venue: "The TQM Journal",
     type: "Meta-review and industry roundtable",
-    status: "Manuscript prepared for submission",
+    status: "Passed editor screening, awaiting reviewers",
     year: "2026",
     summary:
       "Compares what 22 systematic reviews say about continuous improvement with what plant leaders actually prioritize, and turns the gap into a five-phase, culture-first framework.",
@@ -68,7 +68,7 @@ export const papers: Paper[] = [
     authors: "Diego Caputo et al.",
     venue: "ASEE Annual Conference & Exposition 2027",
     type: "Systematic literature review",
-    status: "Work-in-progress paper",
+    status: "Abstract accepted",
     year: "2027",
     summary:
       "Treats Lean training as a production process, with the learner as the unit of flow, and maps which of the eight wastes each way of teaching Lean carries, across 104 studies.",
@@ -100,7 +100,7 @@ export const papers: Paper[] = [
     authors: "Diego Caputo, Gonzalo Gil, Tom Devall, Jorge Valenzuela",
     venue: "SMTA Pan Pacific Strategic Electronics Symposium 2027",
     type: "Platform design and evaluation",
-    status: "Abstract submitted",
+    status: "Abstract accepted",
     year: "2027",
     summary:
       "The Tiger Motors Lean Education Center, with each design decision mapped to the training waste it removes. Quiz scores rose from 50-56% to 80-86% across 148 students.",
@@ -216,3 +216,65 @@ export const researchMaterials = [
     alt: "Poster: Tiger Motors Lean Education Center, Student Built – Experimental Lean Learning",
   },
 ];
+
+// The CI-driven OpEx framework from the TQM Journal manuscript (Section 7, Figure 7),
+// told in plain words for the scroll walkthrough at /research/opex-framework/.
+// Theme scores: roundtable coding, 11 speakers, 0 absent / 1 mentioned / 2 central, max 22.
+export const opexThemes: Record<string, { name: string; score: number }> = {
+  T1: { name: "People-first culture", score: 20 },
+  T2: { name: "Operator voice", score: 15 },
+  T3: { name: "Daily management cadence", score: 7 },
+  T4: { name: "KPI structure", score: 17 },
+  T5: { name: "KPIs in dollars", score: 5 },
+  T6: { name: "Tools without a system fail", score: 14 },
+  T7: { name: "Sustainment", score: 17 },
+  T8: { name: "Structured problem solving", score: 13 },
+  T9: { name: "Training and capability", score: 14 },
+  T10: { name: "Automation and digital tools", score: 9 },
+  T11: { name: "Cross-plant standardization", score: 12 },
+};
+
+export const opexFramework = {
+  evidence: [
+    { value: "22", label: "systematic reviews, read side by side" },
+    { value: "11", label: "industry voices from one roundtable" },
+    { value: "11", label: "themes coded for depth" },
+  ],
+  phases: [
+    {
+      short: "Foundation",
+      title: "Foundation building",
+      lead: "Start with culture, not tools. Name the values, get leaders truly committed, and make standard work the floor that improvement stands on.",
+      points: ["Define core values and make culture explicit before any tool", "Secure leadership commitment at every level", "Standardize as the base for improvement"],
+      themes: ["T1", "T11"],
+    },
+    {
+      short: "Engagement",
+      title: "Employee engagement and involvement",
+      lead: "The people closest to the work own the process and its improvements, with cross-functional teams bringing different views to each problem.",
+      points: ["Empower employees to propose and make changes", "Cross-functional problem-solving teams", "Listen to the shop floor before designing solutions"],
+      themes: ["T2"],
+    },
+    {
+      short: "Process",
+      title: "Process implementation",
+      lead: "Bring in structured problem solving and tie the improvement strategy to KPIs, so every change is measured and, where possible, put in financial terms.",
+      points: ["Root cause, 5 Whys and PDCA instead of ad hoc fixes", "Link strategy to KPIs and translate them into dollars", "A daily management cadence"],
+      themes: ["T3", "T4", "T5", "T8"],
+    },
+    {
+      short: "Sustainment",
+      title: "Sustainability and continuous improvement",
+      lead: "Design sustainment on purpose. It is where programs most often fail: they fade, depend on one person, or fight the incentives around them.",
+      points: ["Guard against atrophy and personality-dependence", "Regular audits and reviews", "Reliable data and the skills to read it"],
+      themes: ["T7", "T10"],
+    },
+    {
+      short: "Leadership",
+      title: "Leadership and change management",
+      lead: "Keep leaders learning and bring every level into the change. Show progress and celebrate early wins so the momentum holds.",
+      points: ["Continuous leadership development and self-assessment", "Engage all levels in change", "Communicate progress and recognize early wins"],
+      themes: ["T6", "T9"],
+    },
+  ],
+};

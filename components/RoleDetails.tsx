@@ -2,6 +2,8 @@
 
 import { useId, useState } from "react";
 import { CaretDown, Plus } from "@phosphor-icons/react";
+import type { RoleLog as Log } from "@/content/site";
+import { RoleLog } from "./RoleLog";
 
 // One timeline entry: the "+" node on the drafting line opens a longer account
 // of the role. The summary (children) is rendered on the server and always shown.
@@ -10,7 +12,9 @@ export function RoleDetails({
   details,
   children,
   dotEnter,
+  log,
 }: {
+  log?: Log;
   dotEnter?: string; // guide dot: the first role's + takes over earlier, right under the title
   title: string;
   details?: string[];
@@ -72,6 +76,7 @@ export function RoleDetails({
                 {d}
               </p>
             ))}
+            {log && <RoleLog log={log} />}
           </div>
         </div>
       </div>

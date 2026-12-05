@@ -441,7 +441,12 @@ export type Role = {
   // Longer account shown when the role's "+" is opened.
   // DRAFT written from the résumé and site notes (Nov 2026); Diego will replace it.
   details?: string[];
+  log?: RoleLog; // quiet "full log" link at the end of the details, opens a pop-up
 };
+
+// A running record kept for one role, newest term first.
+// Keep adding to it: Diego's own notes, anything found on the site, new work.
+export type RoleLog = { label: string; title: string; intro: string; terms: { term: string; items: string[] }[] };
 
 // A certificate PDF in public/certificates, linked (not displayed) where it's relevant.
 export type CertRef = { label: string; href: string };
@@ -482,6 +487,81 @@ export const experience: Role[] = [
       "In each lab, students run the production line, we discuss the results, they apply a lean tool such as 5S, Kanban or SMED, and then run it again to measure the change.",
       "I also give a couple of lectures each semester, evaluate student work against technical criteria and advise the Kaizen projects.",
     ],
+    log: {
+      label: "Everything I've done in the lab",
+      title: "Tiger Motors Lab log",
+      intro: "A running record of my work as a teaching assistant in Auburn's Tiger Motors (Lego) Lab, newest first.",
+      terms: [
+        {
+          term: "Fall 2026",
+          items: [
+            "Building a digital kanban system for the lab",
+            "Lead developer of the Tiger Motors Lean Education Center website",
+            "Building a 3D environment of the lab",
+            "Presentation to the Apple Manufacturing Academy",
+          ],
+        },
+        {
+          term: "Summer 2026",
+          items: ["Program director for the summer Lean Six Sigma course abroad, built on the lab's training approach"],
+        },
+        {
+          term: "Spring 2026",
+          items: [
+            "Advised the Material Handling senior design team and a linear programming project with Dr. Erin Garcia, optimizing the AS/RS and material handling moves and routes",
+            "Advised the Manufacturing Cell senior design team: a standardized manual and instructions, validation that the cell meets customer demand, and integration with the barcode scanner signal",
+            "Led the pre- and post-run discussions for all 9 production runs (3 runs in each of 3 labs)",
+            "Gave 2 lectures: introduction to Lean and the 7 wastes",
+            "Took the class to a Kia plant visit to see engineering in practice",
+            "Chick-fil-A project",
+            "Guided 4 candidates through the lab; lab sessions for a DoD panel and a Boy Scouts training day",
+            "Hosted Cub Scout Pack 29, who earned their Modular Design Adventure badge in the lab (March)",
+            "Senior design judge for 4 teams at Tiger Walk, Jordan-Hare Stadium",
+          ],
+        },
+        {
+          term: "Summer 2025",
+          items: ["Lean Manufacturing training for 25+ engineers and managers from Honda's Alabama Auto Plant (May)"],
+        },
+        {
+          term: "Spring 2025",
+          items: ["Introduced the lab's online platform to THWS faculty and students during International Teaching Week in Germany"],
+        },
+        {
+          term: "Summer 2024",
+          items: [
+            "Standardized the lab's documentation: a central Box library with one folder per lab, holding complete instructions, photos and everything needed to run it. The foundation of standard work for the TAs, built with Carlos",
+            "Helped with the new lab floor and supervised the contractors during installation",
+            "Lean Manufacturing training for 30+ Honda Alabama Auto Plant employees (May)",
+          ],
+        },
+        {
+          term: "Spring 2024",
+          items: ["Two days of Lean Manufacturing training for Hartzell Engine Technologies (April)"],
+        },
+        {
+          term: "Spring 2023",
+          items: [
+            "Lab lead for 5S, Kaizen and manufacturing cell labs",
+            "Kept class attendance",
+            "Advised Kaizen improvement projects that raised OEE to target",
+            "Lab tours for visitors and E-Day",
+            "Named the 2022 JT Black Lean Engineering Student of the Year (February)",
+          ],
+        },
+        {
+          term: "Fall 2022",
+          items: [
+            "Led labs",
+            "Standardized the attendance document and procedure",
+            "Supported 3 research projects run in the lab (Victoria, Dan and Monir)",
+            "Advised students on Kaizen improvements",
+            "Lab tours for visitors and E-Day",
+            "Poster at the IISE Lean Six Sigma & Data Science Conference in Atlanta on the lab as a hands-on, simulation-based way to teach Lean; won the conference's student Kahoot on Lean (September)",
+          ],
+        },
+      ],
+    },
   },
   {
     role: "Program Director, International Lean Six Sigma Green Belt",
