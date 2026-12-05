@@ -161,6 +161,10 @@ export function GuideDot() {
     let here: HTMLElement | null = null;
     let follow = false;
     let square = false;
+    // another component can borrow the dot (the Germany route map): it then
+    // becomes that element, riding along exactly once it has arrived
+    let taken: Element | null = null;
+    let locked = false;
     let spinning = false;
     const spin = { x: 0, v: 0 };
     const px = { x: 0, v: 0 }, py = { x: 0, v: 0 };
@@ -262,7 +266,15 @@ export function GuideDot() {
     const pending = () => route.length > 0 && wanted() !== cur;
 
     // where the dot should be now, and whether it has docked on its stop
-    const target = (now: number): { s: Shape; stop: Stop | null; docked: boolean; waiting?: boolean } | null => {
+    const target = (now: number): { s: Shape; stop: Stop | null; docked: boolean; waiting?: boolean; lock?: boolean } | null => {
+      if (taken) {
+        const z = zoomScale(document.body);
+        const o = host.getBoundingClientRect();
+        const b = taken.getBoundingClientRect();
+        const x = (b.left + b.width / 2 - o.left) / z, y = (b.top + b.height / 2 - o.top) / z;
+        if (!locked && Math.hypot(x - px.x, y - py.x) < 4) locked = true;
+        return { s: dotAt(x, y), stop: null, docked: false, lock: locked };
+      }
       if (playing) return play(now);
       if (hover) {
         // the photo's square has scrolled off: carry on along the route
@@ -600,8 +612,12 @@ export function GuideDot() {
         // position: slightly under-damped, so each jump lands with a soft
         // elastic settle; x a touch softer than y, so the travel curves
         const magnet = now < magnetUntil;
-        step(px, s.x, magnet ? 260 : 95, magnet ? 21 : 14, dt);
-        step(py, s.y, magnet ? 320 : 120, magnet ? 23 : 15.5, dt);
+        if (t.lock) {
+          px.x = s.x; py.x = s.y; px.v = py.v = 0;
+        } else {
+          step(px, s.x, magnet ? 260 : 95, magnet ? 21 : 14, dt);
+          step(py, s.y, magnet ? 320 : 120, magnet ? 23 : 15.5, dt);
+        }
         step(sw, s.w, 300, 26, dt);
         step(sh, s.h, 300, 26, dt);
         step(sr, s.r, 300, 30, dt);
@@ -648,6 +664,7 @@ export function GuideDot() {
       node.style.setProperty("--ring", `${Math.round((1 - f) * 100)}%`);
       node.style.setProperty("--ring-w", follow ? "4px" : square ? "2.5px" : "1.5px");
       const moving =
+        taken !== null ||
         follow ||
         spinning ||
         spin.x !== 0 ||
@@ -686,6 +703,23 @@ export function GuideDot() {
       }
     };
 
+    const take = (e: Event) => {
+      taken = (e as CustomEvent<Element>).detail;
+      locked = false;
+      active_(); // the map is moving: no idle play meanwhile
+      wake();
+    };
+    const release = (e: Event) => {
+      if ((e as CustomEvent<Element>).detail !== taken) return;
+      taken = null;
+      locked = false;
+      current = null;
+      wake();
+    };
+    window.addEventListener("guide-take", take);
+    window.addEventListener("guide-release", release);
+    document.documentElement.setAttribute("data-guide-live", "");
+
     route = buildRoute(host);
     wake();
     if (process.env.NODE_ENV !== "production")
@@ -712,6 +746,9 @@ export function GuideDot() {
       document.removeEventListener("visibilitychange", active_ as EventListener);
       clearTimeout(idleTimer);
       window.removeEventListener("resize", rebuild);
+      window.removeEventListener("guide-take", take);
+      window.removeEventListener("guide-release", release);
+      document.documentElement.removeAttribute("data-guide-live");
       document.removeEventListener("pointerover", over);
       ro.disconnect();
       clearTimeout(t1);

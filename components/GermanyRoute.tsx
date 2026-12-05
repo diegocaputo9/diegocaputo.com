@@ -6,15 +6,15 @@ import { DE_H, DE_PATH, DE_W } from "./germany-outline";
 
 // Germany 2026: the outline draws in, the camera moves in on the south of the
 // country (outline and big cities stay in view), and a dot travels company to
-// company. Points use the projection in germany-outline.ts. The five stops keep
-// their real arrangement but are spread out between Frankfurt and Nuremberg so
-// they read at this zoom: schematic, not to scale.
+// company. Points use the projection in germany-outline.ts. The five stops are
+// spread 1.4x around their real centre (and the two Bad Neustadt plants pulled
+// apart) so they read at this zoom: close to scale, not exact.
 const STOPS = [
-  { name: "PID", town: "Sand am Main", x: 330, y: 522, side: "r" },
-  { name: "Schaeffler", town: "Schweinfurt", x: 274, y: 492, side: "r" },
-  { name: "Siemens", town: "Bad Neustadt a. d. Saale", x: 258, y: 452, side: "l" },
-  { name: "BSH Bosch", town: "Bad Neustadt a. d. Saale", x: 293, y: 446, side: "r" },
-  { name: "Pax Bräu", town: "Oberelsbach", x: 264, y: 414, side: "r" },
+  { name: "PID", town: "Sand am Main", x: 308.9, y: 521, side: "r" },
+  { name: "Schaeffler", town: "Schweinfurt", x: 278, y: 512.1, side: "l" },
+  { name: "Siemens", town: "Bad Neustadt a. d. Saale", x: 272.5, y: 476, side: "l" },
+  { name: "BSH Bosch", town: "Bad Neustadt a. d. Saale", x: 283.5, y: 472, side: "r" },
+  { name: "Pax Bräu", town: "Oberelsbach", x: 267.9, y: 457.2, side: "r" },
 ] as const;
 
 // context: big cities (real positions)
@@ -31,9 +31,9 @@ const A = 1280 / 513; // the slot's shape (same as the newspaper clipping)
 const FULL = { cx: DE_W / 2, cy: DE_H / 2, h: DE_H * 1.06 };
 // settled view: south-central Germany (phones get a closer one)
 type View = { cx: number; cy: number; h: number };
-const ZOOM_WIDE: View = { cx: 272, cy: 548, h: 316 };
-const ZOOM_NARROW: View = { cx: 285, cy: 476, h: 212 };
-const REGION = { x: 238, y: 398, w: 112, h: 140 };
+const ZOOM_WIDE: View = { cx: 272, cy: 506, h: 232 };
+const ZOOM_NARROW: View = { cx: 288, cy: 494, h: 152 };
+const REGION = { x: 250, y: 440, w: 78, h: 100 };
 
 // timeline, ms
 const DRAW = 900;
@@ -109,6 +109,11 @@ export function GermanyRoute({ active, onDone }: { active: boolean; onDone?: () 
     let last = -3;
     let finished = false;
     const t0 = performance.now();
+    // on the home page the site's accent dot (GuideDot) jumps in and becomes
+    // the travelling dot: it waits on the first stop while the map zooms in
+    const guided = !still && document.documentElement.hasAttribute("data-guide-live");
+    const d0 = dot.current;
+    if (guided && d0) window.dispatchEvent(new CustomEvent("guide-take", { detail: d0 }));
 
     const frame = (now: number) => {
       const t = still ? ROUTE_MS : now - t0;
@@ -169,7 +174,7 @@ export function GermanyRoute({ active, onDone }: { active: boolean; onDone?: () 
         d.setAttribute("cx", String(pos.x));
         d.setAttribute("cy", String(pos.y));
         d.setAttribute("r", String(5 * upx));
-        d.style.opacity = String(prog(t, FIRST - 300, FIRST));
+        d.style.opacity = guided ? "0" : String(prog(t, FIRST - 300, FIRST));
       }
 
       if (st !== last) {
@@ -189,7 +194,10 @@ export function GermanyRoute({ active, onDone }: { active: boolean; onDone?: () 
       setFocus(null);
       frame(now);
     });
-    return () => cancelAnimationFrame(raf);
+    return () => {
+      cancelAnimationFrame(raf);
+      if (guided && d0) window.dispatchEvent(new CustomEvent("guide-release", { detail: d0 }));
+    };
   }, [active, run, ZOOM]);
 
   const status =
@@ -258,7 +266,7 @@ export function GermanyRoute({ active, onDone }: { active: boolean; onDone?: () 
             <circle r={4} className="fill-none stroke-accent" strokeWidth={1.5} style={{ opacity: 0 }} />
           </g>
         ))}
-        <circle ref={dot} r={0} className="fill-accent drop-shadow-[0_0_6px_var(--accent)]" style={{ opacity: 0 }} />
+        <circle ref={dot} r={0} cx={STOPS[0].x} cy={STOPS[0].y} className="fill-accent drop-shadow-[0_0_6px_var(--accent)]" style={{ opacity: 0 }} />
       </svg>
 
       {/* labels: positioned in the settled (zoomed) view, so plain HTML works */}

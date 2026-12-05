@@ -1122,3 +1122,15 @@ p, li, figcaption, dd {
 .opex-node.is-lit .opex-node-num {
   fill: #fff;
 }
+
+/* the framework button on the research row: its lead node breathes, so it reads as live */
+@media (prefers-reduced-motion: no-preference) {
+  .cycle-btn .cycle-lead {
+    animation: cycle-breathe 2.4s ease-in-out infinite;
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+}
+@keyframes cycle-breathe {
+  50% { transform: scale(1.35); }
+}

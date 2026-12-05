@@ -22,8 +22,8 @@ export function ResearchSnippet() {
         {papers.map((p, i) => (
           <Reveal as="li" key={p.slug} delay={i * 0.06} className="border-t border-line last:border-b">
             {/* the whole row links to the paper; the cycle icon (CI/OpEx) opens the framework walkthrough */}
-            <div className="group relative grid gap-3 py-7 transition-colors md:grid-cols-[220px_1fr_auto_auto] md:gap-10">
-              <div className={p.slug === "ci-opex" ? "max-md:pr-12" : undefined}>
+            <div className="group relative grid gap-3 py-7 transition-colors md:grid-cols-[220px_minmax(0,580px)_1fr_auto] md:gap-10">
+              <div className={p.slug === "ci-opex" ? "max-md:pr-20" : undefined}>
                 <p className="font-mono text-[12px] text-ink-3">{p.year}</p>
                 <p className="mt-1 text-[14px] font-medium leading-snug text-ink">{p.venue}</p>
                 <p className="mt-1 text-[13px] text-ink-3">{p.status}</p>
@@ -40,13 +40,17 @@ export function ResearchSnippet() {
                 <Link
                   href="/research/opex-framework/"
                   aria-label="Walk through the five-phase framework"
-                  title="Walk through the framework"
-                  className="group/cycle relative z-10 -my-2 grid h-10 w-10 place-items-center self-center rounded-ctl text-ink-3 transition-[color,background-color,scale] duration-300 ease-glide hover:bg-accent/[0.06] hover:text-ink active:scale-[0.97] max-md:absolute max-md:right-0 max-md:top-6"
+                  className="group/cycle relative z-10 flex flex-col items-center gap-1.5 self-center rounded-panel px-2 py-1.5 text-ink-2 transition-[color,scale] duration-300 ease-glide hover:text-ink active:scale-[0.97] max-md:absolute max-md:right-0 max-md:top-5 md:justify-self-start"
                 >
-                  <CycleIcon size={24} />
+                  <span className="cycle-btn grid h-14 w-14 place-items-center rounded-full border border-line bg-bg/70 shadow-[0_1px_2px_rgb(0_0_0/0.06)] backdrop-blur-sm transition-[border-color,box-shadow,scale] duration-300 ease-glide group-hover/cycle:scale-105 group-hover/cycle:border-accent/50 group-hover/cycle:shadow-[0_0_0_4px_color-mix(in_oklab,var(--accent)_12%,transparent)] md:h-[72px] md:w-[72px]">
+                    <CycleIcon size={38} className="md:h-12 md:w-12" />
+                  </span>
+                  <span className="whitespace-nowrap font-mono text-[11px] text-ink-3 transition-colors group-hover/cycle:text-accent">
+                    Framework
+                  </span>
                 </Link>
               ) : (
-                <span aria-hidden className="hidden md:block md:w-10" />
+                <span aria-hidden className="hidden md:block" />
               )}
               <ArrowUpRight
                 size={20}

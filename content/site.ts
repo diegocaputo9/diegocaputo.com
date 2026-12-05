@@ -537,7 +537,7 @@ export const experience: Role[] = [
         },
         {
           term: "Spring 2024",
-          items: ["Presented the Lego Lab at AmAA 2024 in Birmingham", "Two days of Lean Manufacturing training for Hartzell Engine Technologies (April)"],
+          items: ["Presented the Lego Lab to the Alabama Automotive Manufacturers Association (AAMA) in Birmingham", "Two days of Lean Manufacturing training for Hartzell Engine Technologies (April)"],
         },
         {
           term: "Spring 2023",

@@ -95,9 +95,9 @@ export function OpexWalkthrough() {
           aria-hidden
           className="pointer-events-none absolute left-1/2 top-[30%] -z-10 h-[70vmin] w-[70vmin] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,color-mix(in_oklab,var(--accent)_16%,transparent),transparent_65%)] opacity-35 md:left-[28%] md:top-1/2"
         />
-        <div className="mx-auto grid w-full max-w-[1274px] items-center gap-4 px-5 pt-16 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] md:gap-12 md:px-8 md:pt-0">
+        <div className="mx-auto grid w-full max-w-[1274px] items-center gap-4 px-5 pt-16 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] md:gap-12 md:px-8 md:pt-0 md:-translate-y-[3svh]">
           {/* the cycle */}
-          <div className="relative mx-auto aspect-square w-[min(40svh,74vw)] md:w-[min(74svh,100%)]">
+          <div className="relative mx-auto aspect-square w-[min(40svh,74vw)] md:w-[min(66svh,100%)]">
             <svg viewBox="-235 -235 470 470" aria-hidden className="h-full w-full overflow-visible">
               <circle r={R} fill="none" className="stroke-line" strokeWidth={1.5} />
               <circle r={R - 26} fill="none" className="stroke-line" strokeWidth={1} strokeDasharray="2 6" />
@@ -175,7 +175,7 @@ export function OpexWalkthrough() {
           </div>
 
           {/* the words */}
-          <div className="relative min-h-[46svh] md:min-h-[440px]" aria-live="polite">
+          <div className="relative flex min-h-[46svh] flex-col justify-center md:min-h-[440px]" aria-live="polite">
             <AnimatePresence mode="wait" initial={false}>
               <motion.div key={step} {...fade}>
                 {step === 0 ? (
