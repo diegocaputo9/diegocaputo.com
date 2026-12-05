@@ -56,7 +56,7 @@ export function OpeningBox({ className = "" }: { className?: string }) {
   }, []);
 
   return (
-    <span ref={wrap} data-dot="square" data-dot-light data-dot-enter="0.88" data-dot-gate="0.34" data-dot-dwell="1300" className={`guide-tint block text-ink-3 ${className}`}>
+    <span ref={wrap} data-dot="square" data-dot-spin data-dot-light data-dot-enter="0.88" data-dot-gate="0.34" data-dot-dwell="1300" className={`guide-tint block text-ink-3 ${className}`}>
       <svg
         viewBox="0 0 256 256"
         width={38}

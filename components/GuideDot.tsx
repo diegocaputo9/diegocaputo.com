@@ -161,6 +161,8 @@ export function GuideDot() {
     let here: HTMLElement | null = null;
     let follow = false;
     let square = false;
+    let spinning = false;
+    const spin = { x: 0, v: 0 };
     const px = { x: 0, v: 0 }, py = { x: 0, v: 0 };
     const sw = { x: DOT, v: 0 }, sh = { x: DOT, v: 0 }, sr = { x: DOT / 2, v: 0 }, sf = { x: 1, v: 0 }, so = { x: 1, v: 0 };
 
@@ -277,16 +279,20 @@ export function GuideDot() {
       const m = measure(stop.el, stop.kind);
       const seen = (window.innerHeight * SEEN - o.top) / z;
       // the next stop is still off screen: wait at the edge as a plain dot
+      // data-dot-glide: a long leg that is easy to lose (3D model -> thermal):
+      // the dot travels big and at its normal pace, no magnet snap
+      const glide = stop.el.hasAttribute("data-dot-glide");
+      const travel = (x: number, y: number): Shape => (glide ? { ...dotAt(x, y), w: DOT * 1.8, h: DOT * 1.8, r: DOT * 0.9 } : dotAt(x, y));
       if (m.y > seen || m.y + m.h / 2 < top) {
         dockedOn = null;
         wasWaiting = true;
-        return { s: dotAt(m.x, clamp(m.y, top, bottom)), stop, docked: false, waiting: true };
+        return { s: travel(m.x, clamp(m.y, top, bottom)), stop, docked: false, waiting: true };
       }
       // it just came into view: a magnet snaps the dot onto it, wherever the
       // scrolling stopped (big gaps such as Lab standard work -> Research)
       if (wasWaiting) {
         wasWaiting = false;
-        magnetUntil = now + 650;
+        if (!glide) magnetUntil = now + 650;
       }
       if (stop.kind === "sweep") return sweep(stop, now);
       // once docked it stays docked (the elastic overshoot must not undo the shape)
@@ -295,7 +301,7 @@ export function GuideDot() {
         dockedOn = stop;
         dockedAt = now;
       }
-      return { s: near ? m : dotAt(m.x, m.y), stop, docked: near };
+      return { s: near ? m : travel(m.x, m.y), stop, docked: near };
     };
 
     // Idle play. After IDLE ms with nobody touching the page the dot wakes up
@@ -613,7 +619,19 @@ export function GuideDot() {
           here = on;
         }
         follow = t.docked && t.stop?.kind === "follow";
+        spinning = t.docked && !!t.stop?.el.hasAttribute("data-dot-spin");
         square = hover !== null || t.stop?.kind === "square";
+      }
+      // a data-dot-spin stop (the box): the square keeps turning while it is
+      // docked, right up to the jump, then eases back to square on the way
+      if (spinning) {
+        spin.v += (3.4 - spin.v) * Math.min(1, dt * 3);
+        spin.x += spin.v * dt;
+      } else if (spin.x) {
+        const rest = Math.round(spin.x / (Math.PI / 2)) * (Math.PI / 2);
+        spin.v += (60 * (rest - spin.x) - 12 * spin.v) * dt;
+        spin.x += spin.v * dt;
+        if (Math.abs(spin.v) < 0.01 && Math.abs(rest - spin.x) < 0.002) spin.x = spin.v = 0;
       }
       const speed = Math.hypot(px.v, py.v);
       const round = Math.abs(sw.x - sh.x) < 2 ? 1 : 0;
@@ -623,7 +641,7 @@ export function GuideDot() {
       node.style.width = `${w}px`;
       node.style.height = `${h}px`;
       node.style.borderRadius = `${clamp(sr.x, 0, Math.min(w, h) / 2)}px`;
-      node.style.transform = `translate3d(${px.x - w / 2}px, ${py.x - h / 2}px, 0) rotate(${stretch ? ang : 0}rad) scale(${1 + stretch}, ${1 - stretch * 0.45})`;
+      node.style.transform = `translate3d(${px.x - w / 2}px, ${py.x - h / 2}px, 0) rotate(${(stretch ? ang : 0) + spin.x}rad) scale(${1 + stretch}, ${1 - stretch * 0.45})`;
       if (shown) node.style.opacity = String(clamp(so.x));
       const f = clamp(sf.x);
       node.style.setProperty("--fill", `${Math.round(f * 100)}%`);
@@ -631,6 +649,8 @@ export function GuideDot() {
       node.style.setProperty("--ring-w", follow ? "4px" : square ? "2.5px" : "1.5px");
       const moving =
         follow ||
+        spinning ||
+        spin.x !== 0 ||
         Math.abs(px.v) + Math.abs(py.v) + Math.abs(sw.v) + Math.abs(sh.v) + Math.abs(sf.v) + Math.abs(so.v) > 0.3 ||
         (t && Math.hypot(t.s.x - px.x, t.s.y - py.x) > 0.3) ||
         (!hover && pending()) ||

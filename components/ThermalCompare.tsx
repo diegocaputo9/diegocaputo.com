@@ -230,6 +230,7 @@ export function ThermalCompare() {
           aria-valuetext="Drag to compare visible and thermal"
           onKeyDown={onKey}
           data-dot="follow"
+          data-dot-glide
           data-dot-enter="0.98"
           data-dot-gate="0.22"
           data-dot-dwell="1100"

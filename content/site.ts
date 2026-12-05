@@ -157,6 +157,14 @@ export const featured = {
     "Funded by a $400,000 NSF IUSE: EDU grant (DUE-2417082)",
     "Used by industry and academic partners such as Honda, GE Aerospace and Brose",
   ],
+  // platform numbers under the picture; update by hand (asOf). "live" ticks up
+  // to the value when it scrolls in, flashing green on each step, and stops there
+  stats: [
+    { value: 112, label: "learner accounts", live: true },
+    { value: 12, label: "certificates earned" },
+    { value: 4, label: "countries" },
+  ],
+  statsAsOf: "Dec 2026",
 };
 
 // A photo or figure opened in the full-screen viewer (components/Gallery).

@@ -1087,3 +1087,14 @@ p, li, figcaption, dd {
   .guide-layer { display: none; }
   .ai-spark.guide-tint, .guide-rm-accent { color: var(--accent); } /* no dot to light them */
 }
+
+/* LiveCount: each step up flashes green and fades back to the ink colour */
+.live-tick { animation: live-tick 1.6s ease-out; }
+@keyframes live-tick {
+  0% { color: #10b981; text-shadow: 0 0 14px rgb(16 185 129 / 0.55); }
+  100% { color: inherit; text-shadow: none; }
+}
+.live-dot { position: relative; width: 7px; height: 7px; border-radius: 999px; background: #10b981; }
+.live-dot::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: inherit; animation: live-ping 2s ease-out infinite; }
+@keyframes live-ping { 0% { transform: scale(1); opacity: 0.6; } 80%, 100% { transform: scale(2.6); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .live-dot::after { animation: none; } }

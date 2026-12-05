@@ -3,6 +3,7 @@ import Link from "next/link";
 import { featured } from "@/content/site";
 import { TaktClock } from "./Blueprint";
 import { GlassCard } from "./GlassCard";
+import { LiveCount } from "./LiveCount";
 import { LoopVideo } from "./LoopVideo";
 import { Reveal } from "./Reveal";
 
@@ -25,11 +26,12 @@ export function Featured({ title = "Selected work", phoneCompact, asH1, intro }:
       <Reveal delay={0.08} className="mt-12">
         <GlassCard tilt={1.5} className="group rounded-4xl p-3 md:p-4">
           <div className="grid gap-6 lg:grid-cols-[1.25fr_1fr] lg:gap-10">
-            <a
+            <div className="flex flex-col justify-center gap-5 lg:gap-6">
+              <a
               href={featured.href}
               target="_blank"
               rel="noreferrer"
-              className="relative block self-center overflow-hidden rounded-panel border md:rounded-2xl border-line bg-[#0b1120]"
+              className="relative block overflow-hidden rounded-panel border md:rounded-2xl border-line bg-[#0b1120]"
             >
               {/* the site's hero, recorded as one exact 28 s cycle so it loops without a seam */}
               <LoopVideo
@@ -42,7 +44,23 @@ export function Featured({ title = "Selected work", phoneCompact, asH1, intro }:
                 height={680}
                 className="aspect-[1456/680] w-full object-cover transition-transform duration-700 ease-glide group-hover:scale-[1.02]"
               />
-            </a>
+              </a>
+              {/* platform numbers; the first ticks up like a live counter */}
+              <dl className="grid grid-cols-3 gap-3 px-3 lg:px-2">
+                {featured.stats.map((st, i) => (
+                  <div key={st.label} className={i ? "border-l border-line pl-4 md:pl-6" : ""}>
+                    <dt className="sr-only">{st.label}</dt>
+                    <dd>
+                      <p className="flex items-center gap-2 font-mono text-[26px] font-medium leading-none tracking-tight text-ink md:text-[32px]">
+                        {st.live ? <LiveCount value={st.value} /> : st.value}
+                        {st.live && <span aria-hidden className="live-dot" />}
+                      </p>
+                      <p className="mt-2 text-[13px] leading-snug text-ink-3">{st.label}</p>
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
             <div className="flex flex-col justify-center px-3 pb-4 lg:px-0 lg:pb-0 lg:pr-6">
               <p className="flex flex-wrap items-center gap-x-2.5 gap-y-2 text-[14px] font-medium text-ink-2">
                 <span>
