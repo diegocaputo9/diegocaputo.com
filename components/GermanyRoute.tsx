@@ -4,21 +4,36 @@ import { useEffect, useRef, useState } from "react";
 import { ArrowCounterClockwise } from "@phosphor-icons/react";
 import { DE_H, DE_PATH, DE_W } from "./germany-outline";
 
-// Germany 2026: the outline draws in, the camera flies into Lower Franconia,
-// and a dot travels company to company. Points use the projection in
-// germany-outline.ts (the two Bad Neustadt plants are nudged apart a little).
+// Germany 2026: the outline draws in, the camera moves in on the south of the
+// country (outline and big cities stay in view), and a dot travels company to
+// company. Points use the projection in germany-outline.ts. The five stops keep
+// their real arrangement but are spread out between Frankfurt and Nuremberg so
+// they read at this zoom: schematic, not to scale.
 const STOPS = [
-  { name: "PID", town: "Sand am Main", x: 301.1, y: 511.5, side: "r" },
-  { name: "Schaeffler", town: "Schweinfurt", x: 279.0, y: 505.1, side: "l" },
-  { name: "Siemens", town: "Bad Neustadt a. d. Saale", x: 276.4, y: 479.0, side: "l" },
-  { name: "BSH Bosch", town: "Bad Neustadt a. d. Saale", x: 279.6, y: 476.8, side: "r" },
-  { name: "Pax Bräu", town: "Oberelsbach", x: 271.8, y: 465.9, side: "r" },
+  { name: "PID", town: "Sand am Main", x: 330, y: 522, side: "r" },
+  { name: "Schaeffler", town: "Schweinfurt", x: 274, y: 492, side: "r" },
+  { name: "Siemens", town: "Bad Neustadt a. d. Saale", x: 258, y: 452, side: "l" },
+  { name: "BSH Bosch", town: "Bad Neustadt a. d. Saale", x: 293, y: 446, side: "r" },
+  { name: "Pax Bräu", town: "Oberelsbach", x: 264, y: 414, side: "r" },
 ] as const;
+
+// context: big cities (real positions)
+const CITIES: { name: string; x: number; y: number; left?: boolean }[] = [
+  { name: "Berlin", x: 478.6, y: 258 },
+  { name: "Hamburg", x: 263.7, y: 155 },
+  { name: "Frankfurt", x: 181.2, y: 499, left: true },
+  { name: "Stuttgart", x: 212.7, y: 632 },
+  { name: "Nuremberg", x: 332.3, y: 565 },
+  { name: "Munich", x: 363.7, y: 696 },
+];
 
 const A = 1280 / 513; // the slot's shape (same as the newspaper clipping)
 const FULL = { cx: DE_W / 2, cy: DE_H / 2, h: DE_H * 1.06 };
-const ZOOM = { cx: 287, cy: 490, h: 66 };
-const REGION = { x: 262, y: 457, w: 50, h: 64 };
+// settled view: south-central Germany (phones get a closer one)
+type View = { cx: number; cy: number; h: number };
+const ZOOM_WIDE: View = { cx: 272, cy: 548, h: 316 };
+const ZOOM_NARROW: View = { cx: 285, cy: 476, h: 212 };
+const REGION = { x: 238, y: 398, w: 112, h: 140 };
 
 // timeline, ms
 const DRAW = 900;
@@ -43,7 +58,7 @@ const segs = STOPS.slice(1).map((s, i) => {
   return `M${p.x} ${p.y}Q${(p.x + s.x) / 2 - dy * k} ${(p.y + s.y) / 2 + dx * k} ${s.x} ${s.y}`;
 });
 
-function camera(t: number) {
+function camera(t: number, ZOOM: View) {
   const e = ease(prog(t, Z0, Z1));
   const h = FULL.h * (ZOOM.h / FULL.h) ** e;
   const cx = FULL.cx + (ZOOM.cx - FULL.cx) * e;
@@ -52,8 +67,11 @@ function camera(t: number) {
   return { x: cx - w / 2, y: cy - h / 2, w, h };
 }
 
-const zv = { w: ZOOM.h * A, h: ZOOM.h, x: ZOOM.cx - (ZOOM.h * A) / 2, y: ZOOM.cy - ZOOM.h / 2 };
-const pct = (s: (typeof STOPS)[number]) => ({ left: `${((s.x - zv.x) / zv.w) * 100}%`, top: `${((s.y - zv.y) / zv.h) * 100}%` });
+const settled = (z: View) => ({ w: z.h * A, h: z.h, x: z.cx - (z.h * A) / 2, y: z.cy - z.h / 2 });
+const pct = (s: { x: number; y: number }, z: View) => {
+  const v = settled(z);
+  return { left: `${((s.x - v.x) / v.w) * 100}%`, top: `${((s.y - v.y) / v.h) * 100}%` };
+};
 
 export function GermanyRoute({ active, onDone }: { active: boolean; onDone?: () => void }) {
   const svg = useRef<SVGSVGElement>(null);
@@ -62,6 +80,17 @@ export function GermanyRoute({ active, onDone }: { active: boolean; onDone?: () 
   const routes = useRef<(SVGPathElement | null)[]>([]);
   const pins = useRef<(SVGGElement | null)[]>([]);
   const dot = useRef<SVGCircleElement>(null);
+  const cities = useRef<(SVGGElement | null)[]>([]);
+  const box = useRef<HTMLDivElement>(null);
+  const [wide, setWide] = useState(true);
+  useEffect(() => {
+    const el = box.current;
+    if (!el) return;
+    const ro = new ResizeObserver(([e]) => setWide(e.contentRect.width >= 520));
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+  const ZOOM = wide ? ZOOM_WIDE : ZOOM_NARROW;
   const [stage, setStage] = useState(-2); // -2 country, -1 flying in, 0..4 stop reached
   const [done, setDone] = useState(false);
   const [focus, setFocus] = useState<number | null>(null);
@@ -83,7 +112,7 @@ export function GermanyRoute({ active, onDone }: { active: boolean; onDone?: () 
 
     const frame = (now: number) => {
       const t = still ? ROUTE_MS : now - t0;
-      const cam = camera(t);
+      const cam = camera(t, ZOOM);
       el.setAttribute("viewBox", `${cam.x} ${cam.y} ${cam.w} ${cam.h}`);
       const upx = cam.h / (el.clientHeight || 1); // map units per CSS pixel
 
@@ -93,6 +122,13 @@ export function GermanyRoute({ active, onDone }: { active: boolean; onDone?: () 
       }
       if (region.current) region.current.style.strokeWidth = String(1.5 * upx);
       if (region.current) region.current.style.opacity = String(prog(t, 500, 900) * (1 - prog(t, Z0 + 600, Z1)));
+
+      // cities ride along with the camera at a constant on-screen size
+      cities.current.forEach((g, i) => {
+        if (!g) return;
+        g.setAttribute("transform", `translate(${CITIES[i].x} ${CITIES[i].y}) scale(${upx})`);
+        g.style.opacity = String(prog(t, 400, 1000));
+      });
 
       let st = t < Z0 ? -2 : -1;
       for (let i = 0; i < STOPS.length; i++) if (t >= arrive(i)) st = i;
@@ -154,14 +190,14 @@ export function GermanyRoute({ active, onDone }: { active: boolean; onDone?: () 
       frame(now);
     });
     return () => cancelAnimationFrame(raf);
-  }, [active, run]);
+  }, [active, run, ZOOM]);
 
   const status =
     stage === -2 ? "Germany" : stage === -1 ? "Lower Franconia, Bavaria" : `Stop ${stage + 1} of ${STOPS.length}`;
 
   return (
-    <div className="map-grid relative aspect-[1280/513] w-full overflow-hidden rounded-2xl border border-line bg-bg-2">
-      <svg ref={svg} aria-hidden viewBox={`${zv.x} ${zv.y} ${zv.w} ${zv.h}`} className="absolute inset-0 h-full w-full">
+    <div ref={box} className="map-grid relative aspect-[1280/513] w-full overflow-hidden rounded-2xl border border-line bg-bg-2">
+      <svg ref={svg} aria-hidden viewBox={`${FULL.cx - (FULL.h * A) / 2} ${FULL.cy - FULL.h / 2} ${FULL.h * A} ${FULL.h}`} className="absolute inset-0 h-full w-full">
         <path
           ref={outline}
           d={DE_PATH}
@@ -179,6 +215,21 @@ export function GermanyRoute({ active, onDone }: { active: boolean; onDone?: () 
           strokeWidth={0}
           style={{ opacity: 0 }}
         />
+        {CITIES.map((c, i) => (
+          <g
+            key={c.name}
+            ref={(n) => {
+              cities.current[i] = n;
+            }}
+            transform={`translate(${c.x} ${c.y}) scale(0)`}
+            style={{ opacity: 0 }}
+          >
+            <circle r={2.5} className="fill-ink-3" />
+            <text x={c.left ? -6 : 6} dy="0.35em" textAnchor={c.left ? "end" : "start"} className="fill-ink-3 font-mono text-[11px]">
+              {c.name}
+            </text>
+          </g>
+        ))}
         {segs.map((d, i) => (
           <path
             key={d}
@@ -223,10 +274,10 @@ export function GermanyRoute({ active, onDone }: { active: boolean; onDone?: () 
             onPointerLeave={() => setFocus(null)}
             onFocus={() => setFocus(i)}
             onBlur={() => setFocus(null)}
-            style={pct(s)}
+            style={pct(s, ZOOM)}
             className={`absolute -translate-y-1/2 whitespace-nowrap text-left transition-[opacity,translate,filter] duration-500 ease-glide ${
               s.side === "r" ? "pl-3.5" : "-translate-x-full pr-3.5 text-right"
-            } ${shown ? (current ? "opacity-100 blur-0" : "opacity-45 blur-0") : "pointer-events-none opacity-0 blur-[2px]"}`}
+            } ${shown ? (current ? "opacity-100 blur-0" : "pointer-events-auto opacity-0") : "pointer-events-none opacity-0 blur-[2px]"}`}
           >
             <span className={`block text-[12px] font-semibold leading-tight tracking-tight sm:text-[14px] ${current ? "text-ink" : "text-ink-2"}`}>
               {s.name}
