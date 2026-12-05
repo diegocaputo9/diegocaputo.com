@@ -161,7 +161,7 @@ export const featured = {
   // to the value when it scrolls in, flashing green on each step, and stops there
   stats: [
     { value: 112, label: "learner accounts", live: true },
-    { value: 12, label: "certificates earned" },
+    { value: 12, label: "certificates issued" },
     { value: 4, label: "countries" },
   ],
   statsAsOf: "Dec 2026",

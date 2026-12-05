@@ -46,14 +46,14 @@ export function Featured({ title = "Selected work", phoneCompact, asH1, intro }:
               />
               </a>
               {/* platform numbers; the first ticks up like a live counter */}
-              <dl className="grid grid-cols-3 gap-3 px-3 lg:px-2">
+              <dl className="grid grid-cols-3">
                 {featured.stats.map((st, i) => (
-                  <div key={st.label} className={i ? "border-l border-line pl-4 md:pl-6" : ""}>
+                  <div key={st.label} className={`text-center ${i ? "border-l border-line" : ""}`}>
                     <dt className="sr-only">{st.label}</dt>
                     <dd>
-                      <p className="flex items-center gap-2 font-mono text-[26px] font-medium leading-none tracking-tight text-ink md:text-[32px]">
+                      <p className="relative inline-flex items-center justify-center font-mono text-[26px] font-medium leading-none tracking-tight text-ink md:text-[32px]">
                         {st.live ? <LiveCount value={st.value} /> : st.value}
-                        {st.live && <span aria-hidden className="live-dot" />}
+                        {st.live && <span aria-hidden className="live-dot absolute -right-3.5 top-1/2 -translate-y-1/2" />}
                       </p>
                       <p className="mt-2 text-[13px] leading-snug text-ink-3">{st.label}</p>
                     </dd>
