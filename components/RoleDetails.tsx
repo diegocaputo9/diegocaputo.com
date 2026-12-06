@@ -13,8 +13,10 @@ export function RoleDetails({
   children,
   dotEnter,
   log,
+  phonePoints,
 }: {
   log?: Log;
+  phonePoints?: string[]; // summary points hidden on phones; shown at the top of the panel there instead
   dotEnter?: string; // guide dot: the first role's + takes over earlier, right under the title
   title: string;
   details?: string[];
@@ -71,6 +73,11 @@ export function RoleDetails({
       >
         <div className="overflow-hidden">
           <div className="glass mt-4 max-w-[70ch] space-y-2.5 rounded-panel p-4 md:p-5">
+            {phonePoints?.map((d) => (
+              <p key={d} className="text-[15px] leading-relaxed text-ink-2 md:hidden">
+                {d}
+              </p>
+            ))}
             {details.map((d) => (
               <p key={d} className="text-[15px] leading-relaxed text-ink-2">
                 {d}

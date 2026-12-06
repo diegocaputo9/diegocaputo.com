@@ -2,6 +2,7 @@ import { speaking } from "@/content/site";
 import { Pareto } from "./Blueprint";
 import { InviteForm } from "./InviteForm";
 import { LessonBanner } from "./LessonBanner";
+import { PhoneText } from "./PhoneText";
 import { Reveal } from "./Reveal";
 import { SpeakingPhotos } from "./SpeakingPhotos";
 
@@ -14,7 +15,7 @@ export function Speaking() {
       <div className="grid gap-6 md:grid-cols-[1fr_auto] md:items-center">
         <Reveal>
           <h2 className="text-4xl font-semibold tracking-[-0.03em] text-ink md:text-5xl">{speaking.title}</h2>
-          <p className="mt-5 max-w-[56ch] text-lg leading-relaxed text-ink-2">{speaking.lede}</p>
+          <p className="mt-5 max-w-[56ch] text-lg leading-relaxed text-ink-2"><PhoneText short={speaking.ledeShort}>{speaking.lede}</PhoneText></p>
         </Reveal>
         <div className="relative">
           <Pareto className="pointer-events-none absolute bottom-[calc(100%+52px)] left-1/2 -z-10 hidden w-[150px] -translate-x-[70%] md:block" />

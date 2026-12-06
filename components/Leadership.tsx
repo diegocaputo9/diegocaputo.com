@@ -6,6 +6,7 @@ import { CertLink } from "./CertLink";
 import { CountUp } from "./CountUp";
 import { GlassCard } from "./GlassCard";
 import { NewsList } from "./NewsList";
+import { PhoneText } from "./PhoneText";
 import { Reveal, RevealItem } from "./Reveal";
 
 export function Leadership() {
@@ -20,12 +21,12 @@ export function Leadership() {
       </Reveal>
 
       {/* Leadership: one feature card + two quieter rows */}
-      <div className="mt-14 grid gap-5 lg:grid-cols-[1.1fr_0.9fr]">
+      <div className="mt-10 grid gap-5 md:mt-14 lg:grid-cols-[1.1fr_0.9fr]">
         <Reveal>
           <GlassCard tilt={2} className="rounded-card p-7 md:p-9">
             <p className="font-mono text-[12px] text-ink-3">{lead.period}</p>
             <h3 className="mt-2 text-2xl font-semibold tracking-tight text-ink">{lead.title}</h3>
-            <p className="mt-3 text-[15px] leading-relaxed text-ink-2">{lead.text}</p>
+            <p className="mt-3 text-[15px] leading-relaxed text-ink-2"><PhoneText short={lead.short}>{lead.text}</PhoneText></p>
             <dl className="mt-8 grid grid-cols-3 gap-4 border-t border-line pt-6">
               {[
                 ["230", "members"],
@@ -50,7 +51,7 @@ export function Leadership() {
             <Reveal key={l.title} delay={0.03 * (i + 1)} className="border-t border-line py-6 first:border-t-0 first:pt-2 lg:first:pt-6">
               <p className="font-mono text-[12px] text-ink-3">{l.period}</p>
               <h3 className="mt-1 text-lg font-semibold tracking-tight text-ink">{l.title}</h3>
-              <p className="mt-2 text-[15px] leading-relaxed text-ink-2">{l.text}</p>
+              <p className="mt-2 text-[15px] leading-relaxed text-ink-2"><PhoneText short={l.short}>{l.text}</PhoneText></p>
               {l.certificate && <CertLink {...l.certificate} className="mt-3" />}
             </Reveal>
           ))}
@@ -152,10 +153,10 @@ export function Leadership() {
         </Reveal>
       </div>
 
-      {/* In the news: four on phones, five on larger screens, with a quiet link to the full list */}
+      {/* In the news: two on phones, five on larger screens, with a quiet link to the full list */}
       <Reveal className="mx-auto mt-14 max-w-[1060px] md:mt-20">
         <h3 className="text-xl font-semibold tracking-tight text-ink">In the news</h3>
-        <NewsList phoneLimit={4} limit={5} />
+        <NewsList phoneLimit={2} limit={5} />
       </Reveal>
     </section>
   );

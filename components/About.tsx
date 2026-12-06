@@ -3,6 +3,7 @@ import { about } from "@/content/site";
 import { AiSparkle } from "./AiSparkle";
 import { FitCheck } from "./Blueprint";
 import { GlassCard } from "./GlassCard";
+import { PhoneText } from "./PhoneText";
 import { Reveal } from "./Reveal";
 
 // Sits right after the hero: who Diego is, then the numbers row (Stats) as evidence.
@@ -13,7 +14,7 @@ export function About() {
         <Reveal>
           <h2 className="text-4xl font-semibold tracking-[-0.03em] text-ink md:text-5xl">About</h2>
           <p className="mt-6 max-w-[44ch] text-2xl leading-snug tracking-tight text-ink-2 md:text-[26px]">
-            {about.body}
+            <PhoneText short={about.bodyShort}>{about.body}</PhoneText>
           </p>
           <p className="mt-6 flex items-center gap-2 text-[15px] text-ink-3">
             <Translate size={18} />
@@ -29,7 +30,9 @@ export function About() {
               <AiSparkle />
               AI in industrial engineering
             </p>
-            <p className="mt-3 text-[15px] leading-relaxed text-ink-2">{about.ai}</p>
+            <p className="mt-3 text-[15px] leading-relaxed text-ink-2">
+              <PhoneText short={about.aiShort}>{about.ai}</PhoneText>
+            </p>
           </GlassCard>
         </Reveal>
       </div>

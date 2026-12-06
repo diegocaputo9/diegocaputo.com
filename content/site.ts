@@ -106,6 +106,7 @@ export const stats = [
 export const speaking = {
   title: "Teaching & speaking",
   lede: "In Auburn's Lean Systems course I run every lab and give lectures each semester for 60 to 80 engineers, and I present research and products to academic and industry audiences.",
+  ledeShort: "I run the labs and lecture in Auburn's Lean Systems course for 60 to 80 engineers a semester, and present to academic and industry audiences.",
   cta: { label: "Invite me to speak" },
   // interactive 3D lesson (components/FlowLab.tsx): the classic one-piece flow exercise
   lesson: {
@@ -150,6 +151,7 @@ export const featured = {
   video: "/work/tiger-motors-loop.mp4", // 1200 px, 2.9 MB, lazy-loaded
   summary:
     "An immersive digital learning environment for Auburn's 4,000 sq ft Integrated Manufacturing Facility, a lab that simulates high-volume automotive production.",
+  short: "Immersive online training built around Auburn's 4,000 sq ft automotive lean lab.",
   points: [
     "Designed and developed the platform end to end, from the site to the learning modules",
     "360° tours of the lab and of students running the production system",
@@ -185,6 +187,7 @@ export type Project = {
   kind: string;
   summary: string;
   year: string;
+  short?: string; // phone wording on the home page
   size: "lg" | "md";
   visual: "plant" | "germany" | "ai" | "asrs" | "standard" | "app";
   photo?: GalleryItem & { credit: string }; // fills the card's visual slot
@@ -212,6 +215,7 @@ export const projects: Project[] = [
     year: "Ongoing",
     summary:
       "Green Belt programs in the United States, Germany and Spain: instruction, industry partnerships and student DMAIC projects, including a vacuum production line at BSH Bosch. Germany 2026 graduates earned the International Lean Six Sigma Green Belt, issued by Auburn and THWS. 2027: Italy, Germany and Spain with new partner companies.",
+    short: "Green Belt programs in the US, Germany and Spain, with DMAIC projects at partners such as BSH Bosch.",
     size: "lg",
     visual: "germany",
     image: {
@@ -334,6 +338,7 @@ export const projects: Project[] = [
     year: "Ongoing",
     summary:
       "A digital Heijunka and Kanban system for the Tiger Motors lab: the heijunka box releases the build mix from customer demand, station tablets show what to build against takt, and a live OEE board tracks the run. Plus websites, data utilities and Lean templates in Python and R, built with AI-assisted development.",
+    short: "A digital Heijunka and Kanban system for the Tiger Motors lab, with station screens and a live OEE board.",
     size: "md",
     visual: "ai",
     video: {
@@ -367,6 +372,7 @@ export const projects: Project[] = [
     year: "2026",
     summary:
       "A centralized management platform for student organizations: communication, records and leadership handovers in one app, with attendance-based points that reward engagement. First place out of Auburn's student teams.",
+    short: "One app for student organizations: communication, records, handovers and attendance points. First place at Auburn.",
     size: "md",
     visual: "app",
     photo: {
@@ -641,11 +647,12 @@ export const experience: Role[] = [
   },
 ];
 
-export const leadership: { title: string; period: string; text: string; certificate?: CertRef }[] = [
+export const leadership: { title: string; period: string; text: string; short?: string; certificate?: CertRef }[] = [
   {
     title: "President, SME Auburn",
     period: "2025 - 2026",
     text: "Grew membership from 170 to 230, doubled the officer board from 5 to 10, raised $8,000+ in funding and grants, and organized 6+ events. Now graduate advisor.",
+    short: "Grew membership from 170 to 230, doubled the officer board and raised $8,000+. Now graduate advisor.",
   },
   {
     title: "Vice President, SHPE Auburn",
@@ -660,6 +667,7 @@ export const leadership: { title: string; period: string; text: string; certific
     title: "Industry and outreach",
     period: "2022 - 2026",
     text: "Took the Lean Systems class to a Kia plant visit. Lab tours for E-Day, visiting candidates, a DoD panel and Boy Scouts training day. Senior design judge for 4 teams.",
+    short: "A Kia plant visit with the Lean Systems class, lab tours for E-Day and a DoD panel, and senior design judging.",
   },
 ];
 
@@ -898,7 +906,9 @@ export const certificates: {
 
 export const about = {
   body: "I grew up in a family of engineers and started my career in the Dominican Republic. Now I'm finishing a PhD at Auburn on how lean manufacturing is taught and evaluated. I've supervised a plant floor, built data pipelines for a bank regulator, and today I teach lean inside a working automotive learning lab.",
+  bodyShort: "An engineer from the Dominican Republic, finishing a PhD at Auburn on how lean manufacturing is taught. I've run a plant floor, built data pipelines for a bank regulator, and now teach lean in an automotive learning lab.",
   ai: "I use AI the way a good engineer uses any tool: to see the system faster. That means AI-assisted software for analysis and training, evaluating models for technical accuracy, and teaching engineers to use it with judgment.",
+  aiShort: "I use AI to see the system faster: AI-assisted analysis and training tools, model evaluation, and teaching engineers to use it with judgment.",
   research: [
     "Lean manufacturing training and evaluation",
     "Continuous improvement and operational excellence",
@@ -919,14 +929,17 @@ export const outside = {
     youtube: { label: "YouTube", href: "https://www.youtube.com/c/DiegoCaputoDrone" },
   },
   lede: "Outside research, I run DDrone, a side business flying drones for engineering work. It's the same habit as the lab: measure first, then decide. Every flight ends in data an engineer can use. On weekends I race with the Auburn Flyers, Auburn's cycling team.",
+  ledeShort: "I run DDrone, a side business flying drones for engineering work, and race with the Auburn Flyers, Auburn's cycling team.",
   photogrammetry: {
     title: "Photogrammetry and 3D terrain",
     text: "Georeferenced flights capture hundreds of overlapping high-resolution photos. Stitching them together produces photo-accurate 3D models and height-accurate topographic maps that can be measured, planned on and compared over time.",
+    short: "Georeferenced flights stitched into measurable 3D models and topographic maps.",
     tags: ["Georeferenced capture", "Image stitching", "3D models", "Topographic maps", "Contours"],
   },
   thermal: {
     title: "Thermal inspection",
     text: "Thermal imaging shows what the eye can't: leaks, failed insulation, trapped moisture and energy losses across roofs, buildings and plant equipment. One flight becomes a ranked list of fixes.",
+    short: "Thermal flights find leaks, failed insulation and energy losses. One flight becomes a ranked list of fixes.",
     tags: ["Leak detection", "Heat loss", "Energy efficiency", "Building envelope"],
   },
   // Auburn Flyers: Auburn University's club cycling race team (SECCC, USA Cycling).
@@ -934,6 +947,7 @@ export const outside = {
   cycling: {
     title: "Auburn Flyers cycling",
     text: "I'm an active member of the Auburn Flyers, Auburn University's cycling race team in the Southeastern Collegiate Cycling Conference (USA Cycling). The same lean habits show up on the bike: plan the work, read the data, improve every week.",
+    short: "Former road captain of the Auburn Flyers, Auburn's collegiate race team (USA Cycling). Plan the work, read the data, improve every week.",
     roles: [
       { title: "Road captain", detail: "Former captain and leader of the road cycling division." },
       { title: "Training", detail: "Coordinated team training rides and race preparation." },

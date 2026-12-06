@@ -3,6 +3,7 @@ import Link from "next/link";
 import { papers, researchIntro, researchMaterials } from "@/content/research";
 import { ValueStream } from "./Blueprint";
 import { FrameworkButton } from "./FrameworkButton";
+import { PhoneText } from "./PhoneText";
 import { Reveal } from "./Reveal";
 
 export function ResearchSnippet() {
@@ -14,15 +15,17 @@ export function ResearchSnippet() {
       <ValueStream className="sketch-fade-left absolute right-0 top-2 -z-10 hidden w-[520px] lg:block" />
       <Reveal>
         <h2 className="text-4xl font-semibold tracking-[-0.03em] text-ink md:text-5xl">Research</h2>
-        <p className="mt-5 max-w-[60ch] text-lg leading-relaxed text-ink-2">{researchIntro.dissertation}</p>
+        <p className="mt-5 max-w-[60ch] text-lg leading-relaxed text-ink-2">
+          <PhoneText short="My dissertation: how Lean training is designed, delivered and evaluated, and how to build it with Lean.">{researchIntro.dissertation}</PhoneText>
+        </p>
       </Reveal>
 
       {/* Papers as ledger rows: venue/status | title + summary | arrow */}
-      <ol data-dot="vline" data-dot-enter="0.82" className="mt-12">
+      <ol data-dot="vline" data-dot-enter="0.82" className="mt-8 md:mt-12">
         {papers.map((p, i) => (
           <Reveal as="li" key={p.slug} delay={i * 0.06} className="border-t border-line last:border-b">
             {/* the whole row links to the paper; the cycle icon (CI/OpEx) opens the framework walkthrough */}
-            <div className="group relative grid gap-3 py-7 transition-colors md:grid-cols-[220px_minmax(0,580px)_1fr_auto] md:gap-10">
+            <div className="group relative grid gap-3 py-5 transition-colors md:py-7 md:grid-cols-[220px_minmax(0,580px)_1fr_auto] md:gap-10">
               <div className={p.slug === "ci-opex" ? "max-md:pr-20" : undefined}>
                 <p className="font-mono text-[12px] text-ink-3">{p.year}</p>
                 <p className="mt-1 text-[14px] font-medium leading-snug text-ink">{p.venue}</p>
@@ -34,7 +37,7 @@ export function ResearchSnippet() {
                     {p.short}
                   </Link>
                 </h3>
-                <p className="mt-2 max-w-[62ch] text-[15px] leading-relaxed text-ink-2">{p.summary}</p>
+                <p className="mt-2 max-w-[62ch] text-[15px] leading-relaxed text-ink-2 max-md:hidden">{p.summary}</p>
               </div>
               {p.slug === "ci-opex" ? (
                 <FrameworkButton className="max-md:absolute max-md:right-0 max-md:top-5 md:self-center md:justify-self-start" />

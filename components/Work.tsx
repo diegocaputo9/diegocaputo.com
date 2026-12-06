@@ -11,6 +11,7 @@ import Link from "next/link";
 import { projects, type Project } from "@/content/site";
 import { Gallery } from "./Gallery";
 import { GlassCard } from "./GlassCard";
+import { PhoneText } from "./PhoneText";
 import { PressSlider } from "./PressSlider";
 import { Reveal } from "./Reveal";
 import { LoopVideo } from "./LoopVideo";
@@ -121,23 +122,25 @@ export function Work({ phoneKeep, phoneOrder }: { phoneKeep?: string[]; phoneOrd
                 <div className="px-3 pb-3 pt-5">
                   <p className="text-[14px] font-semibold tracking-tight text-ink-2">{p.kind}</p>
                   <h3 className="mt-1 text-xl font-semibold tracking-tight text-ink">{p.title}</h3>
-                  <p className="mt-2 max-w-[52ch] text-[15px] leading-relaxed text-ink-2">{p.summary}</p>
+                  <p className="mt-2 max-w-[52ch] text-[15px] leading-relaxed text-ink-2">
+                    <PhoneText short={p.short} off={!phoneKeep}>{p.summary}</PhoneText>
+                  </p>
                   {p.press && (
                     <a
                       href={p.press.href}
                       target="_blank"
                       rel="noreferrer"
                       hrefLang="de"
-                      className="group/press mt-5 flex items-start gap-3 rounded-2xl transition-[color,background-color,border-color,scale] duration-200 ease-glide active:scale-[0.97] md:border md:border-line md:p-3.5 md:hover:border-accent/40 md:hover:bg-accent/[0.04]"
+                      className={`group/press mt-5 flex ${phoneKeep ? "max-md:mt-3 max-md:items-center" : ""} items-start gap-3 rounded-2xl transition-[color,background-color,border-color,scale] duration-200 ease-glide active:scale-[0.97] md:border md:border-line md:p-3.5 md:hover:border-accent/40 md:hover:bg-accent/[0.04]`}
                     >
                       <span className="min-w-0 flex-1">
                         <span className="block text-[12px] font-medium uppercase tracking-[0.08em] text-ink-3">
                           In the press · {p.press.outlet} · {p.press.date}
                         </span>
-                        <span lang="de" className="mt-1 block text-[14px] font-medium leading-snug text-ink">
+                        <span lang="de" className={`mt-1 block text-[14px] font-medium leading-snug text-ink ${phoneKeep ? "max-md:hidden" : ""}`}>
                           {p.press.title}
                         </span>
-                        <span className="mt-1 block text-[13px] text-ink-3">Article in German</span>
+                        <span className={`mt-1 block text-[13px] text-ink-3 ${phoneKeep ? "max-md:hidden" : ""}`}>Article in German</span>
                       </span>
                       <ArrowUpRight
                         size={17}
@@ -149,7 +152,9 @@ export function Work({ phoneKeep, phoneOrder }: { phoneKeep?: string[]; phoneOrd
                   {p.gallery && p.visual === "plant" ? (
                     <SawmillFlow label={p.gallery.label} caption={p.gallery.items[0].short ?? p.gallery.items[0].caption} />
                   ) : p.gallery && (
-                    <Gallery variant={p.gallery.wide ? "wide" : "strip"} label={p.gallery.label} items={p.gallery.items} phoneMax={phoneKeep ? 2 : undefined} />
+                    <div className={phoneKeep ? "max-md:hidden" : ""}>
+                      <Gallery variant={p.gallery.wide ? "wide" : "strip"} label={p.gallery.label} items={p.gallery.items} phoneMax={phoneKeep ? 2 : undefined} />
+                    </div>
                   )}
                 </div>
               </GlassCard>

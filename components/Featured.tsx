@@ -5,6 +5,7 @@ import { TaktClock } from "./Blueprint";
 import { GlassCard } from "./GlassCard";
 import { LiveCount } from "./LiveCount";
 import { LoopVideo } from "./LoopVideo";
+import { PhoneText } from "./PhoneText";
 import { Reveal } from "./Reveal";
 
 // phoneCompact: hide the bullet list on phones (home page).
@@ -73,7 +74,9 @@ export function Featured({ title = "Selected work", phoneCompact, asH1, intro }:
                 </span>
               </p>
               <h3 className="mt-1 text-2xl font-semibold tracking-tight text-ink md:text-3xl">{featured.title}</h3>
-              <p className="mt-3 text-[15px] leading-relaxed text-ink-2">{featured.summary}</p>
+              <p className="mt-3 text-[15px] leading-relaxed text-ink-2">
+                <PhoneText short={featured.short} off={!phoneCompact}>{featured.summary}</PhoneText>
+              </p>
               <ul className={`mt-5 space-y-2.5 ${phoneCompact ? "max-md:hidden" : ""}`}>
                 {featured.points.map((p) => (
                   <li key={p} className="flex gap-2.5 text-[14px] leading-snug text-ink-2">
@@ -82,12 +85,14 @@ export function Featured({ title = "Selected work", phoneCompact, asH1, intro }:
                   </li>
                 ))}
               </ul>
-              <div className="mt-7 flex flex-wrap gap-3">
+              <div className={`mt-7 flex gap-3 ${phoneCompact ? "max-md:mt-5 max-md:flex-nowrap" : ""} flex-wrap`}>
                 <Link
                   href="/work/tiger-motors/"
                   className="btn btn-sm btn-primary w-fit"
                 >
-                  <span className="btn-label">Read the case study</span>
+                  <span className="btn-label whitespace-nowrap">
+                    <PhoneText short="Case study" off={!phoneCompact}>Read the case study</PhoneText>
+                  </span>
                   <span className="btn-cell">
                     <ArrowRight size={15} weight="bold" />
                   </span>
@@ -100,7 +105,7 @@ export function Featured({ title = "Selected work", phoneCompact, asH1, intro }:
                   style={{ "--nudge": "2px -2px" } as React.CSSProperties}
                   className="btn btn-sm btn-frame w-fit"
                 >
-                  Visit the site
+                  <span className="whitespace-nowrap"><PhoneText short="Visit site" off={!phoneCompact}>Visit the site</PhoneText></span>
                   <ArrowUpRight size={15} weight="bold" />
                 </a>
               </div>

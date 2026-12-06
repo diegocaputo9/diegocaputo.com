@@ -2,14 +2,16 @@ import { InstagramLogo, YoutubeLogo } from "@phosphor-icons/react/dist/ssr";
 import { outside } from "@/content/site";
 import { ControlChart } from "./Blueprint";
 import { Gallery } from "./Gallery";
+import { PhoneText } from "./PhoneText";
 import { Reveal } from "./Reveal";
 import { TerrainViewer } from "./TerrainViewer";
 import { ThermalCompare } from "./ThermalCompare";
 import { findings } from "./thermal/photo";
 
+// keyword chips: computers only (phones keep the page short)
 function Tags({ items }: { items: string[] }) {
   return (
-    <ul className="mt-6 flex flex-wrap gap-x-2 gap-y-2.5">
+    <ul className="mt-6 flex flex-wrap gap-x-2 gap-y-2.5 max-md:hidden">
       {items.map((t) => (
         <li key={t} className="bracket text-[13px] text-ink-2">
           {t}
@@ -32,7 +34,7 @@ export function Outside() {
       <Reveal className="grid items-end gap-8 lg:grid-cols-[1fr_auto] lg:gap-14">
         <div>
           <h2 className="text-4xl font-semibold tracking-[-0.03em] text-ink md:text-5xl">Outside the lab</h2>
-          <p className="mt-4 max-w-[60ch] text-lg leading-relaxed text-ink-2">{outside.lede}</p>
+          <p className="mt-4 max-w-[60ch] text-lg leading-relaxed text-ink-2"><PhoneText short={outside.ledeShort}>{outside.lede}</PhoneText></p>
         </div>
         <div className="glass flex w-fit items-center gap-4 rounded-3xl p-3 pr-4 lg:w-[360px]">
           {/* eslint-disable-next-line @next/next/no-img-element -- static export, small pre-sized logo */}
@@ -76,11 +78,11 @@ export function Outside() {
         <Reveal className="grid gap-6 lg:grid-cols-[1fr_auto] lg:items-start lg:gap-14">
           <div>
             <h3 className="text-2xl font-semibold tracking-tight text-ink">{p.title}</h3>
-            <p className="mt-3 max-w-[64ch] text-[15px] leading-relaxed text-ink-2">{p.text}</p>
+            <p className="mt-3 max-w-[64ch] text-[15px] leading-relaxed text-ink-2"><PhoneText short={p.short}>{p.text}</PhoneText></p>
           </div>
           <div className="lg:w-[360px] [&>ul]:mt-0">
             <Tags items={p.tags} />
-            <p className="mt-4 text-[13px] text-ink-3">
+            <p className="text-[13px] text-ink-3 md:mt-4">
               <span className="sm:hidden">Drag sideways to rotate, pinch to zoom, tap to read the elevation.</span>
               <span className="hidden sm:inline">
                 Drag to rotate. Pinch, or hold Ctrl and scroll, to zoom. Hover to read the elevation.
@@ -97,8 +99,8 @@ export function Outside() {
         <ControlChart className="pointer-events-none absolute -top-20 right-0 -z-10 hidden w-[190px] lg:block" />
         <Reveal className="lg:order-2">
           <h3 className="text-2xl font-semibold tracking-tight text-ink">{t.title}</h3>
-          <p className="mt-3 text-[15px] leading-relaxed text-ink-2">{t.text}</p>
-          <ol className="mt-6 space-y-3">
+          <p className="mt-3 text-[15px] leading-relaxed text-ink-2"><PhoneText short={t.short}>{t.text}</PhoneText></p>
+          <ol className="mt-6 space-y-3 max-md:hidden">
             {findings.map((f) => (
               <li key={f.n} data-finding={f.n} className="finding flex gap-3">
                 <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-ink font-mono text-[12px] text-bg">
@@ -120,8 +122,8 @@ export function Outside() {
       <div className="mt-14 grid items-center gap-10 md:mt-20 lg:grid-cols-[0.8fr_1.2fr] lg:gap-14">
         <Reveal>
           <h3 className="text-2xl font-semibold tracking-tight text-ink">{c.title}</h3>
-          <p className="mt-3 text-[15px] leading-relaxed text-ink-2">{c.text}</p>
-          <ul data-dot="sweep" data-dot-sweep="light" className="mt-6 space-y-3">
+          <p className="mt-3 text-[15px] leading-relaxed text-ink-2"><PhoneText short={c.short}>{c.text}</PhoneText></p>
+          <ul data-dot="sweep" data-dot-sweep="light" className="mt-6 space-y-3 max-md:hidden">
             {c.roles.map((r) => (
               <li key={r.title} className="flex gap-3">
                 <span aria-hidden data-dot-item className="guide-tint guide-rm-accent mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full bg-current text-ink-3" />
