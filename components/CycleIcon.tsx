@@ -13,7 +13,7 @@ export function CycleIcon({ size = 22, className = "" }: { size?: number; classN
               cx={+(8 * Math.cos(a)).toFixed(2)}
               cy={+(8 * Math.sin(a)).toFixed(2)}
               r={i === 0 ? 2.4 : 1.9}
-              className={i === 0 ? "cycle-lead fill-accent" : "fill-current"}
+              className={i === 0 ? "fill-accent" : "fill-current"}
               stroke="var(--bg)"
               strokeWidth={1}
             />

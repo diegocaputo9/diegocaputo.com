@@ -2,7 +2,7 @@ import { ArrowRight, ArrowUpRight, FilePdf } from "@phosphor-icons/react/dist/ss
 import Link from "next/link";
 import { papers, researchIntro, researchMaterials } from "@/content/research";
 import { ValueStream } from "./Blueprint";
-import { CycleIcon } from "./CycleIcon";
+import { FrameworkButton } from "./FrameworkButton";
 import { Reveal } from "./Reveal";
 
 export function ResearchSnippet() {
@@ -37,18 +37,7 @@ export function ResearchSnippet() {
                 <p className="mt-2 max-w-[62ch] text-[15px] leading-relaxed text-ink-2">{p.summary}</p>
               </div>
               {p.slug === "ci-opex" ? (
-                <Link
-                  href="/research/opex-framework/"
-                  aria-label="Walk through the five-phase framework"
-                  className="group/cycle relative z-10 flex flex-col items-center gap-1.5 self-center rounded-panel px-2 py-1.5 text-ink-2 transition-[color,scale] duration-300 ease-glide hover:text-ink active:scale-[0.97] max-md:absolute max-md:right-0 max-md:top-5 md:justify-self-start"
-                >
-                  <span className="cycle-btn grid h-14 w-14 place-items-center rounded-full border border-line bg-bg/70 shadow-[0_1px_2px_rgb(0_0_0/0.06)] backdrop-blur-sm transition-[border-color,box-shadow,scale] duration-300 ease-glide group-hover/cycle:scale-105 group-hover/cycle:border-accent/50 group-hover/cycle:shadow-[0_0_0_4px_color-mix(in_oklab,var(--accent)_12%,transparent)] md:h-[72px] md:w-[72px]">
-                    <CycleIcon size={38} className="md:h-12 md:w-12" />
-                  </span>
-                  <span className="whitespace-nowrap font-mono text-[11px] text-ink-3 transition-colors group-hover/cycle:text-accent">
-                    Framework
-                  </span>
-                </Link>
+                <FrameworkButton className="max-md:absolute max-md:right-0 max-md:top-5 md:self-center md:justify-self-start" />
               ) : (
                 <span aria-hidden className="hidden md:block" />
               )}
