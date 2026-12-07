@@ -16,6 +16,7 @@ import { PressSlider } from "./PressSlider";
 import { Reveal } from "./Reveal";
 import { LoopVideo } from "./LoopVideo";
 import { OpeningBox } from "./OpeningBox";
+import { PhotoCollage } from "./PhotoCollage";
 import { RunSheets } from "./RunSheets";
 import { SawmillFlow } from "./SawmillFlow";
 
@@ -105,10 +106,18 @@ export function Work({ phoneKeep, phoneOrder }: { phoneKeep?: string[]; phoneOrd
                   <RunSheets year={p.year} />
                 ) : (
                   <div
-                    className={`relative min-h-28 flex-1 overflow-hidden rounded-2xl bg-gradient-to-br from-zinc-100/80 to-zinc-200/40 dark:from-zinc-800/50 dark:to-zinc-900/30 ${texture[p.visual]}`}
+                    className={`relative ${p.collage ? "min-h-64 md:min-h-28" : "min-h-28"} flex-1 overflow-hidden rounded-2xl bg-gradient-to-br from-zinc-100/80 to-zinc-200/40 dark:from-zinc-800/50 dark:to-zinc-900/30 ${texture[p.visual]}`}
                   >
+                    {p.collage && (
+                      <Gallery items={p.collage} label={`${p.title}: photos`}>
+                        <PhotoCollage items={p.collage} />
+                      </Gallery>
+                    )}
                     {p.visual === "asrs" ? (
-                      <OpeningBox className="absolute bottom-4 left-4 transition-transform duration-500 ease-glide group-hover:-translate-y-1" />
+                      // the box sits on a small glass chip over the photos
+                      <span className={`pointer-events-none absolute z-10 ${p.collage ? "bottom-3 left-3 rounded-xl bg-white/75 p-1 shadow-[0_2px_10px_rgb(0_0_0/0.18)] backdrop-blur-md dark:bg-zinc-900/60" : "bottom-4 left-4"}`}>
+                        <OpeningBox className="transition-transform duration-500 ease-glide group-hover:-translate-y-1" />
+                      </span>
                     ) : (
                       <Icon
                         size={38}
@@ -116,7 +125,7 @@ export function Work({ phoneKeep, phoneOrder }: { phoneKeep?: string[]; phoneOrd
                         className="absolute bottom-4 left-4 text-ink-3 transition-transform duration-500 ease-glide group-hover:-translate-y-1"
                       />
                     )}
-                    <span className="absolute right-4 top-3 font-mono text-[12px] text-ink-3">{p.year}</span>
+                    <span className={`absolute z-10 font-mono text-[12px] ${p.collage ? "right-3 top-2.5 rounded-md bg-black/45 px-1.5 py-0.5 text-white backdrop-blur-sm" : "right-4 top-3 text-ink-3"}`}>{p.year}</span>
                   </div>
                 )}
                 <div className="px-3 pb-3 pt-5">

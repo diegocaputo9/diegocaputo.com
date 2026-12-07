@@ -191,6 +191,7 @@ export type Project = {
   size: "lg" | "md";
   visual: "plant" | "germany" | "ai" | "asrs" | "standard" | "app";
   photo?: GalleryItem & { credit: string }; // fills the card's visual slot
+  collage?: GalleryItem[]; // up to four photos that take turns growing to fill the visual slot
   photoMore?: GalleryItem[]; // further photos: the slot crossfades through them (same 3:2 shape)
   video?: { src: string; poster: string; label: string; credit: string }; // looping screen recording in the visual slot
   gallery?: { label: string; items: GalleryItem[]; wide?: boolean }; // thumbnails under the text (wide: one full-width figure)
@@ -356,6 +357,48 @@ export const projects: Project[] = [
       "Advised teams optimizing ASRS material handling routes, and building standard work, validation against customer demand and barcode integration for a manufacturing cell.",
     size: "lg",
     visual: "asrs",
+    collage: [
+      {
+        thumb: "/work/senior-design/oee-board-800.webp",
+        thumbSet: "/work/senior-design/oee-board-800.webp 800w, /work/senior-design/oee-board-2000.webp 2000w",
+        src: "/work/senior-design/oee-board-2000.webp",
+        alt: "Diego Caputo explaining the live OEE board to an industry group in safety vests in the Tiger Motors lab",
+        caption: "Explaining the live OEE board in the Tiger Motors lab",
+        width: 2000,
+        height: 1333,
+        position: "50% 40%",
+      },
+      {
+        thumb: "/work/senior-design/lab-tour-2024-800.webp",
+        thumbSet: "/work/senior-design/lab-tour-2024-800.webp 800w, /work/senior-design/lab-tour-2024-2000.webp 2000w",
+        src: "/work/senior-design/lab-tour-2024-2000.webp",
+        alt: "Diego Caputo leading an industry training group through the Tiger Motors lab",
+        caption: "Honda training in the Tiger Motors lab, 2024",
+        width: 1423,
+        height: 2000,
+        position: "50% 45%",
+      },
+      {
+        thumb: "/work/senior-design/industry-line-800.webp",
+        thumbSet: "/work/senior-design/industry-line-800.webp 800w, /work/senior-design/industry-line-2000.webp 2000w",
+        src: "/work/senior-design/industry-line-2000.webp",
+        alt: "Diego Caputo addressing an industry training group beside the assembly line",
+        caption: "Industry training on the Tiger Motors line, 2025",
+        width: 1500,
+        height: 2000,
+        position: "50% 55%",
+      },
+      {
+        thumb: "/work/senior-design/line-walk-800.webp",
+        thumbSet: "/work/senior-design/line-walk-800.webp 800w, /work/senior-design/line-walk-2000.webp 2000w",
+        src: "/work/senior-design/line-walk-2000.webp",
+        alt: "Diego Caputo pointing out a station on the assembly line to an industry visitor",
+        caption: "Walking an industry team through the line, 2025",
+        width: 2000,
+        height: 1125,
+        position: "45% 50%",
+      },
+    ],
   },
   {
     title: "Lab standard work system",

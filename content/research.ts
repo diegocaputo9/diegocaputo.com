@@ -1,3 +1,4 @@
+import type { GalleryItem } from "./site";
 // Research papers, described for the site from the manuscripts in
 // ~/Desktop/C.I. OpEx and ~/Desktop/Dissertation Lego Lab (Nov 2026).
 // These are plain-language descriptions, not the submitted abstracts.
@@ -156,6 +157,7 @@ export const presentations: {
   note?: string;
   // poster PDF plus a small preview image (public/research)
   poster?: { href: string; image: string; imageSet: string; alt: string };
+  photo?: GalleryItem; // presenting the poster, shown beside its thumbnail
 }[] = [
   {
     title: "Strategies for building an Operational Excellence program",
@@ -181,6 +183,16 @@ export const presentations: {
       image: "/research/iise-2022-poster-480.webp",
       imageSet: "/research/iise-2022-poster-480.webp 480w, /research/iise-2022-poster-960.webp 960w",
       alt: "Poster: Tiger Motors Lean Education Center, Student Built – Experimental Lean Learning, by Diego Caputo, Wa'ad Tarman, Victoria Ballard and Tom Devall",
+    },
+    photo: {
+      thumb: "/research/iise-2022-presenting-800.webp",
+      thumbSet: "/research/iise-2022-presenting-800.webp 800w, /research/iise-2022-presenting-1600.webp 1600w",
+      src: "/research/iise-2022-presenting-1600.webp",
+      alt: "Diego Caputo and a co-presenter beside the Tiger Motors Lean Education Center poster, holding the IISE Lean Six Sigma & Data Science Conference sign",
+      short: "Presenting it in Atlanta, 2022",
+      caption: "Presenting the Tiger Motors poster at the IISE Lean Six Sigma & Data Science Conference, Atlanta, 2022",
+      width: 1600,
+      height: 720,
     },
   },
 ];

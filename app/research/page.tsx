@@ -6,6 +6,7 @@ import { Gears } from "@/components/Blueprint";
 import { BackHome } from "@/components/BackHome";
 import { CycleIcon } from "@/components/CycleIcon";
 import { Footer } from "@/components/Footer";
+import { Gallery } from "@/components/Gallery";
 import { GlassCard } from "@/components/GlassCard";
 import { Nav } from "@/components/Nav";
 import { academicProfiles } from "@/components/profiles";
@@ -250,7 +251,48 @@ export default function ResearchPage() {
                         <ArrowUpRight size={12} />
                       </a>
                     )}
+                    {/* phones and tablets: the presenting photo under the text */}
+                    {pr.photo && (
+                      <Gallery items={[pr.photo]} label={pr.photo.caption}>
+                        <button type="button" data-open={0} aria-label={`Open photo: ${pr.photo.caption}`} className="group/ph mt-4 block w-full overflow-hidden rounded-xl border border-line lg:hidden">
+                          {/* eslint-disable-next-line @next/next/no-img-element -- static export, pre-sized webp */}
+                          <img
+                            src={pr.photo.thumb}
+                            srcSet={pr.photo.thumbSet}
+                            sizes="(min-width: 768px) 400px, 92vw"
+                            alt={pr.photo.alt}
+                            width={pr.photo.width}
+                            height={pr.photo.height}
+                            loading="lazy"
+                            decoding="async"
+                            className="h-full w-full object-cover transition-transform duration-700 ease-glide group-hover/ph:scale-[1.03]"
+                          />
+                        </button>
+                      </Gallery>
+                    )}
                   </div>
+                  {/* computers: the presenting photo beside the poster thumbnail, same height */}
+                  {pr.photo && (
+                    <Gallery items={[pr.photo]} label={pr.photo.caption}>
+                      <button type="button" data-open={0} aria-label={`Open photo: ${pr.photo.caption}`} className="group/ph hidden shrink-0 self-start text-left lg:block">
+                        <span className="block h-[180px] w-[400px] overflow-hidden rounded-xl border border-line">
+                          {/* eslint-disable-next-line @next/next/no-img-element -- static export, pre-sized webp */}
+                          <img
+                            src={pr.photo.thumb}
+                            srcSet={pr.photo.thumbSet}
+                            sizes="(min-width: 768px) 400px, 92vw"
+                            alt={pr.photo.alt}
+                            width={pr.photo.width}
+                            height={pr.photo.height}
+                            loading="lazy"
+                            decoding="async"
+                            className="h-full w-full object-cover transition-transform duration-700 ease-glide group-hover/ph:scale-[1.03]"
+                          />
+                        </span>
+                        <span className="mt-2 block text-[13px] text-ink-3 transition-colors group-hover/ph:text-accent">{pr.photo.short ?? "Presenting the poster"}</span>
+                      </button>
+                    </Gallery>
+                  )}
                   {pr.poster && (
                     <a
                       href={pr.poster.href}
