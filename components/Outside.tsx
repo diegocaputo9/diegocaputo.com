@@ -3,6 +3,8 @@ import { outside } from "@/content/site";
 import { ControlChart } from "./Blueprint";
 import { Gallery } from "./Gallery";
 import { PhoneText } from "./PhoneText";
+import { PrinterViewer } from "./PrinterViewer";
+import { PrintSteps } from "./PrintSteps";
 import { Reveal } from "./Reveal";
 import { TerrainViewer } from "./TerrainViewer";
 import { ThermalCompare } from "./ThermalCompare";
@@ -27,6 +29,7 @@ export function Outside() {
   const t = outside.thermal;
   const b = outside.brand;
   const c = outside.cycling;
+  const pr = outside.printing;
   return (
     <section id="outside" className="relative isolate mx-auto max-w-[1274px] px-5 py-12 md:px-8 md:py-16">
       {/* drafting rule: draws across as the section scrolls in */}
@@ -163,6 +166,22 @@ export function Outside() {
             />
           </div>
           <p className="mt-3 text-[13px] text-ink-3">Open any photo to see the full set.</p>
+        </Reveal>
+      </div>
+
+      {/* 3D printing: the printer at work beside the text, then the five steps */}
+      <div className="mt-14 md:mt-20">
+        <div className="grid items-center gap-10 lg:grid-cols-[1.2fr_0.8fr] lg:gap-14">
+          <Reveal className="lg:order-2">
+            <h3 className="text-2xl font-semibold tracking-tight text-ink">{pr.title}</h3>
+            <p className="mt-3 text-[15px] leading-relaxed text-ink-2"><PhoneText short={pr.short}>{pr.text}</PhoneText></p>
+          </Reveal>
+          <Reveal delay={0.08} className="lg:order-1">
+            <PrinterViewer />
+          </Reveal>
+        </div>
+        <Reveal delay={0.06} className="mt-8">
+          <PrintSteps steps={pr.steps} />
         </Reveal>
       </div>
     </section>

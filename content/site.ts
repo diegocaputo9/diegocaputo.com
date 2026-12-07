@@ -971,7 +971,7 @@ export const outside = {
     instagram: { handle: "@ddronerd", href: "https://www.instagram.com/ddronerd/" },
     youtube: { label: "YouTube", href: "https://www.youtube.com/c/DiegoCaputoDrone" },
   },
-  lede: "Outside research, I run DDrone, a side business flying drones for engineering work. It's the same habit as the lab: measure first, then decide. Every flight ends in data an engineer can use. On weekends I race with the Auburn Flyers, Auburn's cycling team.",
+  lede: "Outside research, I run DDrone, a side business flying drones for engineering work. It's the same habit as the lab: measure first, then decide. Every flight ends in data an engineer can use. On weekends I race with the Auburn Flyers, Auburn's cycling team, and at my desk I design and 3D print parts.",
   ledeShort: "I run DDrone, a side business flying drones for engineering work, and race with the Auburn Flyers, Auburn's cycling team.",
   photogrammetry: {
     title: "Photogrammetry and 3D terrain",
@@ -984,6 +984,21 @@ export const outside = {
     text: "Thermal imaging shows what the eye can't: leaks, failed insulation, trapped moisture and energy losses across roofs, buildings and plant equipment. One flight becomes a ranked list of fixes.",
     short: "Thermal flights find leaks, failed insulation and energy losses. One flight becomes a ranked list of fixes.",
     tags: ["Leak detection", "Heat loss", "Energy efficiency", "Building envelope"],
+  },
+  // 3D printing: the animated printer (components/printer) plus a five-step
+  // strip. A step without a photo shows as a drawn tile; add photos
+  // (GalleryItem) as they come in and they fill the tiles.
+  printing: {
+    title: "3D printing and rapid prototyping",
+    text: "I design parts in Fusion 360 and print them to test ideas fast: fixtures, brackets, replacement parts and prototypes that go from a sketch to something you can hold the same day. It's lean thinking applied to hardware: build a little, measure, test, change the model and print again.",
+    short: "I design parts in Fusion 360 and print them to test ideas fast: fixtures, brackets, replacement parts and prototypes. Build, measure, test, print again.",
+    steps: [
+      { label: "Design", detail: "Modeled in Fusion 360" },
+      { label: "Print", detail: "Layer by layer" },
+      { label: "Measure", detail: "Calipers against the model" },
+      { label: "Test", detail: "Fit, load and wear" },
+      { label: "Use", detail: "Put to work" },
+    ] as { label: string; detail: string; photo?: GalleryItem }[],
   },
   // Auburn Flyers: Auburn University's club cycling race team (SECCC, USA Cycling).
   // Originals in /Photos/Auburn Flyers cycling (gitignored).
