@@ -1051,16 +1051,16 @@ export const outside = {
       },
       {
         label: "Print",
-        detail: "On a Prusa i3 MK3",
+        detail: "On a Bambu Lab A1",
         photo: {
           thumb: "/outside/printing/print-640.webp",
           thumbSet: "/outside/printing/print-640.webp 640w, /outside/printing/print-1600.webp 1600w",
           src: "/outside/printing/print-1600.webp",
-          alt: "A Prusa i3 MK3 printing a blue part",
-          caption: "Printing on a Prusa i3 MK3",
-          width: 1600,
-          height: 1200,
-          position: "50% 50%",
+          alt: "The finished grey insert on the textured PEI plate of a Bambu Lab A1 printer",
+          caption: "The insert, fresh off a Bambu Lab A1",
+          width: 900,
+          height: 1600,
+          position: "50% 60%",
         },
       },
       {
