@@ -1,19 +1,19 @@
 "use client";
 
-import { Cube, Printer, Ruler, TestTube, Wrench } from "@phosphor-icons/react";
+import { Cube, PencilRuler, Printer, Ruler, TestTube, Wrench } from "@phosphor-icons/react";
 import type { GalleryItem } from "@/content/site";
 import { Gallery } from "./Gallery";
 
-const icons = [Cube, Printer, Ruler, TestTube, Wrench];
+const icons = [Ruler, PencilRuler, TestTube, Cube, Printer, Wrench];
 
-// Design → print → measure → test → use, as a row of tiles. A step with a
+// One project as a row of steps (measure → … → fit). A step with a
 // photo shows it (and opens the viewer); one without shows a drawn tile.
 // Phones: a sideways-scrolling row.
-export function PrintSteps({ steps }: { steps: { label: string; detail: string; photo?: GalleryItem }[] }) {
+export function PrintSteps({ steps, title }: { steps: { label: string; detail: string; photo?: GalleryItem }[]; title?: string }) {
   const photos = steps.flatMap((s) => (s.photo ? [s.photo] : []));
   return (
-    <Gallery items={photos} label="3D printing: design, print, measure, test, use">
-      <ol className="-mx-5 flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 pb-2 [scrollbar-width:none] md:mx-0 md:grid md:grid-cols-5 md:overflow-visible md:px-0 md:pb-0">
+    <Gallery items={photos} label={title ?? "3D printing project"}>
+      <ol className="-mx-5 flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 pb-2 [scrollbar-width:none] md:mx-0 md:grid md:grid-cols-6 md:overflow-visible md:px-0 md:pb-0">
         {steps.map((s, i) => {
           const Icon = icons[i % icons.length];
           const open = s.photo ? photos.indexOf(s.photo) : -1;
@@ -30,7 +30,7 @@ export function PrintSteps({ steps }: { steps: { label: string; detail: string; 
                   <img
                     src={s.photo.thumb}
                     srcSet={s.photo.thumbSet}
-                    sizes="(min-width: 768px) 240px, 44vw"
+                    sizes="(min-width: 768px) 200px, 44vw"
                     alt={s.photo.alt}
                     width={s.photo.width}
                     height={s.photo.height}

@@ -180,8 +180,9 @@ export function Outside() {
             <PrinterViewer />
           </Reveal>
         </div>
-        <Reveal delay={0.06} className="mt-8">
-          <PrintSteps steps={pr.steps} />
+        <Reveal delay={0.06} className="mt-10">
+          <p className="mb-4 text-[12px] font-medium uppercase tracking-[0.08em] text-ink-3">{pr.project}</p>
+          <PrintSteps steps={pr.steps} title={pr.project} />
         </Reveal>
       </div>
     </section>

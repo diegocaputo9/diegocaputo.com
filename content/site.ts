@@ -985,19 +985,98 @@ export const outside = {
     short: "Thermal flights find leaks, failed insulation and energy losses. One flight becomes a ranked list of fixes.",
     tags: ["Leak detection", "Heat loss", "Energy efficiency", "Building envelope"],
   },
-  // 3D printing: the animated printer (components/printer) plus a five-step
-  // strip. A step without a photo shows as a drawn tile; add photos
-  // (GalleryItem) as they come in and they fill the tiles.
+  // 3D printing: the animated printer (components/printer) plus one real
+  // project told in steps (a step without a photo shows as a drawn tile).
   printing: {
+    project: "One project, start to finish: a printed insert for an oval tube",
     title: "3D printing and rapid prototyping",
     text: "I design parts in Fusion 360 and print them to test ideas fast: fixtures, brackets, replacement parts and prototypes that go from a sketch to something you can hold the same day. It's lean thinking applied to hardware: build a little, measure, test, change the model and print again.",
     short: "I design parts in Fusion 360 and print them to test ideas fast: fixtures, brackets, replacement parts and prototypes. Build, measure, test, print again.",
     steps: [
-      { label: "Design", detail: "Modeled in Fusion 360" },
-      { label: "Print", detail: "Layer by layer" },
-      { label: "Measure", detail: "Calipers against the model" },
-      { label: "Test", detail: "Fit, load and wear" },
-      { label: "Use", detail: "Put to work" },
+      {
+        label: "Measure",
+        detail: "Calipers on the tube's opening",
+        photo: {
+          thumb: "/outside/printing/measure-640.webp",
+          thumbSet: "/outside/printing/measure-640.webp 640w, /outside/printing/measure-1600.webp 1600w",
+          src: "/outside/printing/measure-1600.webp",
+          alt: "Digital calipers measuring the oval opening of a tube",
+          caption: "Measuring the tube's oval opening with calipers",
+          width: 1200,
+          height: 1600,
+          position: "50% 60%",
+        },
+      },
+      {
+        label: "Trace",
+        detail: "Inside and outside profiles on a photo",
+        photo: {
+          thumb: "/outside/printing/trace-640.webp",
+          thumbSet: "/outside/printing/trace-640.webp 640w, /outside/printing/trace-1600.webp 1600w",
+          src: "/outside/printing/trace-1600.webp",
+          alt: "Photo of the tube's opening with the outside profile traced in yellow and the inside in blue, a tape measure for scale",
+          caption: "Checking the profile on a photo: outside (pointed) in yellow, inside (rounded ends) in blue",
+          width: 860,
+          height: 900,
+          position: "50% 45%",
+        },
+      },
+      {
+        label: "Model",
+        detail: "Profile points plotted in millimeters",
+        photo: {
+          thumb: "/outside/printing/model-640.webp",
+          thumbSet: "/outside/printing/model-640.webp 640w, /outside/printing/model-1600.webp 1600w",
+          src: "/outside/printing/model-1600.webp",
+          alt: "Plots of the insert: a 3/4 view, a view from below and the top-view profile in millimeters",
+          caption: "The insert's geometry plotted in millimeters: 3/4 view, from below and the top-view profile",
+          width: 1600,
+          height: 640,
+          position: "22% 50%",
+        },
+      },
+      {
+        label: "Design",
+        detail: "The insert modeled in 3D",
+        photo: {
+          thumb: "/outside/printing/design-640.webp",
+          thumbSet: "/outside/printing/design-640.webp 640w, /outside/printing/design-1600.webp 1600w",
+          src: "/outside/printing/design-1600.webp",
+          alt: "The oval insert modeled in 3D software, with the move gizmo on it",
+          caption: "The insert modeled in 3D",
+          width: 1320,
+          height: 794,
+          position: "52% 50%",
+        },
+      },
+      {
+        label: "Print",
+        detail: "On a Prusa i3 MK3",
+        photo: {
+          thumb: "/outside/printing/print-640.webp",
+          thumbSet: "/outside/printing/print-640.webp 640w, /outside/printing/print-1600.webp 1600w",
+          src: "/outside/printing/print-1600.webp",
+          alt: "A Prusa i3 MK3 printing a blue part",
+          caption: "Printing on a Prusa i3 MK3",
+          width: 1600,
+          height: 1200,
+          position: "50% 50%",
+        },
+      },
+      {
+        label: "Fit",
+        detail: "The printed insert in the tube",
+        photo: {
+          thumb: "/outside/printing/fit-640.webp",
+          thumbSet: "/outside/printing/fit-640.webp 640w, /outside/printing/fit-1600.webp 1600w",
+          src: "/outside/printing/fit-1600.webp",
+          alt: "The black printed insert fitted into the tube",
+          caption: "The printed insert fitted in the tube",
+          width: 900,
+          height: 1600,
+          position: "50% 40%",
+        },
+      },
     ] as { label: string; detail: string; photo?: GalleryItem }[],
   },
   // Auburn Flyers: Auburn University's club cycling race team (SECCC, USA Cycling).
