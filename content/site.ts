@@ -24,7 +24,7 @@ export const site = {
     orcid: "https://orcid.org/0009-0009-5492-0076",
     webofscience: "https://www.webofscience.com/wos/author/record/RNC-8438-2026",
     scholar: "", // TODO: Google Scholar profile URL (shows automatically once set)
-    researchgate: "", // TODO: ResearchGate profile URL (shows automatically once set)
+    researchgate: "https://www.researchgate.net/profile/Diego-Caputo-3",
     email: "hello@diegocaputo.com", // Namecheap forwarder to his Gmail (Gmail itself stays private)
     resume: "/Diego-Caputo-Resume.pdf", // built from resume/resume.html (no phone, no Gmail)
   },
