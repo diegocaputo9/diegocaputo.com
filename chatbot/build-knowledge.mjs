@@ -146,9 +146,11 @@ const overview = [
   `Public contact: ${s.links.email}. Résumé: ${SITE}${s.links.resume}.`,
   `Profiles: ${Object.entries(s.links).filter(([k, v]) => v && v.startsWith("http")).map(([k, v]) => `${k} ${v}`).join("; ")}.`,
   "",
-  `Projects on the site (${site.projects.length + 1}), each with its label on the site:`,
-  `1. ${site.featured.title} - featured project; Diego's role: ${site.featured.role}`,
-  ...site.projects.map((p, i) => `${i + 2}. ${p.title} - ${p.kind} - ${p.year}`),
+  ...(notes.length ? ["", "Diego's own notes (authoritative):", ...notes] : []),
+  "",
+  `All projects shown on the site (${site.projects.length + 1}). The label after each is the project's category on the site, not a leadership title; for what Diego led, use the Leadership roles list above.`,
+  `1. ${site.featured.title} (featured; Diego's role: ${site.featured.role})`,
+  ...site.projects.map((p, i) => `${i + 2}. ${p.title} [category: ${p.kind}] (${p.year})`),
   "",
   `Jobs and positions (${site.experience.length}):`,
   ...site.experience.map((r) => `- ${r.role}, ${r.org}, ${r.period}`),
@@ -164,7 +166,6 @@ const overview = [
   "",
   `Publications and manuscripts (${research.papers.length}):`,
   ...research.papers.map((p) => `- ${p.title}${p.status ? ` [${p.status}]` : ""}${p.venue ? `, ${p.venue}` : ""}${p.year ? ` (${p.year})` : ""}`),
-  ...(notes.length ? ["", "Diego's own notes:", ...notes] : []),
 ].join("\n");
 
 // Served with the site; the Worker reads it from https://diegocaputo.com/ask/knowledge.json

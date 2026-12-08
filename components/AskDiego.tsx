@@ -31,13 +31,14 @@ const ERRORS: Record<string, string> = {
 
 function inline(text: string, key: string): ReactNode[] {
   const out: ReactNode[] = [];
-  const re = /\*\*([^*]+)\*\*|\[([^\]]+)\]\(([^)\s]+)\)|(https?:\/\/[^\s)]+)/g;
+  const re = /\*\*([^*]+)\*\*|\[([^\]]+)\]\(([^)\s]+)\)|(https?:\/\/[^\s)]+)|\*([^*\s][^*]*)\*/g;
   let last = 0;
   let m: RegExpExecArray | null;
   let i = 0;
   while ((m = re.exec(text))) {
     if (m.index > last) out.push(text.slice(last, m.index));
     if (m[1]) out.push(<strong key={`${key}-${i++}`} className="font-semibold text-[var(--ink)]">{m[1]}</strong>);
+    else if (m[5]) out.push(<em key={`${key}-${i++}`}>{m[5]}</em>);
     else {
       const href = (m[3] || m[4]).replace(/[.,;]+$/, "");
       const label = m[2] || href.replace(/^https?:\/\/(www\.)?/, "");
