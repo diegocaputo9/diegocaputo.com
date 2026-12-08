@@ -1,5 +1,11 @@
 @import "tailwindcss";
 
+/* screen-filling sections (About + numbers, Contact) only fill the screen on
+   landscape windows; a tall window (a half-screen split on a big monitor)
+   would leave a screen of empty space under them */
+@custom-variant fill-lg (@media (min-width: 1024px) and (min-aspect-ratio: 5/4));
+@custom-variant fill-md (@media (min-width: 768px) and (min-aspect-ratio: 5/4));
+
 /* hover: also matches .guide-hover, which the idle guide dot puts on whatever
    it is visiting, so buttons and photos react to it as they would to a mouse */
 @custom-variant hover {

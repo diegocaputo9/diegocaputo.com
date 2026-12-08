@@ -88,7 +88,7 @@ export default function Home() {
       <main id="main" tabIndex={-1} className="outline-none">
         <Hero />
         {/* About and its numbers fill one screen on computers, so the next section starts below the fold */}
-        <div className="lg:flex lg:min-h-[calc(calc(100*var(--dvh))-50px)] lg:flex-col lg:justify-start lg:pb-4 lg:pt-4">
+        <div className="lg:pb-4 lg:pt-4 fill-lg:flex fill-lg:min-h-[calc(calc(100*var(--dvh))-50px)] fill-lg:flex-col fill-lg:justify-start">
           <About />
           <Stats />
         </div>
