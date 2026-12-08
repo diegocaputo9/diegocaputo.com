@@ -1,0 +1,17 @@
+# Deploy:  cd chatbot/worker && npx wrangler deploy   (after: node ../build-knowledge.mjs)
+name = "ask-diego"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+workers_dev = true
+
+[ai]
+binding = "AI"
+
+# 8 questions per minute per visitor
+[[ratelimits]]
+name = "LIMITER"
+namespace_id = "1001"
+simple = { limit = 8, period = 60 }
+
+[observability]
+enabled = true

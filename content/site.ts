@@ -31,6 +31,9 @@ export const site = {
   // "Invite me to speak" form: FormSubmit emails the entries to hello@ (the
   // first submission sends a one-time activation email there)
   inviteEndpoint: "https://formsubmit.co/ajax/hello@diegocaputo.com",
+  // "Ask about Diego" chat (components/AskDiego.tsx, backend in chatbot/worker).
+  // Empty string hides the chat.
+  chatEndpoint: "https://ask-diego.diegocaputo9.workers.dev/chat",
 };
 
 // Shown in the hero. Official names checked Nov 2026: Auburn ISE graduate

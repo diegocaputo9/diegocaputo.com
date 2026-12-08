@@ -1,0 +1,336 @@
+"use client";
+
+import { Fragment, useEffect, useRef, useState, type ReactNode } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { ArrowUp, Sparkle, X } from "@phosphor-icons/react";
+import { site } from "@/content/site";
+
+// "Ask about Diego": a floating launcher and chat panel. Answers stream from the
+// Cloudflare Worker in chatbot/worker, which only knows public/ask/knowledge.json
+// (this site's content, the résumé and chatbot/facts.md).
+
+type Msg = { role: "user" | "assistant"; content: string; error?: boolean };
+
+const SUGGESTIONS = [
+  "Which projects has Diego led?",
+  "What is his research about?",
+  "What does he teach?",
+  "What has he published?",
+];
+const MAX_QUESTION = 400;
+
+const ERRORS: Record<string, string> = {
+  daily_limit:
+    "The assistant has used up today's free allowance and will be back at midnight UTC. Meanwhile, the [résumé](/Diego-Caputo-Resume.pdf) has the highlights, or email Diego at hello@diegocaputo.com.",
+  rate_limited: "That's a lot of questions in a minute. Give it a few seconds and ask again.",
+  unavailable: "The assistant isn't reachable right now. Try again in a moment, or email Diego at hello@diegocaputo.com.",
+  bad_request: "That question couldn't be sent. Try a shorter one.",
+};
+
+// ---- tiny, safe markdown: **bold**, [text](link), "- " lists, paragraphs ----
+
+function inline(text: string, key: string): ReactNode[] {
+  const out: ReactNode[] = [];
+  const re = /\*\*([^*]+)\*\*|\[([^\]]+)\]\(([^)\s]+)\)|(https?:\/\/[^\s)]+)/g;
+  let last = 0;
+  let m: RegExpExecArray | null;
+  let i = 0;
+  while ((m = re.exec(text))) {
+    if (m.index > last) out.push(text.slice(last, m.index));
+    if (m[1]) out.push(<strong key={`${key}-${i++}`} className="font-semibold text-[var(--ink)]">{m[1]}</strong>);
+    else {
+      const href = (m[3] || m[4]).replace(/[.,;]+$/, "");
+      const label = m[2] || href.replace(/^https?:\/\/(www\.)?/, "");
+      const safe = /^https?:\/\//.test(href) || href.startsWith("/");
+      out.push(
+        safe ? (
+          <a
+            key={`${key}-${i++}`}
+            href={href}
+            target={href.startsWith("/") || href.includes("diegocaputo.com") ? undefined : "_blank"}
+            rel="noopener noreferrer"
+            className="font-medium text-[var(--accent)] underline decoration-[var(--accent)]/30 underline-offset-2 hover:decoration-[var(--accent)]"
+          >
+            {label}
+          </a>
+        ) : (
+          label
+        ),
+      );
+    }
+    last = m.index + m[0].length;
+  }
+  if (last < text.length) out.push(text.slice(last));
+  return out;
+}
+
+function Markdown({ text }: { text: string }) {
+  const blocks: ReactNode[] = [];
+  let list: string[] = [];
+  const flush = (k: number) => {
+    if (!list.length) return;
+    blocks.push(
+      <ul key={`ul-${k}`} className="my-1.5 list-disc space-y-1 pl-5 marker:text-[var(--ink-3)]">
+        {list.map((li, j) => (
+          <li key={j}>{inline(li, `li-${k}-${j}`)}</li>
+        ))}
+      </ul>,
+    );
+    list = [];
+  };
+  text.split("\n").forEach((line, k) => {
+    const item = line.match(/^\s*(?:[-*•]|\d+\.)\s+(.*)/);
+    if (item) list.push(item[1]);
+    else {
+      flush(k);
+      if (line.trim()) blocks.push(<p key={k} className="my-1.5 first:mt-0 last:mb-0">{inline(line, `p-${k}`)}</p>);
+    }
+  });
+  flush(-1);
+  return <>{blocks}</>;
+}
+
+// ---- the widget --------------------------------------------------------------
+
+function endpoint() {
+  if (typeof window !== "undefined" && /^(localhost|127\.0\.0\.1)$/.test(window.location.hostname)) {
+    return process.env.NEXT_PUBLIC_ASK_ENDPOINT || site.chatEndpoint;
+  }
+  return site.chatEndpoint;
+}
+
+export function AskDiego() {
+  const [open, setOpen] = useState(false);
+  const [msgs, setMsgs] = useState<Msg[]>([]);
+  const [input, setInput] = useState("");
+  const [busy, setBusy] = useState(false);
+  const reduce = useReducedMotion();
+  const listRef = useRef<HTMLDivElement>(null);
+  const inputRef = useRef<HTMLTextAreaElement>(null);
+  const abortRef = useRef<AbortController | null>(null);
+
+  useEffect(() => {
+    if (!open) return;
+    const t = setTimeout(() => inputRef.current?.focus({ preventScroll: true }), 120);
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    addEventListener("keydown", onKey);
+    return () => {
+      clearTimeout(t);
+      removeEventListener("keydown", onKey);
+    };
+  }, [open]);
+
+  useEffect(() => {
+    const el = listRef.current;
+    if (el) el.scrollTop = el.scrollHeight;
+  }, [msgs]);
+
+  useEffect(() => () => abortRef.current?.abort(), []);
+
+  if (!site.chatEndpoint) return null;
+
+  async function ask(question: string) {
+    const q = question.trim().slice(0, MAX_QUESTION);
+    if (!q || busy) return;
+    const history = [...msgs.filter((m) => !m.error), { role: "user" as const, content: q }];
+    setMsgs([...history, { role: "assistant", content: "" }]);
+    setInput("");
+    setBusy(true);
+    const ctrl = new AbortController();
+    abortRef.current = ctrl;
+    const setLast = (fn: (m: Msg) => Msg) =>
+      setMsgs((all) => all.map((m, i) => (i === all.length - 1 ? fn(m) : m)));
+
+    try {
+      const res = await fetch(endpoint(), {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ messages: history.slice(-6).map(({ role, content }) => ({ role, content })) }),
+        signal: ctrl.signal,
+      });
+      if (!res.ok || !res.body) {
+        const err = await res.json().catch(() => ({ error: "unavailable" }));
+        setLast(() => ({ role: "assistant", content: ERRORS[err.error] || ERRORS.unavailable, error: true }));
+        return;
+      }
+      const reader = res.body.getReader();
+      const dec = new TextDecoder();
+      let buf = "";
+      let got = false;
+      for (;;) {
+        const { value, done } = await reader.read();
+        if (done) break;
+        buf += dec.decode(value, { stream: true });
+        let i;
+        while ((i = buf.indexOf("\n\n")) >= 0) {
+          const line = buf.slice(0, i).trim();
+          buf = buf.slice(i + 2);
+          if (!line.startsWith("data:")) continue;
+          try {
+            const j = JSON.parse(line.slice(5));
+            if (j.t) {
+              got = true;
+              setLast((m) => ({ ...m, content: m.content + j.t }));
+            }
+          } catch {}
+        }
+      }
+      if (!got) setLast(() => ({ role: "assistant", content: ERRORS.unavailable, error: true }));
+    } catch (e) {
+      if ((e as Error).name !== "AbortError")
+        setLast(() => ({ role: "assistant", content: ERRORS.unavailable, error: true }));
+    } finally {
+      setBusy(false);
+      abortRef.current = null;
+    }
+  }
+
+  const spring = reduce ? { duration: 0 } : { type: "spring" as const, stiffness: 420, damping: 34 };
+
+  return (
+    <>
+      <AnimatePresence>
+        {!open && (
+          <motion.button
+            key="launch"
+            type="button"
+            onClick={() => setOpen(true)}
+            initial={reduce ? false : { opacity: 0, y: 12, scale: 0.96 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={reduce ? { opacity: 0 } : { opacity: 0, y: 8, scale: 0.96 }}
+            transition={spring}
+            className="ask-launch fixed right-4 bottom-4 z-[60] flex items-center gap-2 rounded-full py-2.5 pr-4 pl-3.5 text-sm font-medium text-[var(--ink)] transition-transform active:scale-[0.97] md:right-6 md:bottom-6"
+            aria-haspopup="dialog"
+          >
+            <Sparkle size={16} weight="fill" className="text-[var(--accent)]" />
+            Ask about Diego
+          </motion.button>
+        )}
+      </AnimatePresence>
+
+      <AnimatePresence>
+        {open && (
+          <motion.div
+            key="panel"
+            role="dialog"
+            aria-label="Ask about Diego"
+            initial={reduce ? { opacity: 0 } : { opacity: 0, y: 24, scale: 0.97 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={reduce ? { opacity: 0 } : { opacity: 0, y: 16, scale: 0.98 }}
+            transition={spring}
+            style={{ transformOrigin: "bottom right" }}
+            className="ask-panel fixed inset-x-2 bottom-2 z-[60] flex max-h-[min(640px,calc(100*var(--dvh)-1rem))] flex-col overflow-hidden rounded-3xl md:inset-x-auto md:right-6 md:bottom-6 md:w-[400px]"
+          >
+            <header className="flex items-start gap-3 border-b border-[var(--line)] px-5 pt-4 pb-3">
+              <span className="mt-0.5 grid size-8 shrink-0 place-items-center rounded-full bg-[var(--accent)]/10 text-[var(--accent)]">
+                <Sparkle size={16} weight="fill" />
+              </span>
+              <div className="min-w-0 flex-1">
+                <h2 className="text-[15px] font-semibold tracking-tight text-[var(--ink)]">Ask about Diego</h2>
+                <p className="text-xs text-[var(--ink-3)]">AI answers drawn only from this site and his résumé</p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setOpen(false)}
+                className="-mr-1.5 grid size-8 place-items-center rounded-full text-[var(--ink-3)] transition-colors hover:bg-[var(--line)] hover:text-[var(--ink)]"
+                aria-label="Close"
+              >
+                <X size={16} />
+              </button>
+            </header>
+
+            <div ref={listRef} className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 py-4" aria-live="polite">
+              {msgs.length === 0 ? (
+                <div>
+                  <p className="text-sm leading-relaxed text-[var(--ink-2)]">
+                    Hi! Ask me about Diego&apos;s projects, research, teaching or experience. I only answer from what&apos;s on
+                    this site.
+                  </p>
+                  <div className="mt-4 flex flex-wrap gap-2">
+                    {SUGGESTIONS.map((s) => (
+                      <button
+                        key={s}
+                        type="button"
+                        onClick={() => ask(s)}
+                        className="rounded-full border border-[var(--line)] bg-[var(--glass-fill-2)] px-3 py-1.5 text-left text-xs text-[var(--ink-2)] transition-colors hover:border-[var(--accent)]/40 hover:text-[var(--ink)] active:scale-[0.98]"
+                      >
+                        {s}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              ) : (
+                <div className="space-y-3">
+                  {msgs.map((m, i) => (
+                    <Fragment key={i}>
+                      {m.role === "user" ? (
+                        <div className="ml-10 w-fit max-w-full self-end rounded-2xl rounded-br-md bg-[var(--accent)] px-3.5 py-2 text-sm leading-relaxed text-white [margin-left:auto]">
+                          {m.content}
+                        </div>
+                      ) : (
+                        <div
+                          className={`mr-6 text-sm leading-relaxed ${m.error ? "text-[var(--ink-3)]" : "text-[var(--ink-2)]"}`}
+                        >
+                          {m.content ? (
+                            <Markdown text={m.content} />
+                          ) : (
+                            <span className="ask-typing inline-flex gap-1 py-1.5" aria-label="Thinking">
+                              <i />
+                              <i />
+                              <i />
+                            </span>
+                          )}
+                        </div>
+                      )}
+                    </Fragment>
+                  ))}
+                </div>
+              )}
+            </div>
+
+            <form
+              onSubmit={(e) => {
+                e.preventDefault();
+                ask(input);
+              }}
+              className="border-t border-[var(--line)] px-3 pt-3 pb-2.5"
+            >
+              <div className="flex items-end gap-2 rounded-2xl border border-[var(--line)] bg-[var(--glass-fill)] py-1.5 pr-1.5 pl-3.5 focus-within:border-[var(--accent)]/45">
+                <textarea
+                  ref={inputRef}
+                  value={input}
+                  onChange={(e) => setInput(e.target.value.slice(0, MAX_QUESTION))}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) {
+                      e.preventDefault();
+                      ask(input);
+                    }
+                  }}
+                  rows={1}
+                  placeholder="Ask a question…"
+                  aria-label="Your question"
+                  className="max-h-28 min-h-[34px] flex-1 resize-none bg-transparent py-1.5 text-base text-[var(--ink)] outline-none placeholder:text-[var(--ink-3)] md:text-sm [field-sizing:content]"
+                />
+                <button
+                  type="submit"
+                  disabled={busy || !input.trim()}
+                  className="grid size-8 shrink-0 place-items-center rounded-full bg-[var(--accent)] text-white transition-[opacity,transform] active:scale-[0.94] disabled:opacity-35"
+                  aria-label="Send"
+                >
+                  <ArrowUp size={16} weight="bold" />
+                </button>
+              </div>
+              <p className="mt-2 px-1 text-[11px] leading-snug text-[var(--ink-3)]">
+                AI can make mistakes. Check the linked pages, or email{" "}
+                <a href={`mailto:${site.links.email}`} className="underline underline-offset-2">
+                  {site.links.email}
+                </a>
+                .
+              </p>
+            </form>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </>
+  );
+}

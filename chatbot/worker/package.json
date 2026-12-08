@@ -1,0 +1,13 @@
+{
+  "name": "ask-diego-worker",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node ../build-knowledge.mjs",
+    "deploy": "node ../build-knowledge.mjs && wrangler deploy",
+    "logs": "wrangler tail"
+  },
+  "devDependencies": {
+    "wrangler": "^4"
+  }
+}

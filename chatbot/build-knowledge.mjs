@@ -1,0 +1,181 @@
+// Builds public/ask/knowledge.json: everything the "Ask about Diego" bot
+// is allowed to know. Sources: the site's content files, the résumé and
+// chatbot/facts.md (Diego's own notes). Nothing else reaches the model.
+//
+//   node chatbot/build-knowledge.mjs
+//
+// Run it after editing content; `npm run build` runs it too (see package.json).
+
+import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath, pathToFileURL } from "node:url";
+
+const root = join(dirname(fileURLToPath(import.meta.url)), "..");
+const SITE = "https://diegocaputo.com";
+const load = (p) => import(pathToFileURL(join(root, p)).href);
+
+const site = await load("content/site.ts");
+const research = await load("content/research.ts");
+const { tigerMotors } = await load("content/tiger-motors.ts");
+const { events } = await load("content/events.ts");
+
+// ---- flatten an object into readable lines ---------------------------------
+
+// Image files, layout settings and phone-only duplicates carry no facts.
+const SKIP = new Set([
+  "thumb", "thumbSet", "src", "srcSet", "imageSet", "mark", "logo", "position", "poster", "preview",
+  "width", "height", "size", "visual", "level", "lang", "alt", "imageAlt", "credit", "short", "shortTitle",
+  "bodyShort", "aiShort", "ledeShort", "cfAnalyticsToken", "inviteEndpoint", "portrait", "chatEndpoint",
+  "photo", "image", "video", "photos", "collage", "photoMore", "badge", "cta", "kind_",
+]);
+const LINK_KEYS = new Set(["href", "url", "resume", "doi", "link", "pdf"]);
+
+function value(key, v) {
+  if (typeof v !== "string") return v;
+  const s = v.trim();
+  if (!s) return null;
+  if (s.startsWith("/")) return LINK_KEYS.has(key) || /\.pdf$/.test(s) ? SITE + s : null;
+  return s;
+}
+
+function flatten(obj, depth = 0, key = "") {
+  const pad = "  ".repeat(depth);
+  if (obj == null) return [];
+  if (typeof obj === "string" || typeof obj === "number" || typeof obj === "boolean") {
+    const v = value(key, obj);
+    return v == null || v === "" ? [] : [`${pad}${v}`];
+  }
+  if (Array.isArray(obj)) {
+    // tuples like ["Role", "Lead developer"] read best as "Role: ..."
+    if (key === "facts" && obj.length === 2 && obj.every((x) => typeof x === "string")) return [`${pad}${obj[0]}: ${obj[1]}`];
+    return obj.flatMap((x) => {
+      const lines = flatten(x, depth + 1, Array.isArray(x) ? key : "");
+      if (lines.length) lines[0] = `${pad}- ${lines[0].trimStart()}`;
+      return lines;
+    });
+  }
+  const out = [];
+  for (const [k, v] of Object.entries(obj)) {
+    if (SKIP.has(k)) continue;
+    if (v == null || v === "") continue;
+    if (typeof v === "object") {
+      const inner = flatten(v, depth + 1, k);
+      if (inner.length) out.push(`${pad}${k}:`, ...inner);
+    } else {
+      const val = value(k, v);
+      if (val != null && val !== "") out.push(`${pad}${k}: ${val}`);
+    }
+  }
+  return out;
+}
+
+const titleOf = (o) => o.title || o.role || o.degree || o.name || o.label || o.term || "";
+
+// ---- chunks ----------------------------------------------------------------
+
+const chunks = [];
+const add = (section, url, title, body) => {
+  const text = (Array.isArray(body) ? body : flatten(body)).join("\n").trim();
+  if (text) chunks.push({ id: chunks.length, section, title, url, text });
+};
+const each = (section, url, list) => list.forEach((item) => add(section, url, titleOf(item), item));
+
+add("Profile", `${SITE}/`, "Profile and links", site.site);
+add("About", `${SITE}/#about`, "About Diego", site.about);
+add("Numbers", `${SITE}/`, "Key numbers", site.stats.map((s) => `${s.value} ${s.unit} ${s.label}`));
+add("Teaching and speaking", `${SITE}/#speaking`, site.speaking.title, site.speaking);
+add("Featured", `${SITE}/#work`, "Featured work", site.featured);
+each("Projects", `${SITE}/#work`, site.projects);
+each("Experience", `${SITE}/experience/`, site.experience);
+each("Leadership", `${SITE}/#leadership`, site.leadership);
+each("News coverage", `${SITE}/news/`, site.news);
+add("Education", `${SITE}/#about`, "Education", site.education);
+add("Honors", `${SITE}/#about`, "Honors and awards", site.honors);
+add("Credentials", `${SITE}/certificates/`, "Main credentials", site.allCredentials);
+add("Credentials", `${SITE}/certificates/#manufacturing-academy`, "Apple Manufacturing Academy courses", site.manufacturingAcademy);
+add("Certificates", `${SITE}/certificates/`, "Other certificates and training", site.certificates);
+for (const [k, v] of Object.entries(site.outside)) {
+  if (typeof v === "object" && !SKIP.has(k) && k !== "brand") add("Outside the lab", `${SITE}/#outside`, v.title || k, v);
+}
+add("Outside the lab", `${SITE}/#outside`, "Outside the lab", {
+  title: site.outside.title, lede: site.outside.lede, brand: site.outside.brand,
+});
+add("Research", `${SITE}/research/`, "Research focus", research.researchIntro);
+each("Publications", `${SITE}/research/`, research.papers);
+add("Reports", `${SITE}/research/`, "Technical reports", research.reports);
+each("Presentations", `${SITE}/research/`, research.presentations);
+add("Research materials", `${SITE}/research/`, "Research materials", research.researchMaterials);
+add("OpEx framework", `${SITE}/research/opex-framework/`, "Operational excellence framework", {
+  framework: research.opexFramework,
+  themes: Object.values(research.opexThemes).map((t) => `${t.name} (score ${t.score})`),
+});
+add("Tiger Motors case study", `${SITE}/work/tiger-motors/`, tigerMotors.title, tigerMotors);
+each("Events", `${SITE}/`, events);
+
+// Résumé: one chunk per heading
+const resumeHtml = readFileSync(join(root, "resume/resume.html"), "utf8");
+const body = resumeHtml.replace(/[\s\S]*?<body[^>]*>/i, "").replace(/<\/body>[\s\S]*/i, "");
+for (const part of body.split(/<h2[^>]*>/i).slice(1)) {
+  const [head, rest] = part.split(/<\/h2>/i);
+  const text = rest
+    .replace(/<li[^>]*>/gi, "\n- ")
+    .replace(/<(br|\/p|\/div|\/h3|\/dd|\/ul)[^>]*>/gi, "\n")
+    .replace(/<\/dt>/gi, ": ")
+    .replace(/<[^>]+>/g, "")
+    .replace(/&amp;/g, "&").replace(/&nbsp;/g, " ").replace(/&#39;|&rsquo;/g, "'").replace(/&ndash;|&mdash;/g, "-")
+    .replace(/[ \t]+/g, " ").replace(/\n\s*\n+/g, "\n").trim();
+  add("Résumé", `${SITE}/Diego-Caputo-Resume.pdf`, `Résumé: ${head.trim()}`, text.split("\n"));
+}
+
+// Diego's own notes (chatbot/facts.md): always sent with the overview
+const facts = readFileSync(join(root, "chatbot/facts.md"), "utf8").replace(/<!--[\s\S]*?-->/g, "");
+const notes = facts
+  .split(/^## /m)
+  .slice(1)
+  .flatMap((part) => {
+    const [head, ...rest] = part.split("\n");
+    return [`${head.trim()}:`, ...rest.filter((l) => l.trim())];
+  });
+
+// ---- overview: always sent, so counts and lists are always complete ---------
+
+const s = site.site;
+const overview = [
+  `${s.name}: ${s.title}, ${s.org} (${s.location}). ${s.intro}`,
+  `Languages: ${site.about.languages}.`,
+  `Public contact: ${s.links.email}. Résumé: ${SITE}${s.links.resume}.`,
+  `Profiles: ${Object.entries(s.links).filter(([k, v]) => v && v.startsWith("http")).map(([k, v]) => `${k} ${v}`).join("; ")}.`,
+  "",
+  `Projects on the site (${site.projects.length + 1}), each with its label on the site:`,
+  `1. ${site.featured.title} - featured project; Diego's role: ${site.featured.role}`,
+  ...site.projects.map((p, i) => `${i + 2}. ${p.title} - ${p.kind} - ${p.year}`),
+  "",
+  `Jobs and positions (${site.experience.length}):`,
+  ...site.experience.map((r) => `- ${r.role}, ${r.org}, ${r.period}`),
+  "",
+  `Student leadership roles (${site.leadership.length}):`,
+  ...site.leadership.map((l) => `- ${l.title} (${l.period})`),
+  "",
+  "Education:",
+  ...site.education.map((e) => `- ${e.degree}, ${e.school}, ${e.year}${e.honor ? `, ${e.honor}` : ""}`),
+  "",
+  "Honors:",
+  ...site.honors.map((h) => `- ${h.title} (${h.year})`),
+  "",
+  `Publications and manuscripts (${research.papers.length}):`,
+  ...research.papers.map((p) => `- ${p.title}${p.status ? ` [${p.status}]` : ""}${p.venue ? `, ${p.venue}` : ""}${p.year ? ` (${p.year})` : ""}`),
+  ...(notes.length ? ["", "Diego's own notes:", ...notes] : []),
+].join("\n");
+
+// Served with the site; the Worker reads it from https://diegocaputo.com/ask/knowledge.json
+const out = join(root, "public/ask/knowledge.json");
+mkdirSync(dirname(out), { recursive: true });
+const data = JSON.stringify({ built: new Date().toISOString(), overview, chunks });
+writeFileSync(out, data);
+// bundled fallback copy for the Worker (chatbot/worker/src/knowledge.js)
+writeFileSync(
+  join(root, "chatbot/worker/src/knowledge.js"),
+  `// Generated by chatbot/build-knowledge.mjs: edit the site content or chatbot/facts.md instead.\nexport default ${data};\n`,
+);
+const chars = overview.length + chunks.reduce((n, c) => n + c.text.length, 0);
+console.log(`ask/knowledge.json: ${chunks.length} chunks, overview ${overview.length} chars, total ~${Math.round(chars / 4)} tokens`);

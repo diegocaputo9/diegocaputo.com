@@ -4,6 +4,7 @@ import { site } from "@/content/site";
 import "./globals.css";
 import { RouteMemory } from "@/components/BackHome";
 import { PdfViewer } from "@/components/PdfViewer";
+import { AskDiego } from "@/components/AskDiego";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -73,7 +74,7 @@ const csp = [
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: https:",
   "font-src 'self'",
-  "connect-src 'self' https://cloudflareinsights.com https://formsubmit.co",
+  "connect-src 'self' https://cloudflareinsights.com https://formsubmit.co https://ask-diego.diegocaputo9.workers.dev",
   "base-uri 'self'",
   "form-action 'self'",
   "object-src 'none'",
@@ -96,6 +97,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         {children}
         <PdfViewer />
         <RouteMemory />
+        <AskDiego />
         {/* Cloudflare Web Analytics: cookie-free, no consent banner needed */}
         <script
           defer

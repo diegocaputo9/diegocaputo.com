@@ -5,7 +5,7 @@
   "scripts": {
     "predev": "node scripts/copy-pdfjs.mjs",
     "dev": "next dev",
-    "prebuild": "node scripts/copy-pdfjs.mjs",
+    "prebuild": "node scripts/copy-pdfjs.mjs && node chatbot/build-knowledge.mjs",
     "build": "next build",
     "start": "next start",
     "lint": "eslint"

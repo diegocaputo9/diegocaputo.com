@@ -49,3 +49,7 @@ next-env.d.ts
 redesign-preview/
 handoff/
 glass-lab/
+
+# chatbot worker
+chatbot/worker/node_modules/
+.wrangler/
