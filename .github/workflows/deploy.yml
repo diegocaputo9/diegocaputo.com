@@ -4,6 +4,10 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  # weekly rebuild (Mondays 09:00 UTC) so the chatbot picks up new ORCID works
+  # and GitHub repositories without a code change
+  schedule:
+    - cron: "0 9 * * 1"
 
 permissions:
   contents: read

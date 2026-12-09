@@ -275,10 +275,13 @@ export function AskDiego() {
                           {m.content ? (
                             <Markdown text={m.content} />
                           ) : (
-                            <span className="ask-typing inline-flex gap-1 py-1.5" aria-label="Thinking">
-                              <i />
-                              <i />
-                              <i />
+                            <span className="inline-flex items-center gap-2 py-1 text-xs text-[var(--ink-3)]" role="status">
+                              <span className="ask-typing inline-flex gap-1" aria-hidden="true">
+                                <i />
+                                <i />
+                                <i />
+                              </span>
+                              Thinking…
                             </span>
                           )}
                         </div>

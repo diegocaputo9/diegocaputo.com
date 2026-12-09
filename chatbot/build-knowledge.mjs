@@ -1,6 +1,7 @@
 // Builds public/ask/knowledge.json: everything the "Ask about Diego" bot
-// is allowed to know. Sources: the site's content files, the résumé and
-// chatbot/facts.md (Diego's own notes). Nothing else reaches the model.
+// is allowed to know. Sources: the site's content files, the résumé,
+// chatbot/facts.md (Diego's own notes) and his public ORCID and GitHub
+// profiles (read through their public APIs). Nothing else reaches the model.
 //
 //   node chatbot/build-knowledge.mjs
 //
@@ -127,6 +128,75 @@ for (const part of body.split(/<h2[^>]*>/i).slice(1)) {
   add("Résumé", `${SITE}/Diego-Caputo-Resume.pdf`, `Résumé: ${head.trim()}`, text.split("\n"));
 }
 
+// ---- public profiles: ORCID and GitHub, read through their free public APIs --
+// Each build pulls them fresh. If an API is down, the copy from the last
+// successful build (the knowledge.json already in public/ask) is kept.
+
+const OUT = join(root, "public/ask/knowledge.json");
+let previous = null;
+try {
+  previous = JSON.parse(readFileSync(OUT, "utf8"));
+} catch {}
+
+async function getJSON(url, headers = {}) {
+  const res = await fetch(url, { headers: { "User-Agent": "diegocaputo.com-knowledge-build", ...headers }, signal: AbortSignal.timeout(15000) });
+  if (!res.ok) throw new Error(`${url}: ${res.status}`);
+  return res.json();
+}
+const orcidId = s0(site.site.links.orcid).match(/\d{4}-\d{4}-\d{4}-\d{3}[\dX]/)?.[0];
+const ghUser = s0(site.site.links.github).match(/github\.com\/([^/?#]+)/)?.[1];
+function s0(v) {
+  return typeof v === "string" ? v : "";
+}
+
+async function orcidChunk() {
+  const r = await getJSON(`https://pub.orcid.org/v3.0/${orcidId}/record`, { Accept: "application/json" });
+  const a = r["activities-summary"] || {};
+  const date = (d) => [d?.year?.value, d?.month?.value].filter(Boolean).join("-");
+  const affil = (key) =>
+    (a[key]?.["affiliation-group"] || []).flatMap((g) => g.summaries || []).map((x) => Object.values(x)[0]).map((s) =>
+      `- ${[s["role-title"], s["department-name"], s.organization?.name].filter(Boolean).join(", ")}${date(s["start-date"]) ? ` (${date(s["start-date"])} to ${date(s["end-date"]) || "present"})` : ""}`,
+    );
+  const works = (a.works?.group || []).map((g) => g["work-summary"][0]).map((w) => {
+    const doi = (w["external-ids"]?.["external-id"] || []).find((e) => e["external-id-type"] === "doi")?.["external-id-value"];
+    return `- ${w.title?.title?.value} [${w.type}]${w["journal-title"]?.value ? `, ${w["journal-title"].value}` : ""}${w["publication-date"]?.year?.value ? ` (${w["publication-date"].year.value})` : ""}${doi ? `, https://doi.org/${doi}` : ""}`;
+  });
+  const funds = (a.fundings?.group || []).map((g) => g["funding-summary"][0]).map((f) => `- ${f.title?.title?.value}, ${f.organization?.name}`);
+  const lines = [
+    `ORCID record ${orcidId} (public, synced on each site build).`,
+    ...(works.length ? [`Works on ORCID (${works.length}):`, ...works] : ["Works on ORCID: none listed yet."]),
+    ...(affil("employments").length ? ["Employment on ORCID:", ...affil("employments")] : []),
+    ...(affil("educations").length ? ["Education on ORCID:", ...affil("educations")] : []),
+    ...(funds.length ? ["Funding on ORCID:", ...funds] : []),
+  ];
+  return { section: "ORCID", title: "ORCID record", url: `https://orcid.org/${orcidId}`, text: lines.join("\n") };
+}
+
+async function githubChunk() {
+  const repos = (await getJSON(`https://api.github.com/users/${ghUser}/repos?per_page=100&sort=pushed`, { Accept: "application/vnd.github+json" }))
+    .filter((r) => !r.fork && !r.private && r.name.toLowerCase() !== ghUser.toLowerCase());
+  const lines = [
+    `GitHub profile ${ghUser}: ${repos.length} public repositories (synced on each site build), most recently updated first.`,
+    ...repos.map((r) =>
+      `- ${r.name}: ${r.description || "no description"}${r.language ? ` [${r.language}]` : ""}${r.homepage ? `. Live: ${r.homepage}` : ""}. Code: ${r.html_url}. Last updated ${r.pushed_at.slice(0, 10)}.`,
+    ),
+  ];
+  return { section: "GitHub", title: "GitHub repositories", url: `https://github.com/${ghUser}`, text: lines.join("\n") };
+}
+
+const profileChunks = [];
+for (const [name, fn, ok] of [["ORCID", orcidChunk, orcidId], ["GitHub", githubChunk, ghUser]]) {
+  if (!ok) continue;
+  try {
+    profileChunks.push(await fn());
+  } catch (e) {
+    const old = previous?.chunks?.find((c) => c.section === name);
+    if (old) profileChunks.push({ section: old.section, title: old.title, url: old.url, text: old.text });
+    console.warn(`${name} sync failed (${e.message}); ${old ? "kept the last copy" : "skipped"}`);
+  }
+}
+for (const c of profileChunks) add(c.section, c.url, c.title, c.text.split("\n"));
+
 // Diego's own notes (chatbot/facts.md): always sent with the overview
 const facts = readFileSync(join(root, "chatbot/facts.md"), "utf8").replace(/<!--[\s\S]*?-->/g, "");
 const notes = facts
@@ -191,10 +261,12 @@ const overview = [
   "",
   `Publications and manuscripts (${research.papers.length}):`,
   ...research.papers.map((p) => `- ${p.title}${p.status ? ` [${p.status}]` : ""}${p.venue ? `, ${p.venue}` : ""}${p.year ? ` (${p.year})` : ""}`),
+  // first line of each synced profile, so the bot always knows they exist
+  ...profileChunks.flatMap((c) => ["", c.text.split("\n")[0], ...(c.section === "GitHub" ? c.text.split("\n").slice(1).map((l) => l.replace(/\. Code: .*$/, "")) : [])]),
 ].join("\n");
 
 // Served with the site; the Worker reads it from https://diegocaputo.com/ask/knowledge.json
-const out = join(root, "public/ask/knowledge.json");
+const out = OUT;
 mkdirSync(dirname(out), { recursive: true });
 const data = JSON.stringify({ built: new Date().toISOString(), overview, chunks });
 writeFileSync(out, data);
