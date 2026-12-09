@@ -41,7 +41,7 @@ export function Experience({ phoneLimit, title = "Experience", asH1 }: { phoneLi
             as="li"
             key={r.role + r.org}
             delay={Math.min(i, 4) * 0.04}
-            className={`relative pb-10 pl-9 last:pb-0 ${phoneLimit !== undefined && i >= phoneLimit ? "max-md:hidden" : ""}`}
+            className={`group/role relative pb-10 pl-9 last:pb-0 ${phoneLimit !== undefined && i >= phoneLimit ? "max-md:hidden" : ""}`}
           >
             <RoleDetails title={r.role} details={r.details} log={r.log} trained={r.trained} phonePoints={phoneLimit !== undefined && r.details?.length ? r.points : undefined} dotEnter={i === 0 ? "0.82" : undefined}>
               <p className="font-mono text-[12px] text-ink-3 md:absolute md:-left-[150px] md:top-[3px] md:w-[130px] md:text-right">
@@ -49,8 +49,8 @@ export function Experience({ phoneLimit, title = "Experience", asH1 }: { phoneLi
               </p>
               {r.logo && (
                 <>
-                  {/* employer logo: a column on the right on wide screens, a small tile by the title below that */}
-                  <LogoTile logo={r.logo} max={[100, 68]} area={4000} className="absolute right-0 top-0 h-[96px] w-[136px] max-lg:hidden" />
+                  {/* employer logo: a column on the right on wide screens, centered on the role, a small tile by the title below that */}
+                  <LogoTile logo={r.logo} max={[128, 88]} area={6400} className="absolute right-0 top-[calc(50%-20px)] h-[120px] w-[168px] -translate-y-1/2 group-last/role:top-1/2 max-lg:hidden" />
                   <LogoTile logo={r.logo} max={[44, 30]} area={800} className="absolute right-0 top-0 h-[44px] w-[56px] lg:hidden" />
                 </>
               )}
