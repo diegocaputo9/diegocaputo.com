@@ -494,7 +494,12 @@ export type Role = {
   // DRAFT written from the résumé and site notes (Nov 2026); Diego will replace it.
   details?: string[];
   log?: RoleLog; // quiet "full log" link at the end of the details, opens a pop-up
+  logo?: Logo; // employer logo, shown in a white tile to the right of the role
+  trained?: Logo[]; // organizations trained in the lab, small tiles inside the details
 };
+
+// A logo file in public/logos with its width/height ratio (used to size every logo to the same visual weight).
+export type Logo = { name: string; src: string; ar: number };
 
 // A running record kept for one role, newest term first.
 // Keep adding to it: Diego's own notes, anything found on the site, new work.
@@ -506,6 +511,7 @@ export type CertRef = { label: string; href: string };
 export const experience: Role[] = [
   {
     role: "Graduate Research Assistant",
+    logo: { name: "Auburn University", src: "/logos/work/auburn.webp", ar: 1.135 },
     org: "Auburn University",
     place: "Auburn, AL",
     period: "2022 - Present",
@@ -526,6 +532,7 @@ export const experience: Role[] = [
   },
   {
     role: "Graduate Teaching Assistant, Lean Systems",
+    logo: { name: "Auburn University, Samuel Ginn College of Engineering", src: "/logos/work/auburn-engineering.webp", ar: 1.232 },
     org: "Auburn University (INSY 5800/6800)",
     place: "Auburn, AL",
     period: "2022 - Present",
@@ -538,6 +545,30 @@ export const experience: Role[] = [
       "I run every lab in Lean Systems for 60 to 80 engineers each semester, plus summer project cohorts of about 20, in Auburn's 4,000 sq ft Integrated Manufacturing Facility.",
       "In each lab, students run the production line, we discuss the results, they apply a lean tool such as 5S, Kanban or SMED, and then run it again to measure the change.",
       "I also give a couple of lectures each semester, evaluate student work against technical criteria and advise the Kaizen projects.",
+      "I also lead industry training in the lab: companies send their engineers and management teams to learn lean principles hands-on, running the line, improving it and running it again.",
+    ],
+    trained: [
+      { name: "Honda", src: "/logos/trained/honda.svg", ar: 1.033 },
+      { name: "GE Aerospace", src: "/logos/trained/ge-aerospace.svg", ar: 4.247 },
+      { name: "Brose", src: "/logos/trained/brose.svg", ar: 2.837 },
+      { name: "Hartzell Aviation", src: "/logos/trained/hartzell-aviation.webp", ar: 5.149 },
+      { name: "Nashville Wire Products", src: "/logos/trained/nashville-wire-products.webp", ar: 1.817 },
+      { name: "U.S. Air Force, Air University", src: "/logos/trained/air-university.webp", ar: 0.993 },
+      { name: "THWS, Technical University of Applied Sciences Würzburg-Schweinfurt", src: "/logos/trained/thws.webp", ar: 1.994 },
+      { name: "Autocar", src: "/logos/trained/autocar.webp", ar: 2.326 },
+      { name: "Pinson Valley Heat Treating", src: "/logos/trained/pinson-valley-heat-treating.webp", ar: 2.484 },
+      { name: "Continental Aerospace Technologies", src: "/logos/trained/continental-aerospace.webp", ar: 3.419 },
+      { name: "Borbet Alabama", src: "/logos/trained/borbet.webp", ar: 4.167 },
+      { name: "University of Texas at Arlington", src: "/logos/trained/ut-arlington.svg", ar: 3.129 },
+      { name: "University of Kentucky", src: "/logos/trained/university-of-kentucky.svg", ar: 3.74 },
+      { name: "Back Forty Brewery", src: "/logos/trained/back-forty-brewery.webp", ar: 1.521 },
+      { name: "Steelcase", src: "/logos/trained/steelcase.webp", ar: 4.938 },
+      { name: "Viscofan", src: "/logos/trained/viscofan.webp", ar: 2.326 },
+      { name: "Benteler", src: "/logos/trained/benteler.webp", ar: 3.47 },
+      { name: "Velcon", src: "/logos/trained/velcon.webp", ar: 1.907 },
+      { name: "Hoerbiger", src: "/logos/trained/hoerbiger.webp", ar: 2.899 },
+      { name: "Arkal Automotive", src: "/logos/trained/arkal.webp", ar: 1.653 },
+      { name: "CoachComm", src: "/logos/trained/coachcomm.webp", ar: 3.54 },
     ],
     log: {
       label: "Everything I've done in the lab",
@@ -617,6 +648,7 @@ export const experience: Role[] = [
   },
   {
     role: "Program Director, International Lean Six Sigma Green Belt",
+    logo: { name: "Auburn University", src: "/logos/work/auburn-university.webp", ar: 1.087 },
     org: "Auburn University",
     place: "USA, Germany & Spain",
     period: "Mar 2025 - Present",
@@ -638,6 +670,7 @@ export const experience: Role[] = [
   },
   {
     role: "AI Trainer Specialist",
+    logo: { name: "Outlier", src: "/logos/work/outlier.webp", ar: 0.921 },
     org: "Outlier",
     place: "Remote",
     period: "2024 - 2025",
@@ -651,6 +684,7 @@ export const experience: Role[] = [
   },
   {
     role: "Data Specialist",
+    logo: { name: "Superintendencia de Bancos, República Dominicana", src: "/logos/work/superintendencia-de-bancos.webp", ar: 2.353 },
     org: "Bank Superintendence",
     place: "Dominican Republic",
     period: "2021",
@@ -669,6 +703,7 @@ export const experience: Role[] = [
   },
   {
     role: "Engineer III, Processes",
+    logo: { name: "Claro", src: "/logos/work/claro.webp", ar: 1.004 },
     org: "Claro Dominicana",
     place: "Dominican Republic",
     period: "2017 - 2021",
@@ -683,6 +718,7 @@ export const experience: Role[] = [
   },
   {
     role: "Production Supervisor",
+    logo: { name: "Industrial Electric", src: "/logos/work/industrial-electric.webp", ar: 2.237 },
     org: "IE Industrial Electric",
     place: "Dominican Republic",
     period: "2016",

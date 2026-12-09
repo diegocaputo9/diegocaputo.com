@@ -2,7 +2,8 @@
 
 import { useId, useState } from "react";
 import { CaretDown, Plus } from "@phosphor-icons/react";
-import type { RoleLog as Log } from "@/content/site";
+import type { Logo, RoleLog as Log } from "@/content/site";
+import { LogoTile } from "./LogoTile";
 import { RoleLog } from "./RoleLog";
 
 // One timeline entry: the "+" node on the drafting line opens a longer account
@@ -14,8 +15,11 @@ export function RoleDetails({
   dotEnter,
   log,
   phonePoints,
+  trained,
 }: {
   log?: Log;
+  trained?: Logo[]; // organizations trained in the lab, shown as small logo tiles
+
   phonePoints?: string[]; // summary points hidden on phones; shown at the top of the panel there instead
   dotEnter?: string; // guide dot: the first role's + takes over earlier, right under the title
   title: string;
@@ -83,6 +87,20 @@ export function RoleDetails({
                 {d}
               </p>
             ))}
+            {trained?.length ? (
+              <div className="pt-2">
+                <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-ink-3">
+                  Organizations trained in the lab ({trained.length})
+                </p>
+                <ul aria-label="Organizations trained in the lab" className="mt-3 grid grid-cols-3 gap-2">
+                  {trained.map((t) => (
+                    <li key={t.name}>
+                      <LogoTile logo={t} max={[118, 42]} area={1500} className="h-[56px] w-full" />
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ) : null}
             {log && <RoleLog log={log} />}
           </div>
         </div>
