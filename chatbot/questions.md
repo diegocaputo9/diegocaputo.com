@@ -22,3 +22,17 @@ Status: [ ] open · [x] answered (in facts.md) · [-] skipped (Diego chose not t
 - [x] Which sports team does he root for?
 - [x] Best cycling ride or race memory?
 - [-] A fun fact or hidden talent most people don't know?
+
+## 2026-12-09
+
+### Career (employers and recruiters)
+- [ ] How would he describe his leadership or management style?
+- [ ] What is his teaching philosophy?
+- [ ] Tell me about a project that didn't go as planned: what happened and what did he learn?
+- [ ] What research does he want to pursue after the PhD?
+
+### Just for fun (friends)
+- [ ] What music does he listen to: merengue, bachata, something else?
+- [ ] Favorite movie or TV series?
+- [ ] Does he have a nickname, and where did it come from?
+- [ ] Which place he hasn't been to yet would he most like to visit?

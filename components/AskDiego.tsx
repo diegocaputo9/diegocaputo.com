@@ -2,7 +2,7 @@
 
 import { Fragment, useEffect, useRef, useState, type ReactNode } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { ArrowUp, Sparkle, X } from "@phosphor-icons/react";
+import { ArrowUp, CalendarBlank, Sparkle, X } from "@phosphor-icons/react";
 import { site } from "@/content/site";
 
 // "Ask about Diego": a floating launcher and chat panel. Answers stream from the
@@ -18,6 +18,7 @@ const SUGGESTIONS = [
   "What has he published?",
 ];
 const MAX_QUESTION = 400;
+const MEET = `mailto:${site.links.email}?subject=${encodeURIComponent("Call or meeting with Diego")}`;
 
 const ERRORS: Record<string, string> = {
   daily_limit:
@@ -296,6 +297,18 @@ export function AskDiego() {
                         </button>
                       ))}
                     </div>
+                    <a
+                      href={MEET}
+                      className="mt-5 flex items-center gap-3 rounded-2xl border border-[var(--line)] bg-[var(--glass-fill-2)] px-3.5 py-3 transition-colors hover:border-[var(--accent)]/40"
+                    >
+                      <span className="grid size-8 shrink-0 place-items-center rounded-full bg-[var(--accent)]/10 text-[var(--accent)]">
+                        <CalendarBlank size={16} weight="bold" />
+                      </span>
+                      <span className="min-w-0 text-xs leading-snug text-[var(--ink-2)]">
+                        <span className="block text-[13px] font-medium text-[var(--ink)]">Rather talk to Diego?</span>
+                        He&apos;s happy to meet on a call or in person. Email him to set it up.
+                      </span>
+                    </a>
                   </div>
                 ) : (
                   <div className="space-y-3">
@@ -362,11 +375,11 @@ export function AskDiego() {
                   </button>
                 </div>
                 <p className="mt-2 px-1 text-[11px] leading-snug text-[var(--ink-3)]">
-                  AI can make mistakes. Check the linked pages, or email{" "}
-                  <a href={`mailto:${site.links.email}`} className="underline underline-offset-2">
-                    {site.links.email}
-                  </a>
-                  .
+                  AI can make mistakes.{" "}
+                  <a href={MEET} className="underline underline-offset-2">
+                    Set up a call or in-person meeting
+                  </a>{" "}
+                  with Diego at {site.links.email}.
                 </p>
               </form>
             </motion.div>
