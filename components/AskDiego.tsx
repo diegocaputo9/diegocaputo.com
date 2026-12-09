@@ -109,11 +109,17 @@ export function AskDiego() {
   const listRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
   const abortRef = useRef<AbortController | null>(null);
+  const returnFocus = useRef(false);
+  const firstShow = useRef(true);
 
   useEffect(() => {
     if (!open) return;
     const t = setTimeout(() => inputRef.current?.focus({ preventScroll: true }), 120);
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      returnFocus.current = true;
+      setOpen(false);
+    };
     addEventListener("keydown", onKey);
     return () => {
       clearTimeout(t);
@@ -186,7 +192,19 @@ export function AskDiego() {
     }
   }
 
-  const spring = reduce ? { duration: 0 } : { type: "spring" as const, stiffness: 420, damping: 34 };
+  // The launcher and the panel are one glass surface (shared layoutId): it
+  // morphs from the pill into the panel and back. Content fades out fast and in
+  // late, so it never shows stretched while the shape changes.
+  const morph = reduce ? undefined : "ask-surface";
+  const spring = reduce ? { duration: 0 } : { type: "spring" as const, stiffness: 380, damping: 32, mass: 0.9 };
+  const content = {
+    hidden: { opacity: 0, transition: reduce ? { duration: 0 } : { duration: 0.09, ease: "easeOut" as const } },
+    shown: { opacity: 1, transition: reduce ? { duration: 0 } : { duration: 0.22, delay: 0.14, ease: [0.22, 1, 0.36, 1] as const } },
+  };
+  const close = () => {
+    returnFocus.current = true;
+    setOpen(false);
+  };
 
   return (
     <>
@@ -194,17 +212,33 @@ export function AskDiego() {
         {!open && (
           <motion.button
             key="launch"
+            ref={(el) => {
+              if (el && returnFocus.current) {
+                returnFocus.current = false;
+                el.focus({ preventScroll: true });
+              }
+            }}
+            layoutId={morph}
             type="button"
-            onClick={() => setOpen(true)}
-            initial={reduce ? false : { opacity: 0, y: 12, scale: 0.96 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={reduce ? { opacity: 0 } : { opacity: 0, y: 8, scale: 0.96 }}
+            onClick={() => {
+              firstShow.current = false;
+              setOpen(true);
+            }}
+            // only the very first appearance slides in; afterwards it morphs back from the panel
+            initial={reduce || !firstShow.current ? "hidden" : { opacity: 0, y: 12 }}
+            animate="shown"
+            exit="hidden"
+            variants={{ hidden: {}, shown: { opacity: 1, y: 0 } }}
+            whileTap={reduce ? undefined : { scale: 0.97 }}
             transition={spring}
-            className="ask-launch fixed right-4 bottom-4 z-[60] flex items-center gap-2 rounded-full py-2.5 pr-4 pl-3.5 text-sm font-medium text-[var(--ink)] transition-transform active:scale-[0.97] md:right-6 md:bottom-6"
+            style={{ borderRadius: 24 }}
+            className="ask-launch fixed right-4 bottom-4 z-[60] overflow-hidden whitespace-nowrap py-2.5 pr-4 pl-3.5 text-sm font-medium text-[var(--ink)] md:right-6 md:bottom-6"
             aria-haspopup="dialog"
           >
-            <Sparkle size={16} weight="fill" className="text-[var(--accent)]" />
-            Ask about Diego
+            <motion.span variants={content} initial="hidden" animate="shown" exit="hidden" className="flex items-center gap-2">
+              <Sparkle size={16} weight="fill" className="text-[var(--accent)]" />
+              Ask about Diego
+            </motion.span>
           </motion.button>
         )}
       </AnimatePresence>
@@ -213,125 +247,129 @@ export function AskDiego() {
         {open && (
           <motion.div
             key="panel"
+            layoutId={morph}
             role="dialog"
             aria-label="Ask about Diego"
-            initial={reduce ? { opacity: 0 } : { opacity: 0, y: 24, scale: 0.97 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={reduce ? { opacity: 0 } : { opacity: 0, y: 16, scale: 0.98 }}
+            initial="hidden"
+            animate="shown"
+            exit="hidden"
+            variants={{ hidden: {}, shown: {} }}
             transition={spring}
-            style={{ transformOrigin: "bottom right" }}
-            className="ask-panel fixed inset-x-2 bottom-2 z-[60] flex max-h-[min(640px,calc(100*var(--dvh)-1rem))] flex-col overflow-hidden rounded-3xl md:inset-x-auto md:right-6 md:bottom-6 md:w-[400px]"
+            style={{ borderRadius: 24 }}
+            className="ask-panel fixed inset-x-2 bottom-2 z-[60] flex max-h-[min(640px,calc(100*var(--dvh)-1rem))] flex-col overflow-hidden md:inset-x-auto md:right-6 md:bottom-6 md:w-[400px]"
           >
-            <header className="flex items-start gap-3 border-b border-[var(--line)] px-5 pt-4 pb-3">
-              <span className="mt-0.5 grid size-8 shrink-0 place-items-center rounded-full bg-[var(--accent)]/10 text-[var(--accent)]">
-                <Sparkle size={16} weight="fill" />
-              </span>
-              <div className="min-w-0 flex-1">
-                <h2 className="text-[15px] font-semibold tracking-tight text-[var(--ink)]">Ask about Diego</h2>
-                <p className="text-xs text-[var(--ink-3)]">AI answers drawn only from this site and his résumé</p>
-              </div>
-              <button
-                type="button"
-                onClick={() => setOpen(false)}
-                className="-mr-1.5 grid size-8 place-items-center rounded-full text-[var(--ink-3)] transition-colors hover:bg-[var(--line)] hover:text-[var(--ink)]"
-                aria-label="Close"
-              >
-                <X size={16} />
-              </button>
-            </header>
+            <motion.div variants={content} initial="hidden" animate="shown" exit="hidden" className="flex min-h-0 flex-1 flex-col">
+              <header className="flex items-start gap-3 border-b border-[var(--line)] px-5 pt-4 pb-3">
+                <span className="mt-0.5 grid size-8 shrink-0 place-items-center rounded-full bg-[var(--accent)]/10 text-[var(--accent)]">
+                  <Sparkle size={16} weight="fill" />
+                </span>
+                <div className="min-w-0 flex-1">
+                  <h2 className="text-[15px] font-semibold tracking-tight text-[var(--ink)]">Ask about Diego</h2>
+                  <p className="text-xs text-[var(--ink-3)]">AI answers drawn only from this site and his résumé</p>
+                </div>
+                <button
+                  type="button"
+                    onClick={close}
+                  className="-mr-1.5 grid size-8 place-items-center rounded-full text-[var(--ink-3)] transition-colors hover:bg-[var(--line)] hover:text-[var(--ink)]"
+                  aria-label="Close"
+                >
+                  <X size={16} />
+                </button>
+              </header>
 
-            <div ref={listRef} className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 py-4" aria-live="polite">
-              {msgs.length === 0 ? (
-                <div>
-                  <p className="text-sm leading-relaxed text-[var(--ink-2)]">
-                    Hi! Ask me about Diego&apos;s projects, research, teaching or experience. I only answer from what&apos;s on
-                    this site.
-                  </p>
-                  <div className="mt-4 flex flex-wrap gap-2">
-                    {SUGGESTIONS.map((s) => (
-                      <button
-                        key={s}
-                        type="button"
-                        onClick={() => ask(s)}
-                        className="rounded-full border border-[var(--line)] bg-[var(--glass-fill-2)] px-3 py-1.5 text-left text-xs text-[var(--ink-2)] transition-colors hover:border-[var(--accent)]/40 hover:text-[var(--ink)] active:scale-[0.98]"
-                      >
-                        {s}
-                      </button>
+              <div ref={listRef} className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 py-4" aria-live="polite">
+                {msgs.length === 0 ? (
+                  <div>
+                    <p className="text-sm leading-relaxed text-[var(--ink-2)]">
+                      Hi! Ask me about Diego&apos;s projects, research, teaching or experience. I only answer from what&apos;s on
+                      this site.
+                    </p>
+                    <div className="mt-4 flex flex-wrap gap-2">
+                      {SUGGESTIONS.map((s) => (
+                        <button
+                          key={s}
+                          type="button"
+                          onClick={() => ask(s)}
+                          className="rounded-full border border-[var(--line)] bg-[var(--glass-fill-2)] px-3 py-1.5 text-left text-xs text-[var(--ink-2)] transition-colors hover:border-[var(--accent)]/40 hover:text-[var(--ink)] active:scale-[0.98]"
+                        >
+                          {s}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                ) : (
+                  <div className="space-y-3">
+                    {msgs.map((m, i) => (
+                      <Fragment key={i}>
+                        {m.role === "user" ? (
+                          <div className="ml-10 w-fit max-w-full self-end rounded-2xl rounded-br-md bg-[var(--accent)] px-3.5 py-2 text-sm leading-relaxed text-white [margin-left:auto]">
+                            {m.content}
+                          </div>
+                        ) : (
+                          <div
+                            className={`mr-6 text-sm leading-relaxed ${m.error ? "text-[var(--ink-3)]" : "text-[var(--ink-2)]"}`}
+                          >
+                            {m.content ? (
+                              <Markdown text={m.content} />
+                            ) : (
+                              <span className="inline-flex items-center gap-2 py-1 text-xs text-[var(--ink-3)]" role="status">
+                                <span className="ask-typing inline-flex gap-1" aria-hidden="true">
+                                  <i />
+                                  <i />
+                                  <i />
+                                </span>
+                                Thinking…
+                              </span>
+                            )}
+                          </div>
+                        )}
+                      </Fragment>
                     ))}
                   </div>
-                </div>
-              ) : (
-                <div className="space-y-3">
-                  {msgs.map((m, i) => (
-                    <Fragment key={i}>
-                      {m.role === "user" ? (
-                        <div className="ml-10 w-fit max-w-full self-end rounded-2xl rounded-br-md bg-[var(--accent)] px-3.5 py-2 text-sm leading-relaxed text-white [margin-left:auto]">
-                          {m.content}
-                        </div>
-                      ) : (
-                        <div
-                          className={`mr-6 text-sm leading-relaxed ${m.error ? "text-[var(--ink-3)]" : "text-[var(--ink-2)]"}`}
-                        >
-                          {m.content ? (
-                            <Markdown text={m.content} />
-                          ) : (
-                            <span className="inline-flex items-center gap-2 py-1 text-xs text-[var(--ink-3)]" role="status">
-                              <span className="ask-typing inline-flex gap-1" aria-hidden="true">
-                                <i />
-                                <i />
-                                <i />
-                              </span>
-                              Thinking…
-                            </span>
-                          )}
-                        </div>
-                      )}
-                    </Fragment>
-                  ))}
-                </div>
-              )}
-            </div>
-
-            <form
-              onSubmit={(e) => {
-                e.preventDefault();
-                ask(input);
-              }}
-              className="border-t border-[var(--line)] px-3 pt-3 pb-2.5"
-            >
-              <div className="flex items-end gap-2 rounded-2xl border border-[var(--line)] bg-[var(--glass-fill)] py-1.5 pr-1.5 pl-3.5 focus-within:border-[var(--accent)]/45">
-                <textarea
-                  ref={inputRef}
-                  value={input}
-                  onChange={(e) => setInput(e.target.value.slice(0, MAX_QUESTION))}
-                  onKeyDown={(e) => {
-                    if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) {
-                      e.preventDefault();
-                      ask(input);
-                    }
-                  }}
-                  rows={1}
-                  placeholder="Ask a question…"
-                  aria-label="Your question"
-                  className="max-h-28 min-h-[34px] flex-1 resize-none bg-transparent py-1.5 text-base text-[var(--ink)] outline-none placeholder:text-[var(--ink-3)] md:text-sm [field-sizing:content]"
-                />
-                <button
-                  type="submit"
-                  disabled={busy || !input.trim()}
-                  className="grid size-8 shrink-0 place-items-center rounded-full bg-[var(--accent)] text-white transition-[opacity,transform] active:scale-[0.94] disabled:opacity-35"
-                  aria-label="Send"
-                >
-                  <ArrowUp size={16} weight="bold" />
-                </button>
+                )}
               </div>
-              <p className="mt-2 px-1 text-[11px] leading-snug text-[var(--ink-3)]">
-                AI can make mistakes. Check the linked pages, or email{" "}
-                <a href={`mailto:${site.links.email}`} className="underline underline-offset-2">
-                  {site.links.email}
-                </a>
-                .
-              </p>
-            </form>
+
+              <form
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  ask(input);
+                }}
+                className="border-t border-[var(--line)] px-3 pt-3 pb-2.5"
+              >
+                <div className="flex items-end gap-2 rounded-2xl border border-[var(--line)] bg-[var(--glass-fill)] py-1.5 pr-1.5 pl-3.5 focus-within:border-[var(--accent)]/45">
+                  <textarea
+                    ref={inputRef}
+                    value={input}
+                    onChange={(e) => setInput(e.target.value.slice(0, MAX_QUESTION))}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) {
+                        e.preventDefault();
+                        ask(input);
+                      }
+                    }}
+                    rows={1}
+                    placeholder="Ask a question…"
+                    aria-label="Your question"
+                    className="max-h-28 min-h-[34px] flex-1 resize-none bg-transparent py-1.5 text-base text-[var(--ink)] outline-none placeholder:text-[var(--ink-3)] md:text-sm [field-sizing:content]"
+                  />
+                  <button
+                    type="submit"
+                    disabled={busy || !input.trim()}
+                    className="grid size-8 shrink-0 place-items-center rounded-full bg-[var(--accent)] text-white transition-[opacity,transform] active:scale-[0.94] disabled:opacity-35"
+                    aria-label="Send"
+                  >
+                    <ArrowUp size={16} weight="bold" />
+                  </button>
+                </div>
+                <p className="mt-2 px-1 text-[11px] leading-snug text-[var(--ink-3)]">
+                  AI can make mistakes. Check the linked pages, or email{" "}
+                  <a href={`mailto:${site.links.email}`} className="underline underline-offset-2">
+                    {site.links.email}
+                  </a>
+                  .
+                </p>
+              </form>
+            </motion.div>
           </motion.div>
         )}
       </AnimatePresence>
