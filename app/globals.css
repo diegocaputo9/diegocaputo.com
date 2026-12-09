@@ -210,10 +210,17 @@ p, li, figcaption, dd {
   mask-repeat: repeat;
 }
 
+/* Soft blobs drawn as radial gradients (a blur filter of this size costs the
+   GPU a full-screen blur on every frame they drift). The 80px padding with a
+   matching negative margin grows each one by the old blur radius around the
+   same centre, so they read exactly as wide and soft as before. */
 .blob {
   position: absolute;
   border-radius: 999px;
-  filter: blur(80px);
+  box-sizing: content-box;
+  padding: 80px;
+  margin: -80px;
+  background: radial-gradient(closest-side, var(--blob) 0%, color-mix(in srgb, var(--blob) 62%, transparent) 45%, transparent 100%) !important;
   will-change: transform;
 }
 
@@ -1198,8 +1205,7 @@ p, li, figcaption, dd {
    Phones and tablets (touch screens): smooth scrolling first.
    Safari on iPhone redraws every backdrop blur on every scrolled frame,
    and the blurs here sat over moving, blurred blobs. On touch screens:
-   - the blobs are soft radial gradients (the same look, no blur filter)
-     and hold still;
+   - the blobs hold still;
    - cards keep their glass fill, rim, sheen and shadow, but over a solid
      page tone instead of a live blur of the (nearly plain) backdrop.
    The top bar, the chat and dialogs keep their real blur: they float over
@@ -1207,12 +1213,7 @@ p, li, figcaption, dd {
 ------------------------------------------------------------------- */
 @media (hover: none) and (pointer: coarse) {
   .blob {
-    filter: none;
     animation: none !important;
-    box-sizing: content-box;
-    padding: 80px;
-    margin: -80px;
-    background: radial-gradient(closest-side, var(--blob) 0%, color-mix(in srgb, var(--blob) 62%, transparent) 45%, transparent 100%) !important;
     will-change: auto;
   }
   .backdrop-scroll { will-change: auto; transform: none; }

@@ -12,6 +12,11 @@ import { useRef } from "react";
 type Move = { x: number; y: number; scale: number; origin: string };
 const settle = cubicBezier(0.4, 0, 0.3, 1);
 
+// Each layer comes in 800, 1200 and 2000 px wide; the browser picks the
+// smallest that is sharp on this screen (a phone rarely needs the 2000).
+const SIZES = "(min-width: 768px) 60vw, 100vw";
+const srcSet = (file: string) => `${file}-800.webp 800w, ${file}-1200.webp 1200w, ${file}.webp 2000w`;
+
 // Starting offsets (percent of the photo) for each layer; all end at 0.
 const moves: Record<string, Record<"bg" | "me" | "left" | "right", Move>> = {
   "lean-lecture": {
@@ -35,7 +40,9 @@ function Layer({ src, move, p, position, className }: { src: string; move: Move;
   return (
      
     <motion.img
-      src={src}
+      src={`${src}.webp`}
+      srcSet={srcSet(src)}
+      sizes={SIZES}
       alt=""
       aria-hidden
       width={1600}
@@ -94,6 +101,8 @@ export function LayeredPhoto({
       { }
       <motion.img
         src={`${base}-bg.webp`}
+        srcSet={srcSet(`${base}-bg`)}
+        sizes={SIZES}
         alt={alt}
         width={width}
         height={height}
@@ -102,9 +111,9 @@ export function LayeredPhoto({
         style={{ x: bgX, y: bgY, scale: bgScale, transformOrigin: m.bg.origin, objectPosition: position }}
         className={`${className} will-change-transform`}
       />
-      <Layer src={`${base}-me.webp`} move={m.me} p={scrollYProgress} position={position} />
-      <Layer src={`${base}-left.webp`} move={m.left} p={scrollYProgress} position={position} />
-      <Layer src={`${base}-right.webp`} move={m.right} p={scrollYProgress} position={position} />
+      <Layer src={`${base}-me`} move={m.me} p={scrollYProgress} position={position} />
+      <Layer src={`${base}-left`} move={m.left} p={scrollYProgress} position={position} />
+      <Layer src={`${base}-right`} move={m.right} p={scrollYProgress} position={position} />
     </span>
   );
 }

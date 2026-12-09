@@ -107,6 +107,8 @@ export function Hero() {
                 {/* eslint-disable-next-line @next/next/no-img-element -- static export, pre-sized webp */}
                 <img
                   src="/headshot-600.webp"
+                  srcSet="/headshot-400.webp 400w, /headshot-600.webp 600w"
+                  sizes="168px"
                   alt={`Portrait of ${site.name}`}
                   width={600}
                   height={600}
