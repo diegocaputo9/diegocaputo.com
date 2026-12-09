@@ -35,11 +35,31 @@ Edit freely; the next site build picks it up.
 - He comes from a family of engineers, so he always thought like a problem solver.
 - He wanted an engineering career that wouldn't tie him to a single field. Industrial engineering lets him work on almost anything, and so far it has: he loves how dynamic the career is and the turns it takes.
 
+## Leadership style
+- One of his biggest influences in leadership is W. Edwards Deming, who said leadership should "help people" do a better job. Diego realized that is how he leads.
+- As a production supervisor in his first job, he went down to the gemba (the shop floor), asked every operator how they and their job were doing, and whenever someone needed help he was there to help them do a better and safer job.
+- Now, with his lean knowledge, he sets up tools that let him reach people in a much bigger company: no one can talk with 1,000 employees every day, but lean tools such as a continuous improvement system with boards in every department can.
+
+## Teaching philosophy
+- Hands-on activities, examples and creative ways of teaching, not standing in front of a PowerPoint all day ("if that's what students wanted, they'd be watching YouTube videos").
+- He creates spaces where people physically touch a system, a problem and a solution, where failing means something and makes them think about how to do better.
+
+## Research after the PhD
+- He wants to keep researching how continuous improvement and lean can be implemented in different industries, and the best ways to train the workforce.
+- Manufacturing is coming back to the US faster than workers are being prepared for it; he wants to close that gap.
+
+## How he works
+- Best team: a diverse one, with different backgrounds, trajectories and places of origin, which leads to richer solutions.
+- He believes in asking for and listening to feedback: there is no tool or solution he won't ask feedback on to improve it.
+- Where he works: a mix. Going to the floor is needed to understand the problem; the office is needed to develop the solution.
+
 ## Fun facts
 - Favorite Dominican food: habichuelas con dulce, a Dominican sweet-bean dessert.
 - Coffee or tea? Neither!
 - Sports: he's a cyclist himself rather than a fan of a team, and a big fan of pro cyclists Mathieu van der Poel, Tadej Pogačar ("Pogi") and Wout van Aert.
 - Best ride: cycling in Germany with his German friend Marcus, from Marcus's house all the way to the top of a mountain, where they had beers from a monastery that has been brewing for more than 500 years.
+- Music: a little of everything, but lately The Smiths, The Cure and Interpol.
+- Dogs or cats? DOGS, and he'd like to leave it at that.
 
 <!--
 QUESTIONS EMPLOYERS ASK, still to fill in. To turn a section on, move it out of

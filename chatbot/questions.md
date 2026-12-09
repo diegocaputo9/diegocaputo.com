@@ -26,20 +26,20 @@ Status: [ ] open · [x] answered (in facts.md) · [-] skipped (Diego chose not t
 ## 2026-12-09
 
 ### Career (employers and recruiters)
-- [ ] How would he describe his leadership or management style?
-- [ ] What is his teaching philosophy?
+- [x] How would he describe his leadership or management style?
+- [x] What is his teaching philosophy?
 - [ ] Tell me about a project that didn't go as planned: what happened and what did he learn?
-- [ ] What research does he want to pursue after the PhD?
+- [x] What research does he want to pursue after the PhD?
 
 ### Just for fun (friends)
-- [ ] What music does he listen to: merengue, bachata, something else?
+- [x] What music does he listen to: merengue, bachata, something else?
 - [ ] Favorite movie or TV series?
 - [ ] Does he have a nickname, and where did it come from?
 - [ ] Which place he hasn't been to yet would he most like to visit?
 
 ### More, asked in chat (career)
-- [ ] What kind of team and company culture does he do his best work in?
-- [ ] Plant floor, office, or a mix: where does he prefer to work?
+- [x] What kind of team and company culture does he do his best work in?
+- [x] Plant floor, office, or a mix: where does he prefer to work?
 - [ ] How does he handle people who resist change when he introduces lean?
 - [ ] What result from Claro or the Bank Superintendence is he proudest of?
 - [ ] What would his students say about him as a teacher?
@@ -47,7 +47,7 @@ Status: [ ] open · [x] answered (in facts.md) · [-] skipped (Diego chose not t
 
 ### More, asked in chat (just for fun)
 - [ ] Would he rather fix a broken process or a broken bike?
-- [ ] Dogs or cats?
+- [x] Dogs or cats?
 - [ ] Best place he has traveled to so far?
 - [ ] Favorite thing about living in Auburn?
 - [ ] If he weren't an engineer, what would he be?
