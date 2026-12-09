@@ -38,7 +38,7 @@ import {
 } from "three";
 
 export type PrintTick = { name: string; material: string; layer: number; layers: number; done: boolean };
-export type PrinterHandle = { setActive: (on: boolean) => void; dispose: () => void };
+export type PrinterHandle = { setActive: (on: boolean) => void; setHighlight: (on: boolean) => void; dispose: () => void };
 
 const N = 1.55; // nozzle tip height (world)
 const LAYER_MS = 300; // timelapse: one layer
@@ -167,7 +167,16 @@ function plateTexture() {
 
 export function createPrinter(
   canvas: HTMLCanvasElement,
-  opts: { accent: string; reduceMotion: boolean; onTick?: (t: PrintTick) => void },
+  opts: {
+    accent: string;
+    reduceMotion: boolean;
+    onTick?: (t: PrintTick) => void;
+    // the part starts in plain filament grey and turns accent when the site's
+    // guide dot melts into it (setHighlight); lit: start accent already
+    lit?: boolean;
+    // where the part is on the canvas each frame (0..1), for the guide dot's landing spot
+    onAnchor?: (x: number, y: number) => void;
+  },
 ): PrinterHandle {
   const renderer = new WebGLRenderer({ canvas, antialias: true, alpha: true });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
@@ -251,20 +260,35 @@ export function createPrinter(
   glow.position.y = N + 0.02;
   head.add(glow);
 
-  // the part
+  // the part: plain filament grey until the guide dot lights it, then accent
   const accent = new Color(opts.accent);
+  const plain = new Color(0xb4b6bd);
+  const hotOf = (c: Color) => c.clone().lerp(new Color(0xffffff), 0.55);
   const clip = [new Plane(new Vector3(0, -1, 0), N)];
-  const partFront = track(new MeshStandardMaterial({ color: accent, roughness: 0.55, metalness: 0.05, clippingPlanes: clip, side: FrontSide, transparent: true }));
-  const hot = accent.clone().lerp(new Color(0xffffff), 0.55);
-  const partBack = track(new MeshBasicMaterial({ color: hot, clippingPlanes: clip, side: BackSide, transparent: true }));
+  const partFront = track(new MeshStandardMaterial({ color: plain.clone(), roughness: 0.55, metalness: 0.05, clippingPlanes: clip, side: FrontSide, transparent: true }));
+  const hot = hotOf(plain);
+  const partBack = track(new MeshBasicMaterial({ color: hot.clone(), clippingPlanes: clip, side: BackSide, transparent: true }));
+  let lit = opts.lit ? 1 : 0; // 0 plain .. 1 accent, eased
+  let litTo = lit;
+  let flash = 0; // a soft glow as the dot arrives, fading out
+  const paint = () => {
+    partFront.color.copy(plain).lerp(accent, lit);
+    partFront.emissive.copy(accent).multiplyScalar(0.45 * flash);
+    const h = hotOf(partFront.color);
+    partBack.color.copy(h);
+    (trail.material as LineBasicMaterial).color.copy(h);
+  };
 
   // the line the nozzle is laying down on the current layer
   const TRAIL = 400;
   const trailGeo = track(new BufferGeometry());
   trailGeo.setAttribute("position", new BufferAttribute(new Float32Array(TRAIL * 3), 3));
   trailGeo.setDrawRange(0, 0);
-  const trail = new Line(trailGeo, track(new LineBasicMaterial({ color: hot })));
+  const trail = new Line(trailGeo, track(new LineBasicMaterial({ color: hot.clone() })));
   scene.add(trail);
+  paint();
+  const anchor = new Vector3();
+  let lastTick = performance.now();
 
   const models = [spurGear(), honeycombMount(), bearingBlock()];
   let mi = 0;
@@ -373,6 +397,24 @@ export function createPrinter(
     const r = 10.2;
     camera.position.set(Math.sin(a) * r, 4.2 + py * 0.5, Math.cos(a) * r);
     camera.lookAt(target);
+
+    // the accent soaks in over ~0.9 s, with a glow that peaks and fades
+    const dt = Math.min(0.05, (now - lastTick) / 1000);
+    lastTick = now;
+    if (lit !== litTo || flash > 0.001) {
+      lit += (litTo - lit) * Math.min(1, dt * 3.2);
+      if (Math.abs(litTo - lit) < 0.002) lit = litTo;
+      flash *= Math.exp(-dt * 2.2);
+      if (flash < 0.001) flash = 0;
+      paint();
+    }
+
+    // where the part sits on screen: the middle of what is printed so far
+    if (opts.onAnchor) {
+      const shown = phase === "swap" ? m.height : Math.max(h, 0.12);
+      anchor.set(0, N - shown / 2, 0).project(camera);
+      opts.onAnchor((anchor.x + 1) / 2, (1 - anchor.y) / 2);
+    }
     renderer.render(scene, camera);
   };
 
@@ -417,8 +459,15 @@ export function createPrinter(
   };
   tick(performance.now());
 
+  const setHighlight = (on: boolean) => {
+    if (on && litTo === 0) flash = 1;
+    litTo = on ? 1 : 0;
+    if (!raf) tick(performance.now());
+  };
+
   return {
     setActive,
+    setHighlight,
     dispose: () => {
       setActive(false);
       ro.disconnect();

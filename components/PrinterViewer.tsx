@@ -7,12 +7,18 @@ import type { PrinterHandle, PrintTick } from "./printer/scene";
 // prints a few engineering parts in turn. three.js loads only when the viewer
 // comes near the screen, and the scene renders only while it is on screen.
 // The readout (part, layer, material) is written straight to the DOM.
+// The site's guide dot lands on the part being printed (an invisible marker
+// that follows it), melts into it and turns it accent; from there it is pulled
+// like a magnet to "Get in touch".
 export function PrinterViewer() {
   const wrap = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const part = useRef<HTMLSpanElement>(null);
   const layer = useRef<HTMLSpanElement>(null);
   const bar = useRef<HTMLSpanElement>(null);
+  const marker = useRef<HTMLSpanElement>(null);
+  const handleRef = useRef<PrinterHandle | null>(null);
+  const litRef = useRef(false);
   const [status, setStatus] = useState<"idle" | "ready" | "error">("idle");
 
   useEffect(() => {
@@ -34,11 +40,21 @@ export function PrinterViewer() {
           const { createPrinter } = await import("./printer/scene");
           if (disposed || !canvas.current) return;
           const accent = getComputedStyle(document.documentElement).getPropertyValue("--accent").trim() || "#3b5bdb";
+          const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
           handle = createPrinter(canvas.current, {
             accent,
-            reduceMotion: window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+            reduceMotion,
             onTick,
+            // no guide dot (reduced motion, other pages): the part is simply accent
+            lit: litRef.current || reduceMotion || !document.documentElement.hasAttribute("data-guide-live"),
+            onAnchor: (x, y) => {
+              const m = marker.current;
+              if (!m) return;
+              m.style.left = `${(x * 100).toFixed(2)}%`;
+              m.style.top = `${(y * 100).toFixed(2)}%`;
+            },
           });
+          handleRef.current = handle;
           handle.setActive(visible);
           setStatus("ready");
         } catch {
@@ -61,12 +77,36 @@ export function PrinterViewer() {
     };
   }, []);
 
+  useEffect(() => {
+    const el = marker.current;
+    const on = (e: Event) => {
+      litRef.current = (e as CustomEvent<boolean>).detail;
+      handleRef.current?.setHighlight(litRef.current);
+    };
+    el?.addEventListener("guide-lit", on);
+    return () => el?.removeEventListener("guide-lit", on);
+  }, []);
+
   return (
     <div
       ref={wrap}
       className="relative aspect-[4/3] w-full overflow-hidden rounded-3xl border border-line bg-gradient-to-b from-zinc-100/80 to-zinc-200/50 dark:from-zinc-800/50 dark:to-zinc-950/40"
     >
       <div aria-hidden className="map-grid absolute inset-0 opacity-60" />
+      {/* invisible spot the guide dot lands on: follows the part on the bed. It
+          holds the dot until "Get in touch" is nearly on screen, then lets it
+          go with a magnetic pull (data-dot-snap) */}
+      <span
+        ref={marker}
+        aria-hidden
+        data-dot="tint"
+        data-dot-snap
+        data-dot-enter="0.78"
+        data-dot-gate="0.12"
+        data-dot-dwell="1400"
+        style={{ left: "50%", top: "62%" }}
+        className="pointer-events-none absolute z-10 h-1 w-1 -translate-x-1/2 -translate-y-1/2"
+      />
       <canvas
         ref={canvas}
         role="img"
