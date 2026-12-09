@@ -134,7 +134,14 @@ const notes = facts
   .slice(1)
   .flatMap((part) => {
     const [head, ...rest] = part.split("\n");
-    return [`${head.trim()}:`, ...rest.filter((l) => l.trim())];
+    const lines = rest.filter((l) => l.trim());
+    const items = lines.filter((l) => /^\s*[-*] /.test(l));
+    let n = 0;
+    // numbered, with the count in the heading, so the model never miscounts
+    return [
+      `${head.trim()}${items.length ? ` (${items.length} in total)` : ""}:`,
+      ...lines.map((l) => (/^\s*[-*] /.test(l) ? `${++n}. ${l.replace(/^\s*[-*] /, "")}` : l)),
+    ];
   });
 
 // ---- overview: always sent, so counts and lists are always complete ---------
@@ -142,6 +149,8 @@ const notes = facts
 const s = site.site;
 const overview = [
   `${s.name}: ${s.title}, ${s.org} (${s.location}). ${s.intro}`,
+  `In his own words: ${site.about.body}`,
+  `Background: ${site.about.bodyShort}`,
   `Languages: ${site.about.languages}.`,
   `Public contact: ${s.links.email}. Résumé: ${SITE}${s.links.resume}.`,
   `Profiles: ${Object.entries(s.links).filter(([k, v]) => v && v.startsWith("http")).map(([k, v]) => `${k} ${v}`).join("; ")}.`,
@@ -152,8 +161,24 @@ const overview = [
   `1. ${site.featured.title} (featured; Diego's role: ${site.featured.role})`,
   ...site.projects.map((p, i) => `${i + 2}. ${p.title} [category: ${p.kind}] (${p.year})`),
   "",
-  `Jobs and positions (${site.experience.length}):`,
-  ...site.experience.map((r) => `- ${r.role}, ${r.org}, ${r.period}`),
+  `Jobs and positions (${site.experience.length}), with where and when:`,
+  ...site.experience.map((r) => `- ${r.role}, ${r.org} (${r.place}), ${r.period}`),
+  "",
+  "Timeline, oldest first (places included, so where he lived and when he moved can be worked out):",
+  ...[
+    ...site.experience.map((r) => ({ y: parseInt(r.period.match(/\d{4}/)?.[0] ?? "9999"), t: `${r.period}: ${r.role}, ${r.org}, ${r.place}` })),
+    ...site.education.map((e) => ({ y: parseInt(e.year.match(/\d{4}/)?.[0] ?? "9999") + 0.5, t: `${e.year}: ${e.degree} ${/expected/i.test(e.year) ? "(in progress)" : "completed"}, ${e.school}${/auburn/i.test(e.school) ? " (Auburn, Alabama, USA)" : ""}` })),
+  ]
+    .sort((a, b) => a.y - b.y)
+    .map((x) => `- ${x.t}`),
+  ...(() => {
+    const start = (r) => parseInt(r.period.match(/\d{4}/)?.[0] ?? "0");
+    const us = site.experience.filter((r) => /\b(AL|USA|Alabama)\b/.test(r.place)).map(start);
+    const dr = site.experience.filter((r) => /Dominican/i.test(r.place)).map((r) => parseInt(r.period.match(/\d{4}(?!.*\d{4})/)?.[0] ?? "0"));
+    return us.length && dr.length
+      ? [`Note: AL = Alabama, USA. His last role in the Dominican Republic ended in ${Math.max(...dr)}; his first role in the USA started in ${Math.min(...us)}.`]
+      : [];
+  })(),
   "",
   `Student leadership roles (${site.leadership.length}):`,
   ...site.leadership.map((l) => `- ${l.title} (${l.period})`),
