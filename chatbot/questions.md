@@ -36,3 +36,19 @@ Status: [ ] open · [x] answered (in facts.md) · [-] skipped (Diego chose not t
 - [ ] Favorite movie or TV series?
 - [ ] Does he have a nickname, and where did it come from?
 - [ ] Which place he hasn't been to yet would he most like to visit?
+
+### More, asked in chat (career)
+- [ ] What kind of team and company culture does he do his best work in?
+- [ ] Plant floor, office, or a mix: where does he prefer to work?
+- [ ] How does he handle people who resist change when he introduces lean?
+- [ ] What result from Claro or the Bank Superintendence is he proudest of?
+- [ ] What would his students say about him as a teacher?
+- [ ] Is he open to travel for work, and how much?
+
+### More, asked in chat (just for fun)
+- [ ] Would he rather fix a broken process or a broken bike?
+- [ ] Dogs or cats?
+- [ ] Best place he has traveled to so far?
+- [ ] Favorite thing about living in Auburn?
+- [ ] If he weren't an engineer, what would he be?
+- [ ] What's his go-to meal after a long ride?
