@@ -151,6 +151,28 @@ export function GuideDot() {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     let route: Stop[] = [];
+    // Layout reads are cached for the length of one frame: the zoom factor and
+    // the layer's position are read once per tick instead of dozens of times,
+    // and each element's font size and corner radius once per route build.
+    // Every read forces the browser to bring layout up to date, which is what
+    // made the dot stutter on phones.
+    let inTick = false;
+    let frameZ = 0;
+    let frameO: DOMRect | null = null;
+    const Z = () => (inTick ? frameZ || (frameZ = zoomScale(document.body)) : zoomScale(document.body));
+    const O = () => (inTick ? frameO ?? (frameO = host.getBoundingClientRect()) : host.getBoundingClientRect());
+    let styles = new WeakMap<HTMLElement, { fs: number; br: number }>();
+    const styleOf = (el: HTMLElement) => {
+      let v = styles.get(el);
+      if (!v) {
+        const cs = getComputedStyle(el);
+        v = { fs: parseFloat(cs.fontSize) || 16, br: parseFloat(cs.borderTopLeftRadius) || 8 };
+        styles.set(el, v);
+      }
+      return v;
+    };
+    // last values written, so unchanged sizes are not written again
+    let wW = -1, wH = -1, wR = -1, wFill = "", wRing = "", wRingW = "", wPos = "";
     let raf = 0;
     let last = performance.now();
     let shown = false;
@@ -171,16 +193,15 @@ export function GuideDot() {
     const sw = { x: DOT, v: 0 }, sh = { x: DOT, v: 0 }, sr = { x: DOT / 2, v: 0 }, sf = { x: 1, v: 0 }, so = { x: 1, v: 0 };
 
     const measure = (el: HTMLElement, kind: Kind): Shape => {
-      const z = zoomScale(document.body);
-      const o = host.getBoundingClientRect();
+      const z = Z();
+      const o = O();
       const b = el.getBoundingClientRect();
       const X = (v: number) => (v - o.left) / z;
       const Y = (v: number) => (v - o.top) / z;
       const W = b.width / z, H = b.height / z;
       const cx = X(b.left) + W / 2, cy = Y(b.top) + H / 2;
-      const cs = getComputedStyle(el);
-      const fs = parseFloat(cs.fontSize) || 16;
-      const radius = (pad: number) => Math.min(H / 2 + pad, (parseFloat(cs.borderTopLeftRadius) || 8) + pad);
+      const { fs, br } = styleOf(el);
+      const radius = (pad: number) => Math.min(H / 2 + pad, br + pad);
       switch (kind) {
         case "period": {
           const c = lastCharRect(el) ?? b;
@@ -227,8 +248,8 @@ export function GuideDot() {
 
     // the stop the scroll position asks for
     const wanted = (): number => {
-      const z = zoomScale(document.body);
-      const o = host.getBoundingClientRect();
+      const z = Z();
+      const o = O();
       const vh = window.innerHeight / z;
       const P = -o.top / z;
       const left = (document.documentElement.scrollHeight - window.innerHeight - window.scrollY) / z;
@@ -252,8 +273,8 @@ export function GuideDot() {
       if (cur < 0 || cur >= route.length || want <= cur || want - cur > 3) cur = want;
       else {
         const s = route[cur];
-        const z = zoomScale(document.body);
-        const o = host.getBoundingClientRect();
+        const z = Z();
+        const o = O();
         const gone = s.y < (window.innerHeight * LEAVE - o.top) / z;
         if (gone || (dockedOn === s && now - dockedAt >= (want - cur > 1 ? DWELL_FAST : (s.dwell ?? DWELL)))) {
           // leaving a data-dot-snap stop: the next one pulls the dot like a magnet
@@ -268,8 +289,8 @@ export function GuideDot() {
     // where the dot should be now, and whether it has docked on its stop
     const target = (now: number): { s: Shape; stop: Stop | null; docked: boolean; waiting?: boolean; lock?: boolean } | null => {
       if (taken) {
-        const z = zoomScale(document.body);
-        const o = host.getBoundingClientRect();
+        const z = Z();
+        const o = O();
         const b = taken.getBoundingClientRect();
         const x = (b.left + b.width / 2 - o.left) / z, y = (b.top + b.height / 2 - o.top) / z;
         if (!locked && Math.hypot(x - px.x, y - py.x) < 4) locked = true;
@@ -284,8 +305,8 @@ export function GuideDot() {
       }
       const stop = active(now);
       if (!stop) return null;
-      const z = zoomScale(document.body);
-      const o = host.getBoundingClientRect();
+      const z = Z();
+      const o = O();
       const top = (window.innerHeight * VIEW_TOP - o.top) / z;
       const bottom = (window.innerHeight * VIEW_BOTTOM - o.top) / z;
       const m = measure(stop.el, stop.kind);
@@ -406,7 +427,7 @@ export function GuideDot() {
       const p = pool.find((q) => (r -= q.w) <= 0) ?? pool[0];
       lastVisited = p.el;
       const b = p.el.getBoundingClientRect();
-      const nx = px.x, cx = (b.left + b.width / 2 - host.getBoundingClientRect().left) / zoomScale(document.body);
+      const nx = px.x, cx = (b.left + b.width / 2 - O().left) / Z();
       const side = nx < cx ? -1 : 1;
       // which side to sit on: the first one with nothing readable there, so
       // the dot never parks on the text next to a chip or button. Small things
@@ -418,8 +439,8 @@ export function GuideDot() {
     const breath = (now: number, k = 1) => DOT * (1 + 0.14 * k * Math.sin(now / 420));
     const at = (x: number, y: number, d: number): Shape => ({ x, y, w: d, h: d, r: d / 2, fill: 1, op: 1 });
     const play = (now: number): { s: Shape; stop: Stop | null; docked: boolean } => {
-      const z = zoomScale(document.body);
-      const o = host.getBoundingClientRect();
+      const z = Z();
+      const o = O();
       const W = window.innerWidth / z, H = window.innerHeight / z;
       const L = -o.left / z, T = -o.top / z;
       if (!visit && now > nextVisit) visit = pickVisit(now);
@@ -549,8 +570,8 @@ export function GuideDot() {
       const items = sweepItems(stop.el);
       if (!items.length) return { s: measure(stop.el, "spot"), stop, docked: false };
       const mode = stop.el.dataset.dotSweep ?? "light";
-      const z = zoomScale(document.body);
-      const o = host.getBoundingClientRect();
+      const z = Z();
+      const o = O();
       const box = (el: HTMLElement) => {
         const b = el.getBoundingClientRect();
         return { x: (b.left - o.left) / z, y: (b.top - o.top) / z, w: b.width / z, h: b.height / z };
@@ -586,6 +607,9 @@ export function GuideDot() {
     };
 
     const tick = (now: number) => {
+      inTick = true;
+      frameZ = 0;
+      frameO = null;
       const dt = Math.min(0.032, (now - last) / 1000);
       last = now;
       const t = target(now);
@@ -599,8 +623,8 @@ export function GuideDot() {
         // screen edge instead of crossing half the page
         if (t.stop !== current) {
           current = t.stop;
-          const z = zoomScale(document.body);
-          const o = host.getBoundingClientRect();
+          const z = Z();
+          const o = O();
           const vh = window.innerHeight / z;
           const top = -o.top / z;
           if (py.x < top - vh * 0.2 || py.x > top + vh * 1.2) {
@@ -654,15 +678,28 @@ export function GuideDot() {
       const stretch = round ? Math.min(0.5, speed / 3000) : 0;
       const ang = Math.atan2(py.v, px.v);
       const w = Math.max(1, sw.x), h = Math.max(1, sh.x);
-      node.style.width = `${w}px`;
-      node.style.height = `${h}px`;
-      node.style.borderRadius = `${clamp(sr.x, 0, Math.min(w, h) / 2)}px`;
-      node.style.transform = `translate3d(${px.x - w / 2}px, ${py.x - h / 2}px, 0) rotate(${(stretch ? ang : 0) + spin.x}rad) scale(${1 + stretch}, ${1 - stretch * 0.45})`;
+      // Waiting at the screen edge for a stop that is still below it: the dot
+      // is pinned to the screen (position: fixed), so it stays perfectly still
+      // while the page scrolls under it. Everywhere else it lives in page
+      // coordinates, so it scrolls with the page natively. Either way the
+      // browser moves it during scrolling, not a script frame that may lag.
+      const pinned = !!t?.waiting && !taken;
+      const pos = pinned ? "fixed" : "absolute";
+      if (pos !== wPos) node.style.position = wPos = pos;
+      const z = pinned ? Z() : 1;
+      const ox = pinned ? O().left / z : 0, oy = pinned ? O().top / z : 0;
+      const r = clamp(sr.x, 0, Math.min(w, h) / 2);
+      const q = (v: number) => Math.round(v * 10) / 10;
+      if (q(w) !== wW) node.style.width = `${(wW = q(w))}px`;
+      if (q(h) !== wH) node.style.height = `${(wH = q(h))}px`;
+      if (q(r) !== wR) node.style.borderRadius = `${(wR = q(r))}px`;
+      node.style.transform = `translate3d(${px.x + ox - w / 2}px, ${py.x + oy - h / 2}px, 0) rotate(${(stretch ? ang : 0) + spin.x}rad) scale(${1 + stretch}, ${1 - stretch * 0.45})`;
       if (shown) node.style.opacity = String(clamp(so.x));
       const f = clamp(sf.x);
-      node.style.setProperty("--fill", `${Math.round(f * 100)}%`);
-      node.style.setProperty("--ring", `${Math.round((1 - f) * 100)}%`);
-      node.style.setProperty("--ring-w", follow ? "4px" : square ? "2.5px" : "1.5px");
+      const fill = `${Math.round(f * 100)}%`, ring = `${Math.round((1 - f) * 100)}%`, ringW = follow ? "4px" : square ? "2.5px" : "1.5px";
+      if (fill !== wFill) node.style.setProperty("--fill", (wFill = fill));
+      if (ring !== wRing) node.style.setProperty("--ring", (wRing = ring));
+      if (ringW !== wRingW) node.style.setProperty("--ring-w", (wRingW = ringW));
       const moving =
         taken !== null ||
         follow ||
@@ -675,6 +712,7 @@ export function GuideDot() {
         playing;
       if (playing && now - playStart > PLAY_FOR) active_(false);
       raf = moving ? requestAnimationFrame(tick) : 0;
+      inTick = false;
     };
 
     const wake = () => {
@@ -688,6 +726,7 @@ export function GuideDot() {
       clearTimeout(timer);
       timer = window.setTimeout(() => {
         route = buildRoute(host);
+        styles = new WeakMap();
         wake();
       }, 120);
     };
@@ -723,7 +762,7 @@ export function GuideDot() {
     route = buildRoute(host);
     wake();
     if (process.env.NODE_ENV !== "production")
-      (window as unknown as { __guide: unknown }).__guide = () => ({ cur, want: wanted(), route, here, T: () => { const z = zoomScale(document.body); const vh = window.innerHeight / z; return { z, vh, T: handovers(route, vh, (document.documentElement.scrollHeight - window.innerHeight - window.scrollY - host.getBoundingClientRect().top) / z) }; } });
+      (window as unknown as { __guide: unknown }).__guide = () => ({ cur, want: wanted(), route, here, T: () => { const z = Z(); const vh = window.innerHeight / z; return { z, vh, T: handovers(route, vh, (document.documentElement.scrollHeight - window.innerHeight - window.scrollY - O().top) / z) }; } });
     window.addEventListener("scroll", wake, { passive: true });
     const inputs = ["scroll", "wheel", "keydown", "pointerdown", "pointermove", "touchstart"] as const;
     inputs.forEach((e) => window.addEventListener(e, active_ as EventListener, { passive: true }));

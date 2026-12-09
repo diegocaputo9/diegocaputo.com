@@ -1,3 +1,4 @@
+import { PauseOffscreen } from "@/components/PauseOffscreen";
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { site } from "@/content/site";
@@ -97,6 +98,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         {children}
         <PdfViewer />
         <RouteMemory />
+        <PauseOffscreen />
         <AskDiego />
         {/* Cloudflare Web Analytics: cookie-free, no consent banner needed */}
         <script

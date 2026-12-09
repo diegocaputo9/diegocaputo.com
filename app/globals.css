@@ -1193,3 +1193,50 @@ p, li, figcaption, dd {
 @media (prefers-reduced-motion: reduce) {
   .ask-typing i { animation: none; opacity: 0.6; }
 }
+
+/* ------------------------------------------------------------------
+   Phones and tablets (touch screens): smooth scrolling first.
+   Safari on iPhone redraws every backdrop blur on every scrolled frame,
+   and the blurs here sat over moving, blurred blobs. On touch screens:
+   - the blobs are soft radial gradients (the same look, no blur filter)
+     and hold still;
+   - cards keep their glass fill, rim, sheen and shadow, but over a solid
+     page tone instead of a live blur of the (nearly plain) backdrop.
+   The top bar, the chat and dialogs keep their real blur: they float over
+   the content, where it shows.
+------------------------------------------------------------------- */
+@media (hover: none) and (pointer: coarse) {
+  .blob {
+    filter: none;
+    animation: none !important;
+    box-sizing: content-box;
+    padding: 80px;
+    margin: -80px;
+    background: radial-gradient(closest-side, var(--blob) 0%, color-mix(in srgb, var(--blob) 62%, transparent) 45%, transparent 100%) !important;
+    will-change: auto;
+  }
+  .backdrop-scroll { will-change: auto; transform: none; }
+  .glass:not(.glass-strong) {
+    background: linear-gradient(160deg, var(--glass-fill), var(--glass-fill-2)), var(--bg-2);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  .cred-list {
+    background: linear-gradient(160deg, var(--glass-fill), var(--glass-fill-2)), var(--bg-2);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  /* small frosted badges on photos: their dark fill alone keeps them readable */
+  main [class*="backdrop-blur"]:not(dialog *) {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+/* Animations in sections that are off screen are paused (PauseOffscreen.tsx),
+   so only what can be seen is drawn. */
+[data-offscreen] *,
+[data-offscreen] *::before,
+[data-offscreen] *::after {
+  animation-play-state: paused !important;
+}

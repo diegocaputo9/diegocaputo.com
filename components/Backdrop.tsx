@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, type CSSProperties } from "react";
 
 // Fixed page backdrop: faded engineering grid + slow-drifting grey blobs.
 // The blobs give the glass surfaces something to refract.
@@ -17,7 +17,8 @@ export function Backdrop() {
 
   useEffect(() => {
     const el = ref.current;
-    if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    // touch screens: the grid holds still (see globals.css), one less thing to redraw per frame
+    if (!el || window.matchMedia("(prefers-reduced-motion: reduce), (hover: none) and (pointer: coarse)").matches) return;
     let raf = 0;
     const update = () => {
       raf = 0;
@@ -39,9 +40,9 @@ export function Backdrop() {
     // the notch) from fixed elements at the top edge, and a transparent one
     // comes out black. Same color as the body, so nothing else changes.
     <div ref={ref} aria-hidden className="pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-bg">
-      <div className="blob blob-drift-1 left-[-calc(10*var(--vw))] top-[-calc(12*var(--vh))] h-[calc(55*var(--vh))] w-[calc(55*var(--vh))] bg-[var(--blob-a)]" />
-      <div className="blob blob-drift-2 right-[-calc(8*var(--vw))] top-[calc(18*var(--vh))] h-[calc(48*var(--vh))] w-[calc(48*var(--vh))] bg-[var(--blob-c)]" />
-      <div className="blob blob-drift-3 bottom-[-calc(20*var(--vh))] left-[calc(30*var(--vw))] h-[calc(60*var(--vh))] w-[calc(60*var(--vh))] bg-[var(--blob-b)]" />
+      <div className="blob blob-drift-1 left-[-calc(10*var(--vw))] top-[-calc(12*var(--vh))] h-[calc(55*var(--vh))] w-[calc(55*var(--vh))] bg-[var(--blob-a)]" style={{ "--blob": "var(--blob-a)" } as CSSProperties} />
+      <div className="blob blob-drift-2 right-[-calc(8*var(--vw))] top-[calc(18*var(--vh))] h-[calc(48*var(--vh))] w-[calc(48*var(--vh))] bg-[var(--blob-c)]" style={{ "--blob": "var(--blob-c)" } as CSSProperties} />
+      <div className="blob blob-drift-3 bottom-[-calc(20*var(--vh))] left-[calc(30*var(--vw))] h-[calc(60*var(--vh))] w-[calc(60*var(--vh))] bg-[var(--blob-b)]" style={{ "--blob": "var(--blob-b)" } as CSSProperties} />
       <div className="backdrop-fade absolute inset-0">
         <div className="grid-backdrop backdrop-scroll" />
         <div className="plus-backdrop backdrop-scroll" />
