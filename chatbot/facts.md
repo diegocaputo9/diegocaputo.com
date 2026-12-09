@@ -20,6 +20,7 @@ Edit freely; the next site build picks it up.
 - Roles: leadership roles, engineering management, lean, consulting, continuous improvement, production supervision, teaching and training, university professor, remote AI jobs, project planning, and developing engineering tools.
 - Location: open to relocating.
 - Start date: available after his master's graduation in August 2027, or after his PhD graduation in December 2027.
+- Degree status: he has completed all the coursework for his MS in Industrial & Systems Engineering (his second master's, after the Master of Engineering Management); the degree is conferred in August 2027, when he applies to graduate. The PhD is expected in December 2027.
 
 ## Proudest achievement
 - Teaching hundreds of engineers in the US and seeing them go on to make an impact in aerospace, automotive, construction, defense and other fields.

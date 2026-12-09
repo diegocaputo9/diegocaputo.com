@@ -814,8 +814,8 @@ export const education: {
   honor?: string; // Latin honors, shown after the degree in the accent color
   certificate?: CertRef;
 }[] = [
-  { degree: "PhD, Industrial & Systems Engineering", school: "Auburn University", year: "Expected 2027", level: 3 },
-  { degree: "MS, Industrial & Systems Engineering", school: "Auburn University", year: "2026", level: 2 },
+  { degree: "PhD, Industrial & Systems Engineering", school: "Auburn University", year: "Expected Dec 2027", level: 3 },
+  { degree: "MS, Industrial & Systems Engineering", school: "Auburn University", year: "Expected Aug 2027", level: 2 },
   {
     degree: "Master of Engineering Management",
     school: "Auburn University",
