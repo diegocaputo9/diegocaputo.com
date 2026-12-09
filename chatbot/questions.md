@@ -10,15 +10,15 @@ Status: [ ] open · [x] answered (in facts.md) · [-] skipped (Diego chose not t
 ## 2026-12-08
 
 ### Career (employers and recruiters)
-- [ ] What kind of role is he looking for, and in which industries?
-- [ ] When can he start, and is he open to relocating?
-- [ ] What achievement is he proudest of?
-- [ ] What sets him apart from other lean / CI engineers?
-- [ ] Why industrial engineering and lean?
+- [x] What kind of role is he looking for, and in which industries?
+- [x] When can he start, and is he open to relocating?
+- [x] What achievement is he proudest of?
+- [x] What sets him apart from other lean / CI engineers?
+- [x] Why industrial engineering and lean?
 
 ### Just for fun (friends)
-- [ ] What's his favorite Dominican food?
-- [ ] Coffee or tea, and how does he take it?
-- [ ] Which sports team does he root for?
-- [ ] Best cycling ride or race memory?
-- [ ] A fun fact or hidden talent most people don't know?
+- [x] What's his favorite Dominican food?
+- [x] Coffee or tea, and how does he take it?
+- [x] Which sports team does he root for?
+- [x] Best cycling ride or race memory?
+- [-] A fun fact or hidden talent most people don't know?

@@ -16,22 +16,33 @@ Edit freely; the next site build picks it up.
 - Production Supervisor, IE Industrial Electric (2016).
 - Former road captain of the Auburn Flyers cycling team.
 
-<!--
-QUESTIONS EMPLOYERS ASK. The bot can only answer these if you write the answers.
-To turn a section on, move it out of this comment (keep the "## " heading and
-write your answers as "- " lines). Anything left inside this comment is not sent.
-
 ## What Diego is looking for
-- Roles: (e.g. continuous improvement / operational excellence engineer or manager, Lean Six Sigma program lead, faculty position)
-- Industries: (e.g. automotive, electronics, manufacturing)
-- Start date: (e.g. available from May 2027, after the PhD)
-- Location: (e.g. open to relocating anywhere in the US / prefers the Southeast / open to remote)
+- Roles: leadership roles, engineering management, lean, consulting, continuous improvement, production supervision, teaching and training, university professor, remote AI jobs, project planning, and developing engineering tools.
+- Location: open to relocating.
+- Start date: available after his master's graduation in August 2027, or after his PhD graduation in December 2027.
+
+## Proudest achievement
+- Teaching hundreds of engineers in the US and seeing them go on to make an impact in aerospace, automotive, construction, defense and other fields.
 
 ## What sets him apart
-- (two or three sentences in your own words: strengths, what you're best at)
+- A drive to be 1% better every day, personally and professionally.
+- He enjoys learning and isn't afraid of failing.
+- He uses tools and data to find the best solution, and backs it with a lot of hard work.
 
-## Why lean and industrial engineering
-- (what drives you, how you got into it)
+## Why industrial engineering
+- He has always been interested in many fields: healthcare, telecommunications, manufacturing, banking, construction and more.
+- He comes from a family of engineers, so he always thought like a problem solver.
+- He wanted an engineering career that wouldn't tie him to a single field. Industrial engineering lets him work on almost anything, and so far it has: he loves how dynamic the career is and the turns it takes.
+
+## Fun facts
+- Favorite Dominican food: habichuelas con dulce, a Dominican sweet-bean dessert.
+- Coffee or tea? Neither!
+- Sports: he's a cyclist himself rather than a fan of a team, and a big fan of pro cyclists Mathieu van der Poel, Tadej Pogačar ("Pogi") and Wout van Aert.
+- Best ride: cycling in Germany with his German friend Marcus, from Marcus's house all the way to the top of a mountain, where they had beers from a monastery that has been brewing for more than 500 years.
+
+<!--
+QUESTIONS EMPLOYERS ASK, still to fill in. To turn a section on, move it out of
+this comment (keep the "## " heading, answers as "- " lines).
 
 ## Work authorization
 - (what you want the bot to say; leave this out and it will point people to your email)
