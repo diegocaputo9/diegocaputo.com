@@ -28,9 +28,9 @@ export const site = {
     email: "hello@diegocaputo.com", // Namecheap forwarder to his Gmail (Gmail itself stays private)
     resume: "/Diego-Caputo-Resume.pdf", // built from resume/resume.html (no phone, no Gmail)
   },
-  // "Invite me to speak" form: FormSubmit emails the entries to hello@ (the
-  // first submission sends a one-time activation email there)
-  inviteEndpoint: "https://formsubmit.co/ajax/hello@diegocaputo.com",
+  // "Invite me to speak" / "Send me a message" forms: the chat Worker emails the
+  // entries to Diego through Resend, Reply-To the visitor (chatbot/worker/src/invite.js)
+  inviteEndpoint: "https://ask-diego.diegocaputo9.workers.dev/invite",
   // "Ask about Diego" chat (components/AskDiego.tsx, backend in chatbot/worker).
   // Empty string hides the chat.
   chatEndpoint: "https://ask-diego.diegocaputo9.workers.dev/chat",

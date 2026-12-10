@@ -76,7 +76,7 @@ const csp = [
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: https:",
   "font-src 'self'",
-  "connect-src 'self' https://cloudflareinsights.com https://formsubmit.co https://ask-diego.diegocaputo9.workers.dev",
+  "connect-src 'self' https://cloudflareinsights.com https://ask-diego.diegocaputo9.workers.dev",
   "base-uri 'self'",
   "form-action 'self'",
   "object-src 'none'",

@@ -4,6 +4,7 @@ import { MODEL, SYSTEM, STYLES, retrieve, normalize, json, cors, cleanMessages, 
 import { runAgent } from "./agent.js";
 import { privateEndpoint, review, weeklyReview } from "./review.js";
 import { monthlyCheck, monthlyEndpoint } from "./monthly.js";
+import { invite } from "./invite.js";
 
 export default {
   // Cron Triggers (wrangler.toml): Mondays the unanswered-questions email,
@@ -30,14 +31,17 @@ export default {
       }
     }
     const agent = url.pathname === "/agent";
-    if ((url.pathname !== "/chat" && !agent) || request.method !== "POST") return json({ error: "not_found" }, 404, headers);
+    const form = url.pathname === "/invite";
+    if ((url.pathname !== "/chat" && !agent && !form) || request.method !== "POST") return json({ error: "not_found" }, 404, headers);
     if (!ORIGINS.has(origin)) return json({ error: "forbidden" }, 403, headers);
 
     const ip = request.headers.get("CF-Connecting-IP") || "unknown";
     if (env.LIMITER) {
-      const { success } = await env.LIMITER.limit({ key: ip });
+      const { success } = await env.LIMITER.limit({ key: form ? `form:${ip}` : ip });
       if (!success) return json({ error: "rate_limited" }, 429, headers);
     }
+    // the site's Invite / Send me a message forms (invite.js)
+    if (form) return invite(request, env, headers);
 
     let body;
     try {

@@ -97,7 +97,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 // write to the address the Resend account belongs to (MAIL_TO overrides the
 // recipient, MAIL_FROM the sender). Without the key it falls back to FormSubmit,
 // which often refuses Cloudflare's servers (429). Three tries, a minute apart.
-async function sendOnce(env, subject, message) {
+async function sendOnce(env, subject, message, replyTo) {
   if (env.RESEND_API_KEY) {
     const res = await fetch("https://api.resend.com/emails", {
       method: "POST",
@@ -107,6 +107,7 @@ async function sendOnce(env, subject, message) {
         to: [env.MAIL_TO || "hello@diegocaputo.com"],
         subject,
         text: message,
+        ...(replyTo ? { reply_to: replyTo } : {}),
       }),
     });
     const out = await res.json().catch(() => ({}));
@@ -123,18 +124,18 @@ async function sendOnce(env, subject, message) {
       Origin: "https://diegocaputo.com",
       Referer: "https://diegocaputo.com/",
     },
-    body: JSON.stringify({ _subject: subject, _template: "box", _captcha: "false", message }),
+    body: JSON.stringify({ _subject: subject, _template: "box", _captcha: "false", message, ...(replyTo ? { _replyto: replyTo } : {}) }),
   });
   const out = await res.json().catch(() => ({}));
   if (res.ok && String(out.success) === "true") return { ok: true, via: "formsubmit" };
   return { ok: false, error: `formsubmit ${res.status} ${out.message || ""}`.trim() };
 }
 
-export async function sendMail(env, subject, message) {
+export async function sendMail(env, subject, message, { replyTo, tries = 3, waitMs = 60_000 } = {}) {
   let last = "";
-  for (let attempt = 1; attempt <= 3; attempt++) {
+  for (let attempt = 1; attempt <= tries; attempt++) {
     try {
-      const r = await sendOnce(env, subject, message);
+      const r = await sendOnce(env, subject, message, replyTo);
       if (r.ok) return { sent: true, via: r.via, attempt };
       last = r.error;
       if (r.final) break;
@@ -142,7 +143,7 @@ export async function sendMail(env, subject, message) {
       last = String(e?.message || e);
     }
     console.error("mail", attempt, last);
-    if (attempt < 3) await sleep(60_000);
+    if (attempt < tries) await sleep(waitMs);
   }
   return { sent: false, error: last };
 }

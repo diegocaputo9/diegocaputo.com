@@ -19,8 +19,9 @@ const longDate = (v: string) =>
   new Date(`${v}T12:00:00`).toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric", year: "numeric" });
 
 // "Invite me to speak": a form in a dialog. The site is static (GitHub Pages),
-// so it posts to FormSubmit (site.inviteEndpoint), which emails the entries to
-// hello@diegocaputo.com (forwarded to Gmail). Reply-to is the sender's email.
+// so it posts to the chat Worker (site.inviteEndpoint, chatbot/worker/src/invite.js),
+// which emails the entries to Diego through Resend. Reply-to is the sender's email.
+// The body keeps FormSubmit's field names, so the endpoint can be swapped back.
 // kind "contact" is the same dialog for people who just want to reach out
 // (opened from the email button on the contact card): no date or event fields.
 export function InviteForm({
@@ -73,7 +74,7 @@ export function InviteForm({
           _replyto: data.email,
           _subject: (invite ? `Speaking invitation: ${data.event}` : `Website message from ${data.name}${data.event ? `: ${data.event}` : ""}`).slice(0, 140),
           _template: "table",
-          _honey: data.website, // bots fill the hidden field; FormSubmit drops those
+          _honey: data.website, // bots fill the hidden field; the endpoint drops those
         }),
       });
       const json = (await res.json().catch(() => ({}))) as { success?: string | boolean };
