@@ -214,6 +214,9 @@ export type Project = {
     full: { preview: string; src: string; alt: string; width: number; height: number };
   };
   badge?: { src: string; alt: string };
+  // shares the grid cell of the project before it: on wider screens both cards
+  // stack in that cell, picture beside text, so the grid keeps its rhythm
+  stack?: boolean;
   press?: { outlet: string; title: string; date: string; href: string };
 };
 
@@ -418,6 +421,81 @@ export const projects: Project[] = [
     visual: "standard",
   },
   {
+    // shares the Lab standard work grid cell (stack), so the section keeps its length
+    title: "SimCar Lab partnership, THWS Germany",
+    kind: "International lab advising",
+    year: "Summer 2025",
+    summary:
+      "At THWS Schweinfurt, advised the SimCar logistics lab, a LEGO assembly line like Tiger Motors: rolled out 5S with a sustain audit, taught a 5S lecture, advised senior design (bachelor thesis) teams and presented early results of the NSF-funded research.",
+    short: "Advised THWS's SimCar Lab in Germany: a 5S rollout, a 5S lecture, senior design advising and early NSF results.",
+    size: "md",
+    visual: "germany",
+    stack: true,
+    photo: {
+      thumb: "/work/thws/lab-visit.webp",
+      src: "/work/thws/lab-visit.webp",
+      alt: "Diego Caputo talking with visiting professors beside the SimCar assembly line at THWS Schweinfurt",
+      caption: "Showing International Teaching Week visitors the SimCar Lab, THWS Schweinfurt",
+      credit: "THWS Schweinfurt, May 2025",
+      width: 481,
+      height: 667,
+      position: "70% 40%",
+    },
+    photoMore: [
+      {
+        thumb: "/work/thws/lecture.webp",
+        src: "/work/thws/lecture.webp",
+        alt: "A lecture hall at THWS with students facing the presenter and slides",
+        caption: "Lecture for THWS students during International Teaching Week",
+        width: 1069,
+        height: 591,
+        position: "62% 50%",
+      },
+      {
+        thumb: "/work/thws/floor-marking.webp",
+        src: "/work/thws/floor-marking.webp",
+        alt: "Diego Caputo kneeling to tape the home position of a parts rack on the SimCar Lab floor",
+        caption: "Set in order: taping each rack's home position",
+        width: 563,
+        height: 761,
+        position: "60% 60%",
+      },
+      {
+        thumb: "/work/thws/project-presentations.webp",
+        src: "/work/thws/project-presentations.webp",
+        alt: "Students around a table in the SimCar Lab watching a project presentation",
+        caption: "Project presentations in the SimCar Lab",
+        width: 702,
+        height: 520,
+      },
+      {
+        thumb: "/work/thws/5s-board.webp",
+        src: "/work/thws/5s-board.webp",
+        alt: "A SimCar Lab team member beside the newly posted 5S board and the 5S complete tag",
+        caption: "Sustain: the 5S board and end-of-session checklist on the lab wall",
+        width: 563,
+        height: 761,
+        position: "50% 40%",
+      },
+      {
+        thumb: "/work/thws/rack-home.webp",
+        src: "/work/thws/rack-home.webp",
+        alt: "A parts rack with red bins standing on its taped floor outline",
+        caption: "A rack back on its marked home position",
+        width: 563,
+        height: 755,
+      },
+      {
+        thumb: "/work/thws/lab-after.webp",
+        src: "/work/thws/lab-after.webp",
+        alt: "The SimCar Lab after Sort and Set in order: clear work surfaces and labeled bin racks",
+        caption: "The SimCar Lab after Sort and Set in order",
+        width: 654,
+        height: 488,
+      },
+    ],
+  },
+  {
     title: "ChapterCore",
     kind: "INCOSE Systems Showdown winner",
     year: "2026",
@@ -613,7 +691,10 @@ export const experience: Role[] = [
         },
         {
           term: "Spring 2025",
-          items: ["Introduced the lab's online platform to THWS faculty and students during International Teaching Week in Germany"],
+          items: [
+            "Introduced the lab's online platform to THWS faculty and students during International Teaching Week in Germany",
+            "Brought the lab's 5S module to THWS's SimCar Lab in Schweinfurt: a full 5S rollout with a sustain audit (first score 2.6 of 5, target 3.0), a 5S lecture for students and feedback on three bachelor thesis projects (May)",
+          ],
         },
         {
           term: "Summer 2024",

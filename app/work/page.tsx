@@ -10,7 +10,7 @@ import { Work } from "@/components/Work";
 import { site } from "@/content/site";
 
 const description =
-  "Lean manufacturing, Six Sigma and AI engineering projects by Diego Caputo: the Tiger Motors Lean Education Center at Auburn, International Lean Six Sigma Green Belt programs, sawmill diagnostics, a digital Heijunka and Kanban system, capstone advising and ChapterCore.";
+  "Lean manufacturing, Six Sigma and AI engineering projects by Diego Caputo: the Tiger Motors Lean Education Center at Auburn, International Lean Six Sigma Green Belt programs, a lab partnership with THWS Germany, sawmill diagnostics, a digital Heijunka and Kanban system, capstone advising and ChapterCore.";
 
 export const metadata: Metadata = {
   title: `Lean Manufacturing & AI Engineering Projects, ${site.name}`,

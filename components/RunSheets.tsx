@@ -58,7 +58,8 @@ function Sheet({ s, checked, loadingMs = 0 }: { s: (typeof sheets)[number]; chec
   );
 }
 
-export function RunSheets({ year }: { year: string }) {
+// compact: a smaller deck for a card that shares its grid cell
+export function RunSheets({ year, compact }: { year: string; compact?: boolean }) {
   const reduce = useReducedMotion();
   // order[0] is the front sheet
   const [order, setOrder] = useState(() => sheets.map((_, i) => i));
@@ -106,10 +107,10 @@ export function RunSheets({ year }: { year: string }) {
       type="button"
       onClick={flip}
       aria-label="Lab run sheets: flip to the next sheet"
-      className="relative block min-h-[300px] w-full flex-1 cursor-pointer rounded-2xl bg-gradient-to-br from-zinc-100/80 to-zinc-200/40 bg-[repeating-linear-gradient(0deg,var(--grid)_0_1px,transparent_1px_14px)] dark:from-zinc-800/50 dark:to-zinc-900/30"
+      className={`relative block w-full flex-1 cursor-pointer ${compact ? "min-h-[300px] overflow-hidden md:min-h-[240px]" : "min-h-[300px]"} rounded-2xl bg-gradient-to-br from-zinc-100/80 to-zinc-200/40 bg-[repeating-linear-gradient(0deg,var(--grid)_0_1px,transparent_1px_14px)] dark:from-zinc-800/50 dark:to-zinc-900/30`}
     >
       <span className="absolute right-4 top-3 font-mono text-[12px] text-ink-3">{year}</span>
-      <div className="absolute left-1/2 top-1/2 h-[262px] w-[min(310px,78%)] -translate-x-1/2 -translate-y-[38%] text-left">
+      <div className={`absolute left-1/2 top-1/2 h-[262px] w-[min(310px,78%)] -translate-x-1/2 -translate-y-[38%] text-left ${compact ? "md:w-[310px] md:-translate-y-[40%] md:scale-[0.74]" : ""}`}>
         {order.map((idx, depth) => {
           const isLift = lifting === idx && !reduce;
           const rest = { y: depth * STEP_Y, scale: 1 - depth * 0.045, rotate: depth % 2 ? 1.2 : -0.8 * depth, opacity: 1 };

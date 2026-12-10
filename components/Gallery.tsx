@@ -38,8 +38,12 @@ export function Gallery({
   children,
   phoneMax,
   dotSweep,
+  fill,
+  badge,
 }: {
   dotSweep?: boolean; // hero: the home page's guide dot walks the slide dots
+  fill?: boolean; // hero: on wider screens fill the parent's height instead of a fixed 16:10 frame
+  badge?: string; // hero: small label in the top-right corner (e.g. the year)
   items: GalleryItem[];
   label: string;
   variant?: "hero" | "strip" | "mosaic" | "wide";
@@ -186,7 +190,7 @@ export function Gallery({
           {items[0].short && <p className="mt-1.5 text-[13px] leading-snug text-ink-3">{items[0].short}</p>}
         </div>
       ) : variant === "hero" ? (
-        <HeroSlides items={items} onOpen={open} dotSweep={dotSweep} />
+        <HeroSlides items={items} onOpen={open} dotSweep={dotSweep} fill={fill} badge={badge} />
       ) : (
         <div className="mt-5">
           <p className="text-[12px] font-medium uppercase tracking-[0.08em] text-ink-3">{label}</p>
@@ -330,7 +334,9 @@ export function Gallery({
 // crossfade every few seconds (paused off screen, still for reduced motion).
 // Every photo shares the slot's 16:10 cover crop, so the card never changes
 // size. Clicking opens the viewer at the photo on screen.
-function HeroSlides({ items, onOpen, dotSweep }: { items: GalleryItem[]; onOpen: (i: number, trigger?: Element) => void; dotSweep?: boolean }) {
+// fill: the frame takes its parent's height on wider screens (a card that
+// shares a grid cell, picture beside text); phones keep the 16:10 frame.
+function HeroSlides({ items, onOpen, dotSweep, fill, badge }: { items: GalleryItem[]; onOpen: (i: number, trigger?: Element) => void; dotSweep?: boolean; fill?: boolean; badge?: string }) {
   const [cur, setCur] = useState(0);
   const btn = useRef<HTMLButtonElement>(null);
   useEffect(() => {
@@ -344,7 +350,7 @@ function HeroSlides({ items, onOpen, dotSweep }: { items: GalleryItem[]; onOpen:
     if (btn.current) io.observe(btn.current);
     return () => { io.disconnect(); window.clearInterval(id); };
   }, [items.length]);
-  const img = "aspect-[16/10] w-full object-cover group-hover:scale-[1.02]";
+  const img = `aspect-[16/10] w-full object-cover group-hover:scale-[1.02] ${fill ? "md:aspect-auto" : ""}`;
   return (
     <button
       ref={btn}
@@ -352,7 +358,7 @@ function HeroSlides({ items, onOpen, dotSweep }: { items: GalleryItem[]; onOpen:
       onClick={(e) => onOpen(cur, e.currentTarget)}
       aria-haspopup="dialog"
       aria-label={`Open photo: ${items[cur].caption}`}
-      className="group/photo relative block w-full cursor-zoom-in overflow-hidden rounded-2xl border border-line bg-bg-2 transition-[scale] duration-200 ease-glide active:scale-[0.97]"
+      className={`group/photo relative block w-full cursor-zoom-in overflow-hidden rounded-2xl border border-line bg-bg-2 transition-[scale] duration-200 ease-glide active:scale-[0.97] ${fill ? "md:min-h-[200px] md:flex-1" : ""}`}
     >
       {items.map((it, i) => (
         // eslint-disable-next-line @next/next/no-img-element -- static export, pre-sized responsive webp
@@ -367,13 +373,17 @@ function HeroSlides({ items, onOpen, dotSweep }: { items: GalleryItem[]; onOpen:
           height={it.height}
           loading="lazy"
           decoding="async"
-          className={`${img} ${i === 0 ? "relative" : "absolute inset-0 h-full"} transition-[opacity,scale] duration-[1200ms] ease-in-out ${i === cur ? "opacity-100" : "opacity-0"}`}
+          style={it.position ? { objectPosition: it.position } : undefined}
+          className={`${img} ${i === 0 ? (fill ? "relative md:absolute md:inset-0 md:h-full" : "relative") : "absolute inset-0 h-full"} transition-[opacity,scale] duration-[1200ms] ease-in-out ${i === cur ? "opacity-100" : "opacity-0"}`}
         />
       ))}
       <span className="absolute left-3 top-3 flex items-center gap-1.5 rounded-ctl bg-black/55 px-3 py-1.5 text-[12px] font-medium text-white opacity-0 backdrop-blur-md transition-opacity duration-300 group-hover/photo:opacity-100 group-focus-visible/photo:opacity-100 max-md:opacity-100">
         <ArrowsOut size={14} weight="bold" />
         Full photo
       </span>
+      {badge && (
+        <span className="absolute right-3 top-2.5 rounded-md bg-black/45 px-1.5 py-0.5 font-mono text-[12px] text-white backdrop-blur-sm">{badge}</span>
+      )}
       {items.length > 1 && (
         // the guide dot walks these on the home page and leaves them accent: "more photos here"
         <span aria-hidden data-dot={dotSweep ? "sweep" : undefined} data-dot-sweep="light" className="absolute bottom-3 left-1/2 flex -translate-x-1/2 gap-1.5">
