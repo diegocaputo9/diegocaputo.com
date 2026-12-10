@@ -2,6 +2,7 @@ import {
   ArrowUpRight,
   Brain,
   ClipboardText,
+  FilePdf,
   Factory,
   GlobeHemisphereEast,
   Package,
@@ -144,6 +145,16 @@ function Card({ p, dot, phoneKeep, compact }: { p: Project; dot: boolean; phoneK
         <p className={`mt-2 max-w-[52ch] text-[15px] leading-relaxed text-ink-2 ${compact ? "md:text-[14px] md:leading-snug" : ""}`}>
           <PhoneText short={p.short} off={!phoneKeep}>{p.summary}</PhoneText>
         </p>
+        {p.report && (
+          <a
+            href={p.report.href}
+            className="group/report mt-3 inline-flex items-center gap-2 self-start rounded-ctl text-[14px] font-medium text-ink transition-[color,scale] duration-200 ease-glide hover:text-accent active:scale-[0.97]"
+          >
+            <FilePdf size={18} className="shrink-0 text-ink-3 transition-colors group-hover/report:text-accent" />
+            {p.report.label}
+            <span className="font-normal text-ink-3">· {p.report.meta}</span>
+          </a>
+        )}
         {p.press && (
           <a
             href={p.press.href}

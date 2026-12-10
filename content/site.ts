@@ -217,6 +217,7 @@ export type Project = {
   // shares the grid cell of the project before it: on wider screens both cards
   // stack in that cell, picture beside text, so the grid keeps its rhythm
   stack?: boolean;
+  report?: { href: string; label: string; meta: string }; // a same-origin PDF (opens in the site's PDF viewer)
   press?: { outlet: string; title: string; date: string; href: string };
 };
 
@@ -431,6 +432,7 @@ export const projects: Project[] = [
     size: "md",
     visual: "germany",
     stack: true,
+    report: { href: "/work/thws/thws-simcar-lab-report-2025.pdf", label: "Read the visit report", meta: "PDF, 10 pages" },
     photo: {
       thumb: "/work/thws/lab-visit.webp",
       src: "/work/thws/lab-visit.webp",
