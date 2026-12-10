@@ -366,7 +366,8 @@ function HeroSlides({ items, onOpen, dotSweep, fill, badge }: { items: GalleryIt
           key={it.src}
           src={it.thumb}
           srcSet={it.thumbSet}
-          sizes="(min-width: 1152px) 540px, (min-width: 768px) 48vw, 92vw"
+          // fill: the slot is under half of a half-width card on wider screens
+          sizes={fill ? "(min-width: 1152px) 270px, (min-width: 768px) 24vw, 92vw" : "(min-width: 1152px) 540px, (min-width: 768px) 48vw, 92vw"}
           alt={i === cur ? it.alt : ""}
           aria-hidden={i === cur ? undefined : true}
           width={it.width}
