@@ -1200,6 +1200,18 @@ p, li, figcaption, dd {
 @media (prefers-reduced-motion: reduce) {
   .ask-typing i { animation: none; opacity: 0.6; }
 }
+/* what the agent is doing ("Searching the site…"): a light sweep across the text */
+.ask-shimmer {
+  color: transparent;
+  background: linear-gradient(90deg, var(--ink-3) 0%, var(--ink-3) 40%, var(--ink) 50%, var(--ink-3) 60%, var(--ink-3) 100%) 0 0 / 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation: ask-shimmer 1.6s linear infinite;
+}
+@keyframes ask-shimmer { from { background-position: 100% 0; } to { background-position: -150% 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .ask-shimmer { animation: none; color: var(--ink-3); background: none; }
+}
 
 /* ------------------------------------------------------------------
    Phones and tablets (touch screens): smooth scrolling first.

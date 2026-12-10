@@ -15,3 +15,11 @@ simple = { limit = 8, period = 60 }
 
 [observability]
 enabled = true
+
+# Questions the assistant couldn't answer (no visitor details stored), to fill
+# gaps in chatbot/facts.md:  npx wrangler d1 execute ask-diego --remote \
+#   --command "SELECT * FROM unanswered ORDER BY at DESC LIMIT 50"
+[[d1_databases]]
+binding = "DB"
+database_name = "ask-diego"
+database_id = "3bd7b923-bc0a-4966-a14f-091f357df180"

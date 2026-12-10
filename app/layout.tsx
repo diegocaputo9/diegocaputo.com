@@ -6,6 +6,7 @@ import "./globals.css";
 import { RouteMemory } from "@/components/BackHome";
 import { PdfViewer } from "@/components/PdfViewer";
 import { AskDiego } from "@/components/AskDiego";
+import { AskDiegoClassic } from "@/components/AskDiegoClassic";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -99,7 +100,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <PdfViewer />
         <RouteMemory />
         <PauseOffscreen />
-        <AskDiego />
+        {site.chatMode === "classic" ? <AskDiegoClassic /> : <AskDiego />}
         {/* Cloudflare Web Analytics: cookie-free, no consent banner needed */}
         <script
           defer

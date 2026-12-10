@@ -34,6 +34,11 @@ export const site = {
   // "Ask about Diego" chat (components/AskDiego.tsx, backend in chatbot/worker).
   // Empty string hides the chat.
   chatEndpoint: "https://ask-diego.diegocaputo9.workers.dev/chat",
+  // "agent": plans, searches the site again, reads ORCID live and drafts emails
+  // to Diego, in a ChatGPT-style window (components/AskDiego.tsx, worker /agent).
+  // "classic": the earlier one-shot chat, exactly as it was (AskDiegoClassic.tsx,
+  // worker /chat). Switching is this one line; git tag chatbot-v1 has the old site.
+  chatMode: "agent" as "agent" | "classic",
 };
 
 // Shown in the hero. Official names checked Nov 2026: Auburn ISE graduate
