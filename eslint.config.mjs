@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // background jobs (Trigger.dev) have their own package and tsconfig
+    "jobs/**",
   ]),
 ]);
 

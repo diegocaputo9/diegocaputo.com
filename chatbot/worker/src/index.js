@@ -2,6 +2,7 @@
 // the agent (/agent) in agent.js.
 import { MODEL, SYSTEM, STYLES, retrieve, normalize, json, cors, cleanMessages, loadIndex, ORIGINS } from "./core.js";
 import { runAgent } from "./agent.js";
+import { review } from "./review.js";
 
 export default {
   async fetch(request, env, ctx) {
@@ -9,6 +10,8 @@ export default {
     const origin = request.headers.get("Origin") || "";
     const headers = cors(origin);
 
+    // server-to-server only (the weekly Trigger.dev job); needs the REVIEW_KEY secret
+    if (url.pathname === "/review") return review(request, env);
     if (request.method === "OPTIONS") return new Response(null, { status: ORIGINS.has(origin) ? 204 : 403, headers });
     if (url.pathname === "/health") {
       try {
