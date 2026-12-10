@@ -2,8 +2,7 @@
 // A Cloudflare Cron Trigger (wrangler.toml, Mondays 13:00 UTC = 9:00 in Santo
 // Domingo) calls weeklyReview(): it reads the week's questions from D1, groups
 // them by topic with one question per group for Diego (free Workers AI), and
-// emails them to hello@diegocaputo.com through FormSubmit, the same service as
-// the site's "Invite me to speak" form, so there are no email keys.
+// emails them to Diego through Resend (see sendMail below).
 //
 // POST /review (Authorization: Bearer REVIEW_KEY, a Worker secret) returns the
 // same data for any number of days; add {"send": true} to email it right now.
@@ -93,25 +92,52 @@ export function formatReview(r) {
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
-// FormSubmit sometimes answers 522/429 for a moment: try three times, a minute apart
-export async function sendMail(subject, message) {
+// Email to Diego. Resend (free plan) when the RESEND_API_KEY secret is set:
+// from Resend's shared test sender, which needs no DNS records but can only
+// write to the address the Resend account belongs to (MAIL_TO overrides the
+// recipient, MAIL_FROM the sender). Without the key it falls back to FormSubmit,
+// which often refuses Cloudflare's servers (429). Three tries, a minute apart.
+async function sendOnce(env, subject, message) {
+  if (env.RESEND_API_KEY) {
+    const res = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, "Content-Type": "application/json" },
+      body: JSON.stringify({
+        from: env.MAIL_FROM || "diegocaputo.com <onboarding@resend.dev>",
+        to: [env.MAIL_TO || "hello@diegocaputo.com"],
+        subject,
+        text: message,
+      }),
+    });
+    const out = await res.json().catch(() => ({}));
+    if (res.ok && out.id) return { ok: true, via: "resend" };
+    // 4xx other than rate limits won't get better by retrying
+    return { ok: false, final: res.status >= 400 && res.status < 500 && res.status !== 429, error: `resend ${res.status} ${out.message || ""}`.trim() };
+  }
+  const res = await fetch(MAILER, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      Accept: "application/json",
+      // FormSubmit ties the activated address to the site that uses it
+      Origin: "https://diegocaputo.com",
+      Referer: "https://diegocaputo.com/",
+    },
+    body: JSON.stringify({ _subject: subject, _template: "box", _captcha: "false", message }),
+  });
+  const out = await res.json().catch(() => ({}));
+  if (res.ok && String(out.success) === "true") return { ok: true, via: "formsubmit" };
+  return { ok: false, error: `formsubmit ${res.status} ${out.message || ""}`.trim() };
+}
+
+export async function sendMail(env, subject, message) {
   let last = "";
   for (let attempt = 1; attempt <= 3; attempt++) {
     try {
-      const res = await fetch(MAILER, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json",
-          // FormSubmit ties the activated address to the site that uses it
-          Origin: "https://diegocaputo.com",
-          Referer: "https://diegocaputo.com/",
-        },
-        body: JSON.stringify({ _subject: subject, _template: "box", _captcha: "false", message }),
-      });
-      const out = await res.json().catch(() => ({}));
-      if (res.ok && String(out.success) === "true") return { sent: true, attempt };
-      last = `${res.status} ${out.message || ""}`.trim();
+      const r = await sendOnce(env, subject, message);
+      if (r.ok) return { sent: true, via: r.via, attempt };
+      last = r.error;
+      if (r.final) break;
     } catch (e) {
       last = String(e?.message || e);
     }
@@ -121,7 +147,7 @@ export async function sendMail(subject, message) {
   return { sent: false, error: last };
 }
 
-const sendReview = (r) => sendMail(`Ask about Diego: ${r.count} unanswered question${r.count === 1 ? "" : "s"} this week`, formatReview(r));
+const sendReview = (env, r) => sendMail(env, `Ask about Diego: ${r.count} unanswered question${r.count === 1 ? "" : "s"} this week`, formatReview(r));
 
 // cron entry point
 export async function weeklyReview(env) {
@@ -129,7 +155,7 @@ export async function weeklyReview(env) {
   const r = await collect(env, 7);
   console.log("review", JSON.stringify({ count: r.count, groups: r.groups.length }));
   if (!r.count) return;
-  const res = await sendReview(r);
+  const res = await sendReview(env, r);
   console.log("review_sent", JSON.stringify(res));
   if (!res.sent) throw new Error(`weekly review email not sent: ${res.error}`);
 }
@@ -150,6 +176,6 @@ export async function privateEndpoint(request, env, handler) {
 export async function review(body, env) {
   const days = Math.min(90, Math.max(1, Number(body.days) || 7));
   const r = await collect(env, days);
-  const mail = body.send && r.count ? await sendReview(r) : undefined;
+  const mail = body.send && r.count ? await sendReview(env, r) : undefined;
   return { ...r, mail };
 }

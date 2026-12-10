@@ -4,7 +4,7 @@
 // citations only reach the site when Diego adds them. This looks for works
 // under his ORCID (ORCID record and Crossref; OpenAlex blocks Cloudflare's
 // servers), remembers what it has reported in D1 (tables seen_works and kv),
-// and emails hello@diegocaputo.com only when something is new: a paper not
+// and emails Diego (sendMail in review.js) only when something is new: a paper not
 // seen before (saying whether the site mentions it) or a change in the
 // citations Crossref counts for his papers.
 //
@@ -128,7 +128,7 @@ export async function monthlyCheck(env) {
     await checkPublications(env, { remember: true }); // keeps the citation baseline current
     return;
   }
-  const res = await sendMail(subject(r), formatPublications(r));
+  const res = await sendMail(env, subject(r), formatPublications(r));
   console.log("monthly_sent", JSON.stringify(res));
   if (!res.sent) throw new Error(`monthly email not sent: ${res.error}`);
   await checkPublications(env, { remember: true }); // only after the email went out
@@ -139,7 +139,7 @@ export async function monthlyEndpoint(body, env) {
   const r = await checkPublications(env);
   let mail;
   if (send && (r.fresh.length || r.citationChange)) {
-    mail = await sendMail(subject(r), formatPublications(r));
+    mail = await sendMail(env, subject(r), formatPublications(r));
     if (mail.sent) await checkPublications(env, { remember: true });
   } else if (body.remember) {
     await checkPublications(env, { remember: true });
