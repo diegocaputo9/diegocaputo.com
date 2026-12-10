@@ -99,7 +99,7 @@ export const manufacturingAcademy = [
 
 // Real figures from resume, CV and notes.
 export const stats = [
-  { value: "10", unit: "years", label: "across engineering, data and instruction" },
+  { value: "10+", unit: "years", label: "across engineering, data and instruction" },
   { value: "60-80", unit: "students", label: "taught per semester in Lean Systems" },
   { value: "170→230", unit: "members", label: "SME chapter growth as president" },
   { value: "3", unit: "countries", label: "with Lean Six Sigma programs: USA, Germany, Spain" },
