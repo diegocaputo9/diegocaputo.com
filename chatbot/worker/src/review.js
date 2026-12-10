@@ -1,8 +1,16 @@
-// POST /review: the questions the assistant couldn't answer in the last N days,
-// grouped by topic with a suggested question to ask Diego. Called once a week
-// by the Trigger.dev job in jobs/ (Authorization: Bearer REVIEW_KEY, a Worker
-// secret). Never reachable from a browser: no CORS headers, key required.
+// Weekly review of the questions the assistant couldn't answer.
+// A Cloudflare Cron Trigger (wrangler.toml, Mondays 13:00 UTC = 9:00 in Santo
+// Domingo) calls weeklyReview(): it reads the week's questions from D1, groups
+// them by topic with one question per group for Diego (free Workers AI), and
+// emails them to hello@diegocaputo.com through FormSubmit, the same service as
+// the site's "Invite me to speak" form, so there are no email keys.
+//
+// POST /review (Authorization: Bearer REVIEW_KEY, a Worker secret) returns the
+// same data for any number of days; add {"send": true} to email it right now.
+// Never reachable from a browser: no CORS headers, key required.
 import { MODEL } from "./core.js";
+
+const MAILER = "https://formsubmit.co/ajax/hello@diegocaputo.com";
 
 const reply = (body, status = 200) =>
   new Response(JSON.stringify(body), { status, headers: { "Content-Type": "application/json", "Cache-Control": "no-store" } });
@@ -15,22 +23,13 @@ function same(a, b) {
   return d === 0;
 }
 
-export async function review(request, env) {
-  if (request.method !== "POST") return reply({ error: "not_found" }, 404);
-  const key = (request.headers.get("Authorization") || "").replace(/^Bearer\s+/i, "");
-  if (!env.REVIEW_KEY || !same(key, env.REVIEW_KEY)) return reply({ error: "forbidden" }, 403);
-  if (!env.DB) return reply({ error: "no_db" }, 503);
-
-  let days = 7;
-  try {
-    days = Math.min(90, Math.max(1, Number((await request.json())?.days) || 7));
-  } catch {}
+export async function collect(env, days) {
   const since = new Date(Date.now() - days * 864e5).toISOString();
   const { results = [] } = await env.DB.prepare("SELECT at, question FROM unanswered WHERE at >= ? ORDER BY at ASC LIMIT 200")
     .bind(since)
     .all();
   const questions = results.map((r) => ({ at: r.at, question: String(r.question || "").trim() })).filter((r) => r.question);
-  if (!questions.length) return reply({ days, since, count: 0, questions: [], groups: [] });
+  if (!questions.length) return { days, since, count: 0, questions: [], groups: [] };
 
   // Group them and turn each group into one question Diego can answer, so a
   // single reply fills the gap for every visitor who asked something similar.
@@ -63,5 +62,92 @@ export async function review(request, env) {
   } catch (e) {
     console.error("review_group", String(e?.message || e));
   }
-  return reply({ days, since, count: questions.length, questions, groups });
+  return { days, since, count: questions.length, questions, groups };
+}
+
+export function formatReview(r) {
+  const n = r.count;
+  const lines = [
+    `This week visitors asked the assistant on diegocaputo.com ${n} question${n === 1 ? "" : "s"} it couldn't answer.`,
+    "Answer the questions below (reply to Claude, or in a question round) and they'll be added to what the assistant knows.",
+    "",
+  ];
+  const grouped = new Set();
+  r.groups.forEach((g, i) => {
+    lines.push(`${i + 1}. ${g.ask}`, `   Topic: ${g.topic}`);
+    for (const q of g.questions) {
+      grouped.add(q);
+      lines.push(`   - "${q}"`);
+    }
+    lines.push("");
+  });
+  const rest = r.questions.map((q) => q.question).filter((q) => !grouped.has(q));
+  if (rest.length) {
+    lines.push(r.groups.length ? "Other questions (likely off-topic or spam):" : "Questions:");
+    for (const q of rest) lines.push(`- "${q}"`);
+    lines.push("");
+  }
+  lines.push("Sent automatically every Monday by the chat Worker on Cloudflare.");
+  return lines.join("\n");
+}
+
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+// FormSubmit sometimes answers 522 for a moment: try three times, a minute apart
+export async function sendReview(r) {
+  let last = "";
+  for (let attempt = 1; attempt <= 3; attempt++) {
+    try {
+      const res = await fetch(MAILER, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+          // FormSubmit ties the activated address to the site that uses it
+          Origin: "https://diegocaputo.com",
+          Referer: "https://diegocaputo.com/",
+        },
+        body: JSON.stringify({
+          _subject: `Ask about Diego: ${r.count} unanswered question${r.count === 1 ? "" : "s"} this week`,
+          _template: "box",
+          _captcha: "false",
+          message: formatReview(r),
+        }),
+      });
+      const out = await res.json().catch(() => ({}));
+      if (res.ok && String(out.success) === "true") return { sent: true, attempt };
+      last = `${res.status} ${out.message || ""}`.trim();
+    } catch (e) {
+      last = String(e?.message || e);
+    }
+    console.error("review_mail", attempt, last);
+    if (attempt < 3) await sleep(60_000);
+  }
+  return { sent: false, error: last };
+}
+
+// cron entry point
+export async function weeklyReview(env) {
+  if (!env.DB) return;
+  const r = await collect(env, 7);
+  console.log("review", JSON.stringify({ count: r.count, groups: r.groups.length }));
+  if (!r.count) return;
+  const res = await sendReview(r);
+  console.log("review_sent", JSON.stringify(res));
+  if (!res.sent) throw new Error(`weekly review email not sent: ${res.error}`);
+}
+
+export async function review(request, env) {
+  if (request.method !== "POST") return reply({ error: "not_found" }, 404);
+  const key = (request.headers.get("Authorization") || "").replace(/^Bearer\s+/i, "");
+  if (!env.REVIEW_KEY || !same(key, env.REVIEW_KEY)) return reply({ error: "forbidden" }, 403);
+  if (!env.DB) return reply({ error: "no_db" }, 503);
+  let body = {};
+  try {
+    body = (await request.json()) || {};
+  } catch {}
+  const days = Math.min(90, Math.max(1, Number(body.days) || 7));
+  const r = await collect(env, days);
+  const mail = body.send && r.count ? await sendReview(r) : undefined;
+  return reply({ ...r, mail });
 }

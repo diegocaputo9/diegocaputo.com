@@ -2,15 +2,20 @@
 // the agent (/agent) in agent.js.
 import { MODEL, SYSTEM, STYLES, retrieve, normalize, json, cors, cleanMessages, loadIndex, ORIGINS } from "./core.js";
 import { runAgent } from "./agent.js";
-import { review } from "./review.js";
+import { review, weeklyReview } from "./review.js";
 
 export default {
+  // Cron Trigger (wrangler.toml): the weekly email of unanswered questions
+  async scheduled(event, env, ctx) {
+    ctx.waitUntil(weeklyReview(env));
+  },
+
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
     const origin = request.headers.get("Origin") || "";
     const headers = cors(origin);
 
-    // server-to-server only (the weekly Trigger.dev job); needs the REVIEW_KEY secret
+    // private: needs the REVIEW_KEY secret (see review.js)
     if (url.pathname === "/review") return review(request, env);
     if (request.method === "OPTIONS") return new Response(null, { status: ORIGINS.has(origin) ? 204 : 403, headers });
     if (url.pathname === "/health") {
