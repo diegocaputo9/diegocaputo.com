@@ -93,8 +93,8 @@ export function formatReview(r) {
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
-// FormSubmit sometimes answers 522 for a moment: try three times, a minute apart
-export async function sendReview(r) {
+// FormSubmit sometimes answers 522/429 for a moment: try three times, a minute apart
+export async function sendMail(subject, message) {
   let last = "";
   for (let attempt = 1; attempt <= 3; attempt++) {
     try {
@@ -107,12 +107,7 @@ export async function sendReview(r) {
           Origin: "https://diegocaputo.com",
           Referer: "https://diegocaputo.com/",
         },
-        body: JSON.stringify({
-          _subject: `Ask about Diego: ${r.count} unanswered question${r.count === 1 ? "" : "s"} this week`,
-          _template: "box",
-          _captcha: "false",
-          message: formatReview(r),
-        }),
+        body: JSON.stringify({ _subject: subject, _template: "box", _captcha: "false", message }),
       });
       const out = await res.json().catch(() => ({}));
       if (res.ok && String(out.success) === "true") return { sent: true, attempt };
@@ -120,11 +115,13 @@ export async function sendReview(r) {
     } catch (e) {
       last = String(e?.message || e);
     }
-    console.error("review_mail", attempt, last);
+    console.error("mail", attempt, last);
     if (attempt < 3) await sleep(60_000);
   }
   return { sent: false, error: last };
 }
+
+const sendReview = (r) => sendMail(`Ask about Diego: ${r.count} unanswered question${r.count === 1 ? "" : "s"} this week`, formatReview(r));
 
 // cron entry point
 export async function weeklyReview(env) {
@@ -137,7 +134,8 @@ export async function weeklyReview(env) {
   if (!res.sent) throw new Error(`weekly review email not sent: ${res.error}`);
 }
 
-export async function review(request, env) {
+// private POST endpoints (/review, /monthly): key required, JSON body optional
+export async function privateEndpoint(request, env, handler) {
   if (request.method !== "POST") return reply({ error: "not_found" }, 404);
   const key = (request.headers.get("Authorization") || "").replace(/^Bearer\s+/i, "");
   if (!env.REVIEW_KEY || !same(key, env.REVIEW_KEY)) return reply({ error: "forbidden" }, 403);
@@ -146,8 +144,12 @@ export async function review(request, env) {
   try {
     body = (await request.json()) || {};
   } catch {}
+  return reply(await handler(body, env));
+}
+
+export async function review(body, env) {
   const days = Math.min(90, Math.max(1, Number(body.days) || 7));
   const r = await collect(env, days);
   const mail = body.send && r.count ? await sendReview(r) : undefined;
-  return reply({ ...r, mail });
+  return { ...r, mail };
 }

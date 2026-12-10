@@ -24,7 +24,8 @@ binding = "DB"
 database_name = "ask-diego"
 database_id = "3bd7b923-bc0a-4966-a14f-091f357df180"
 
-# Weekly email of the questions the assistant couldn't answer (src/review.js):
-# Mondays 13:00 UTC = 9:00 in Santo Domingo.
+# 13:00 UTC = 9:00 in Santo Domingo.
+# Mondays: email of the questions the assistant couldn't answer (src/review.js)
+# 1st of each month: new papers / citations check (src/monthly.js)
 [triggers]
-crons = ["0 13 * * 1"]
+crons = ["0 13 * * 1", "0 13 1 * *"]
