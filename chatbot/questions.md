@@ -33,8 +33,8 @@ Status: [ ] open · [x] answered (in facts.md) · [-] skipped (Diego chose not t
 
 ### Just for fun (friends)
 - [x] What music does he listen to: merengue, bachata, something else?
-- [ ] Favorite movie or TV series?
-- [ ] Does he have a nickname, and where did it come from?
+- [x] Favorite movie or TV series?
+- [-] Does he have a nickname, and where did it come from?
 - [ ] Which place he hasn't been to yet would he most like to visit?
 
 ### More, asked in chat (career)

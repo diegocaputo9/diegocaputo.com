@@ -60,6 +60,7 @@ Edit freely; the next site build picks it up.
 - Best ride: cycling in Germany with his German friend Marcus, from Marcus's house all the way to the top of a mountain, where they had beers from a monastery that has been brewing for more than 500 years.
 - Music: a little of everything, but lately The Smiths, The Cure and Interpol.
 - Dogs or cats? DOGS, and he'd like to leave it at that.
+- Favorite TV and movies: Brooklyn Nine-Nine, Breaking Bad, and Marvel movies, especially Thor.
 
 <!--
 QUESTIONS EMPLOYERS ASK, still to fill in. To turn a section on, move it out of
