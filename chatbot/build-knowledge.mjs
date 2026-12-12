@@ -76,7 +76,9 @@ const titleOf = (o) => o.title || o.role || o.degree || o.name || o.label || o.t
 
 const chunks = [];
 const add = (section, url, title, body) => {
-  const text = (Array.isArray(body) ? body : flatten(body)).join("\n").trim();
+  // a list of plain lines is used as is; anything else (objects, lists of objects) is flattened
+  const lines = Array.isArray(body) && body.every((x) => typeof x === "string") ? body : flatten(body);
+  const text = lines.join("\n").trim();
   if (text) chunks.push({ id: chunks.length, section, title, url, text });
 };
 const each = (section, url, list) => list.forEach((item) => add(section, url, titleOf(item), item));

@@ -1067,6 +1067,15 @@ export const certificates: {
   },
   {
     group: "Leadership, data and research",
+    title: "Workers as Research Subjects: A Vulnerable Population (IRB)",
+    logo: "/work/citi-logo.png",
+    issuer: "CITI Program, under requirements set by Auburn University",
+    date: "Dec 2026",
+    note: "Basic course. Valid through Dec 2029",
+    href: "/certificates/citi-irb-workers-as-research-subjects-2026.pdf",
+  },
+  {
+    group: "Leadership, data and research",
     title: "Business Intelligence with Excel and Power BI",
     logo: "/work/pucmm-logo.png",
     issuer: "TEP, Pontificia Universidad Católica Madre y Maestra (PUCMM)",
