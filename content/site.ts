@@ -698,7 +698,7 @@ export const experience: Role[] = [
             "Advised the Manufacturing Cell senior design team: a standardized manual and instructions, validation that the cell meets customer demand, and integration with the barcode scanner signal",
             "Led the pre- and post-run discussions for all 9 production runs (3 runs in each of 3 labs)",
             "Gave 2 lectures: introduction to Lean and the 7 wastes",
-            "Took the class to a Kia plant visit to see engineering in practice",
+            "Took the class to the Kia plant to see real manufacturing (a yearly trip)",
             "Chick-fil-A project",
             "Guided 4 candidates through the lab; lab sessions for a DoD panel and a Boy Scouts training day",
             "Hosted Cub Scout Pack 29, who earned their Modular Design Adventure badge in the lab (March)",
@@ -835,16 +835,18 @@ export const experience: Role[] = [
   },
 ];
 
-export const leadership: { title: string; period: string; text: string; short?: string; certificate?: CertRef }[] = [
+export const leadership: { title: string; period: string; text: string; short?: string; logo?: Logo; certificate?: CertRef }[] = [
   {
     title: "President, SME Auburn",
     period: "2025 - 2026",
+    logo: { name: "SME", src: "/logos/leadership/sme.webp", ar: 2.442 },
     text: "Grew membership from 170 to 230, doubled the officer board from 5 to 10, raised $8,000+ in funding and grants, and organized 6+ events. Now graduate advisor.",
     short: "Grew membership from 170 to 230, doubled the officer board and raised $8,000+. Now graduate advisor.",
   },
   {
     title: "Vice President, SHPE Auburn",
     period: "2023 - 2024",
+    logo: { name: "SHPE", src: "/logos/leadership/shpe.webp", ar: 3.225 },
     text: "Society of Hispanic Professional Engineers, Auburn University chapter.",
     certificate: {
       label: "Certified Chapter Leader, SHPE NILA 2022",
@@ -854,8 +856,8 @@ export const leadership: { title: string; period: string; text: string; short?: 
   {
     title: "Industry and outreach",
     period: "2022 - 2026",
-    text: "Took the Lean Systems class to a Kia plant visit. Lab tours for E-Day, visiting candidates, a DoD panel and Boy Scouts training day. Senior design judge for 4 teams.",
-    short: "A Kia plant visit with the Lean Systems class, lab tours for E-Day and a DoD panel, and senior design judging.",
+    text: "Every year I take the Lean Systems students to the Kia plant for exposure to real manufacturing, and every year I give lab tours at E-Day. Also tours for visiting candidates, a DoD panel and a Boy Scouts training day, and senior design judge for 4 teams.",
+    short: "A yearly Kia plant trip with the Lean Systems students, yearly E-Day lab tours, a DoD panel and senior design judging.",
   },
 ];
 

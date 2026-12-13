@@ -2,6 +2,7 @@ import { ArrowRight, ArrowUpRight, Certificate, GraduationCap, Medal } from "@ph
 import Link from "next/link";
 import { allCredentials, certificates, education, honors, leadership, manufacturingAcademy } from "@/content/site";
 import { KanbanCard } from "./Blueprint";
+import { LogoTile } from "./LogoTile";
 import { CertLink } from "./CertLink";
 import { CountUp } from "./CountUp";
 import { GlassCard } from "./GlassCard";
@@ -23,9 +24,10 @@ export function Leadership() {
       {/* Leadership: one feature card + two quieter rows */}
       <div className="mt-10 grid gap-5 md:mt-14 lg:grid-cols-[1.1fr_0.9fr]">
         <Reveal>
-          <GlassCard tilt={2} className="rounded-card p-7 md:p-9">
+          <GlassCard tilt={2} className="relative rounded-card p-7 md:p-9">
+            {lead.logo && <LogoTile logo={lead.logo} max={[52, 30]} area={1000} className="absolute right-7 top-7 h-[44px] w-[64px] md:right-9 md:top-9" />}
             <p className="font-mono text-[12px] text-ink-3">{lead.period}</p>
-            <h3 className="mt-2 text-2xl font-semibold tracking-tight text-ink">{lead.title}</h3>
+            <h3 className={`mt-2 text-2xl font-semibold tracking-tight text-ink ${lead.logo ? "pr-[76px]" : ""}`}>{lead.title}</h3>
             <p className="mt-3 text-[15px] leading-relaxed text-ink-2"><PhoneText short={lead.short}>{lead.text}</PhoneText></p>
             <dl className="mt-8 grid grid-cols-3 gap-4 border-t border-line pt-6">
               {[
@@ -49,8 +51,11 @@ export function Leadership() {
         <div className="flex flex-col">
           {rest.map((l, i) => (
             <Reveal key={l.title} delay={0.03 * (i + 1)} className="border-t border-line py-6 first:border-t-0 first:pt-2 lg:first:pt-6">
-              <p className="font-mono text-[12px] text-ink-3">{l.period}</p>
-              <h3 className="mt-1 text-lg font-semibold tracking-tight text-ink">{l.title}</h3>
+              <div className={l.logo ? "relative pr-[76px]" : undefined}>
+                {l.logo && <LogoTile logo={l.logo} max={[52, 30]} area={1000} className="absolute right-0 top-0 h-[44px] w-[64px]" />}
+                <p className="font-mono text-[12px] text-ink-3">{l.period}</p>
+                <h3 className="mt-1 text-lg font-semibold tracking-tight text-ink">{l.title}</h3>
+              </div>
               <p className="mt-2 text-[15px] leading-relaxed text-ink-2"><PhoneText short={l.short}>{l.text}</PhoneText></p>
               {l.certificate && <CertLink {...l.certificate} className="mt-3" />}
             </Reveal>
