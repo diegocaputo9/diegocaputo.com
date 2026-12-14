@@ -105,7 +105,7 @@ export function Outside() {
           <p className="mt-3 text-[15px] leading-relaxed text-ink-2"><PhoneText short={t.short}>{t.text}</PhoneText></p>
           <ol className="mt-6 space-y-3 max-md:hidden">
             {findings.map((f) => (
-              <li key={f.n} data-finding={f.n} className="finding flex gap-3">
+              <li key={f.n} data-finding={f.n} className="finding flex items-center gap-3">
                 <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-ink font-mono text-[12px] text-bg">
                   {f.n}
                 </span>
