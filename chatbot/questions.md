@@ -52,3 +52,20 @@ Status: [ ] open · [x] answered (in facts.md) · [-] skipped (Diego chose not t
 - [ ] Favorite thing about living in Auburn?
 - [ ] If he weren't an engineer, what would he be?
 - [ ] What's his go-to meal after a long ride?
+
+## 2026-12-14
+
+### Career (employers and recruiters)
+- [ ] Bank Superintendence: what did the dashboards track, and what else did he do there? (third résumé line)
+- [ ] IE Industrial Electric: what did the plant make, and one thing he improved there? (third résumé line)
+- [ ] Which tools is he strongest in: Minitab, Python, Power BI, simulation, others?
+- [ ] His dissertation in one sentence for a non-engineer: what has he found so far?
+- [ ] Which companies has he run lean or Six Sigma projects with, and what result can he share?
+- [ ] What do teammates usually come to him for?
+- [ ] What topics can he give a talk or workshop on?
+
+### Just for fun (friends)
+- [ ] What bike does he ride?
+- [ ] How did he end up at Auburn, coming from the Dominican Republic?
+- [ ] Favorite spot on campus or in Auburn?
+- [ ] What does a good weekend look like for him?

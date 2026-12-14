@@ -64,7 +64,7 @@ export const credentials: {
     mark: "/work/michigan-state-logo.png",
     kind: "msu",
     title: "Apple Manufacturing Academy",
-    issuer: "Michigan State University & Apple, Nov, 2026",
+    issuer: "Michigan State University & Apple, Nov 2026",
     href: "/certificates/#manufacturing-academy",
     linkLabel: "Process Topics",
   },
@@ -781,7 +781,9 @@ export const experience: Role[] = [
     place: "Remote",
     period: "2024 - 2025",
     points: [
-      "Trained and evaluated AI models, checking engineering accuracy of outputs against quality guidelines",
+      "Trained and evaluated AI models by writing and reviewing prompts and responses",
+      "Checked the engineering and technical accuracy of model outputs and gave structured feedback",
+      "Met quality standards and deadlines in a self-directed, remote role",
     ],
     details: [
       "I wrote and reviewed prompts and responses used to train and evaluate AI models, checking the engineering and technical accuracy of their outputs and giving structured feedback against quality guidelines.",
@@ -814,8 +816,9 @@ export const experience: Role[] = [
     place: "Dominican Republic",
     period: "2017 - 2021",
     points: [
-      "Analyzed and automated service provisioning processes",
-      "Started as Senior Process/Data Analyst (2017 - 2018)",
+      "Analyzed and automated service provisioning processes for operating system services",
+      "Assessed system requirements and feasibility to make service activation more efficient",
+      "Promoted from Senior Process/Data Analyst (2017 - 2018)",
     ],
     details: [
       "I joined Claro as a Senior Process/Data Analyst and was promoted to Engineer III in the processes team in 2018.",
@@ -828,7 +831,10 @@ export const experience: Role[] = [
     org: "IE Industrial Electric",
     place: "Dominican Republic",
     period: "2016",
-    points: ["Supervised about 50 operators against production, safety and quality targets"],
+    points: [
+      "Supervised about 50 operators against production, safety and quality targets",
+      "Coordinated daily production schedules with limited resources",
+    ],
     details: [
       "I supervised about 50 plant operators against production, safety and quality requirements, and coordinated daily production schedules with limited resources.",
     ],
