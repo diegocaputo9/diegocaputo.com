@@ -991,10 +991,12 @@ export const honors: {
   href?: string;
   years?: { label: string; href: string }[];
   certificate?: CertRef;
+  logo?: Logo;
 }[] = [
   {
     title: "Winner, INCOSE Systems Showdown",
     year: "2026",
+    logo: { name: "INCOSE", src: "/logos/leadership/incose.webp", ar: 1.792 },
     href: "https://eng.auburn.edu/news/2026/04/ise-grad-student-wins-systems-showdown-competition",
   },
   {
@@ -1006,6 +1008,7 @@ export const honors: {
   {
     title: "IPC Scholarship",
     year: "2023, 2024, 2025",
+    logo: { name: "IPC", src: "/logos/leadership/ipc.webp", ar: 2.692 },
     years: [
       { label: "2023", href: "https://www.electronicsfoundation.org/2023-scholarship-winners" },
       { label: "2024", href: "https://www.electronicsfoundation.org/2024-scholarship-winners" },

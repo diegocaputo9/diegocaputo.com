@@ -105,7 +105,7 @@ export function Leadership() {
             {honors.map((h) => (
               <RevealItem key={h.title} className="flex min-h-[82px] items-start gap-3 border-t border-line py-4">
                 <Medal size={18} className="mt-0.5 shrink-0 text-ink-3" />
-                <div>
+                <div className="min-w-0 flex-1">
                   {h.href ? (
                     <a
                       href={h.href}
@@ -145,6 +145,7 @@ export function Leadership() {
                     </p>
                   )}
                 </div>
+                {h.logo && <LogoTile logo={h.logo} max={[52, 30]} area={1000} className="h-[44px] w-[64px] shrink-0" />}
               </RevealItem>
             ))}
           </ul>
