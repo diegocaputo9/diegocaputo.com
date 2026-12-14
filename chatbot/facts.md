@@ -82,6 +82,7 @@ Edit freely; the next site build picks it up.
 - Dogs or cats? DOGS, and he'd like to leave it at that.
 - Favorite TV and movies: Brooklyn Nine-Nine, Breaking Bad, and Marvel movies, especially Thor.
 - Bikes: two road bikes, one in the Dominican Republic and one in Auburn, both light climbing bikes.
+- Motorcycle: a KTM 390 Adventure.
 - How he got to Auburn: he won a scholarship for academic excellence to do his master's at Auburn, and Auburn then wanted him to stay for a PhD.
 - Favorite places in Auburn: the Red Barn, for disc golf between classes or work. Other than the lab, where he spends the most time is the gym, which he will miss a lot when he leaves Auburn.
 - A good weekend: bike rides, and not only cycling but also on his motorcycle; going to the lake with friends to grill and jump in the water; or winding down playing video games on Discord with his friends from the Dominican Republic.
