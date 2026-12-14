@@ -73,6 +73,27 @@ Edit freely; the next site build picks it up.
 - Bank Superintendence (Dominican Republic, 2021): reported directly to the HR director. Built HR dashboards on headcount, payroll and other key HR metrics, helped implement Great Place to Work (ran the survey and analyzed its data), and led projects such as digitizing databases.
 - IE Industrial Electric (2016): the plant makes control panels, switch panels and electrical meter panels, mostly for industrial and commercial customers with large equipment. He improved production flow by finding the bottleneck with his analysis and value stream mapping and optimizing it using the theory of constraints.
 
+## What lean taught him on the shop floor
+- Once you understand that the people on the floor are the main drivers of value, you see that the organization's main job is to help them: do a better job, have an easier job, and so on. Lean makes this clear, even if it's a bit implicit: improving lead time directly improves the operators' work.
+
+## His take on lean (a myth he disagrees with)
+- He disagrees with adding an 8th waste, "unused talent". Not using people's talent is a leadership problem that falls under respect for people, not another waste. Not listening to people is a leadership problem, and what they're saying is probably pointing at one of the 7 wastes.
+
+## How he uses AI
+- He uses AI for rapid prototyping of engineering solutions, the same way he uses a 3D printer for rapid prototype parts: instead of waiting weeks or months for a machined part, he makes one in a day, tests it, then makes it out of metal in one go. Engineering tools never fit the first time, so he uses AI to build tools quickly that can be tested and then developed further by human engineers assisted by AI.
+- He promotes AI because it helps us work faster, but we should never rely 100% on it: most things need to be supervised by humans.
+
+## What "1% better every day" looks like for him
+- Sleeping more, waking up earlier, working out stronger, riding longer: pushing his brain and body to new boundaries a little every day.
+
+## Everyday processes he can't help improving
+- The airport process bugs him: living in Auburn, he has to go to another state to use an airport. He also notices improvements when going to the store, organizing his house, and maintaining his car and other "equipment". Most everyday things he notices can be improved, he tries to solve in his head and gives feedback to the right person.
+
+## Who he is
+- Three words he'd use to describe himself: transparent, problem-solver, human.
+- In 5 to 10 years: improving companies, institutions and organizations, hopefully at a large scale, with tools that can reach the whole world.
+- Proudest personal project right now: the tigermotorslean.com platform, and there's a lot of work left on it.
+
 ## Fun facts
 - Favorite Dominican food: habichuelas con dulce, a Dominican sweet-bean dessert.
 - Coffee or tea? Neither!
