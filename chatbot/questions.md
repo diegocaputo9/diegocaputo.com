@@ -95,5 +95,5 @@ Status: [ ] open · [x] answered (in facts.md) · [-] skipped (Diego chose not t
 
 ### How the assistant should talk
 - [x] Tone: casual, professional, or a mix? Any phrases or humor that sound like him?
-- [ ] Should it answer in Spanish when someone writes in Spanish?
+- [x] Should it answer in Spanish when someone writes in Spanish?
 - [ ] Topics it should never discuss, or always send to his email?
