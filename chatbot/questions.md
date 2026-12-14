@@ -69,3 +69,31 @@ Status: [ ] open · [x] answered (in facts.md) · [-] skipped (Diego chose not t
 - [x] How did he end up at Auburn, coming from the Dominican Republic?
 - [x] Favorite spot on campus or in Auburn?
 - [x] What does a good weekend look like for him?
+
+## 2026-12-14 (round 2: stories, opinions and voice, so answers sound like Diego)
+
+### Stories
+- [ ] A moment on a shop floor that changed how he thinks about lean?
+- [ ] A mistake early in his career and what it taught him?
+- [ ] The hardest team or class he had to win over, and how he did it?
+- [ ] Best advice he ever got, and from whom?
+
+### Opinions
+- [ ] A common lean myth he disagrees with?
+- [ ] How does he use AI in his own work, day to day?
+- [ ] What does "1% better every day" look like in practice for him?
+- [ ] What would he tell a first-year industrial engineering student?
+- [ ] An everyday process (airport, grocery store, DMV) that bugs him as an engineer, and how he'd fix it?
+
+### Who he is
+- [ ] Three words he'd use to describe himself, and three his friends would use?
+- [ ] Where does he see himself in 5 to 10 years?
+- [ ] A Dominican habit or tradition he kept in Auburn?
+- [ ] The biggest surprise when he moved to the US?
+- [ ] Favorite book or podcast?
+- [ ] Proudest achievement outside work (a ride, a trip, a personal goal)?
+
+### How the assistant should talk
+- [ ] Tone: casual, professional, or a mix? Any phrases or humor that sound like him?
+- [ ] Should it answer in Spanish when someone writes in Spanish?
+- [ ] Topics it should never discuss, or always send to his email?
