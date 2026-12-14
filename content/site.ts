@@ -797,12 +797,14 @@ export const experience: Role[] = [
     place: "Dominican Republic",
     period: "2021",
     points: [
-      "Executive dashboards for senior leadership",
+      "Executive HR dashboards for senior leadership: headcount, payroll and other key HR metrics",
       "Reusable ETL pipelines that cut about one week from each reporting cycle",
+      "Helped implement Great Place to Work: ran the survey and analyzed its results",
     ],
     details: [
-      "I designed executive dashboards that senior leadership used for decision making.",
+      "I reported directly to the HR director and designed the executive dashboards senior leadership used for decisions, tracking headcount, payroll and other key HR metrics.",
       "I built reusable ETL pipelines that cut data preparation by about one week in every reporting cycle, using Excel and Power BI.",
+      "I helped implement Great Place to Work at the institution, running the survey and analyzing the data it returned, and I led projects such as digitizing HR databases.",
     ],
     certificate: {
       label: "Business Intelligence with Excel and Power BI, PUCMM, 2021",
@@ -834,9 +836,12 @@ export const experience: Role[] = [
     points: [
       "Supervised about 50 operators against production, safety and quality targets",
       "Coordinated daily production schedules with limited resources",
+      "Improved production flow by finding and relieving the bottleneck with the theory of constraints and value stream mapping",
     ],
     details: [
+      "The plant builds control panels, switch panels and electrical meter panels, mostly for industrial and commercial customers with large equipment.",
       "I supervised about 50 plant operators against production, safety and quality requirements, and coordinated daily production schedules with limited resources.",
+      "Using the theory of constraints and value stream mapping, I analyzed the line, found the bottleneck and optimized it to improve the flow of production.",
     ],
   },
 ];

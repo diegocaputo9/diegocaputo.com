@@ -53,6 +53,26 @@ Edit freely; the next site build picks it up.
 - He believes in asking for and listening to feedback: there is no tool or solution he won't ask feedback on to improve it.
 - Where he works: a mix. Going to the floor is needed to understand the problem; the office is needed to develop the solution.
 
+## Tools he works with
+- Python, Power BI, 3DVista (360° virtual tours) and Fusion 360 (CAD).
+
+## Dissertation in plain words
+- His research asks: what is the best way to teach the workforce the best practices of manufacturing?
+
+## Industry projects
+- Lean and Six Sigma projects with Honda, GE Aerospace (formerly GE Aviation), Hartfell Aviation, Auburn University administrative groups and more. The result: engaged teams that speak the same language, with a deep understanding of how to identify and eliminate waste, and they come back every year with a new group.
+- In Germany, projects with Siemens and BSH Bosch: the teams left each company with an action plan to implement, and the project sponsor (the plant manager) was very happy with the result.
+
+## What teammates come to him for
+- Feedback on their deliverables. He encourages hearing everyone's opinion on your work, because the more eyes on a product, the more lenses to see it through.
+
+## Talks and workshops he can give
+- The 7 wastes, 5S, value stream mapping and other lean tools.
+
+## Earlier roles, in more detail
+- Bank Superintendence (Dominican Republic, 2021): reported directly to the HR director. Built HR dashboards on headcount, payroll and other key HR metrics, helped implement Great Place to Work (ran the survey and analyzed its data), and led projects such as digitizing databases.
+- IE Industrial Electric (2016): the plant makes control panels, switch panels and electrical meter panels, mostly for industrial and commercial customers with large equipment. He improved production flow by finding the bottleneck with his analysis and value stream mapping and optimizing it using the theory of constraints.
+
 ## Fun facts
 - Favorite Dominican food: habichuelas con dulce, a Dominican sweet-bean dessert.
 - Coffee or tea? Neither!
@@ -61,6 +81,10 @@ Edit freely; the next site build picks it up.
 - Music: a little of everything, but lately The Smiths, The Cure and Interpol.
 - Dogs or cats? DOGS, and he'd like to leave it at that.
 - Favorite TV and movies: Brooklyn Nine-Nine, Breaking Bad, and Marvel movies, especially Thor.
+- Bikes: two road bikes, one in the Dominican Republic and one in Auburn, both light climbing bikes.
+- How he got to Auburn: he won a scholarship for academic excellence to do his master's at Auburn, and Auburn then wanted him to stay for a PhD.
+- Favorite places in Auburn: the Red Barn, for disc golf between classes or work. Other than the lab, where he spends the most time is the gym, which he will miss a lot when he leaves Auburn.
+- A good weekend: bike rides, and not only cycling but also on his motorcycle; going to the lake with friends to grill and jump in the water; or winding down playing video games on Discord with his friends from the Dominican Republic.
 
 <!--
 QUESTIONS EMPLOYERS ASK, still to fill in. To turn a section on, move it out of
