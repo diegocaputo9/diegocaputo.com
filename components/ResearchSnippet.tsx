@@ -3,8 +3,12 @@ import Link from "next/link";
 import { papers, researchIntro, researchMaterials } from "@/content/research";
 import { ValueStream } from "./Blueprint";
 import { FrameworkButton } from "./FrameworkButton";
+import { PlatformGadget } from "./PlatformGadget";
+import { ReviewGadget } from "./ReviewGadget";
 import { PhoneText } from "./PhoneText";
 import { Reveal } from "./Reveal";
+
+const GADGET = "max-md:absolute max-md:right-0 max-md:top-5 md:self-center md:justify-self-start";
 
 export function ResearchSnippet() {
   return (
@@ -26,7 +30,7 @@ export function ResearchSnippet() {
           <Reveal as="li" key={p.slug} delay={i * 0.06} className="border-t border-line last:border-b">
             {/* the whole row links to the paper; the cycle icon (CI/OpEx) opens the framework walkthrough */}
             <div className="group relative grid gap-3 py-5 transition-colors md:py-7 md:grid-cols-[220px_minmax(0,580px)_1fr_auto] md:gap-10">
-              <div className={p.slug === "ci-opex" ? "max-md:pr-20" : undefined}>
+              <div className="max-md:pr-20">
                 <p className="font-mono text-[12px] text-ink-3">{p.year}</p>
                 <p className="mt-1 text-[14px] font-medium leading-snug text-ink">{p.venue}</p>
                 <p className="mt-1 text-[13px] text-ink-3">{p.status}</p>
@@ -39,8 +43,13 @@ export function ResearchSnippet() {
                 </h3>
                 <p className="mt-2 max-w-[62ch] text-[15px] leading-relaxed text-ink-2 max-md:hidden">{p.summary}</p>
               </div>
+              {/* each paper's gadget: the framework ring, the review's numbers, the platform in 3D */}
               {p.slug === "ci-opex" ? (
-                <FrameworkButton className="max-md:absolute max-md:right-0 max-md:top-5 md:self-center md:justify-self-start" />
+                <FrameworkButton className={GADGET} />
+              ) : p.slug === "lean-training-review" ? (
+                <ReviewGadget className={GADGET} />
+              ) : p.slug === "tiger-motors-platform" ? (
+                <PlatformGadget className={GADGET} />
               ) : (
                 <span aria-hidden className="hidden md:block" />
               )}

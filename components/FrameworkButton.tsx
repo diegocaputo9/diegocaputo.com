@@ -113,7 +113,7 @@ export function FrameworkButton({ className = "" }: { className?: string }) {
           />
         </svg>
       </span>
-      <span className="grid whitespace-nowrap font-mono text-[11px] text-ink-3 transition-colors group-hover/cycle:text-accent">
+      <span className="grid w-[112px] whitespace-nowrap font-mono text-[11px] text-ink-3 transition-colors group-hover/cycle:text-accent">
         {LABELS.map((l, i) => (
           <span
             key={l}
