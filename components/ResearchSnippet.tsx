@@ -8,7 +8,7 @@ import { ReviewGadget } from "./ReviewGadget";
 import { PhoneText } from "./PhoneText";
 import { Reveal } from "./Reveal";
 
-const GADGET = "max-md:absolute max-md:right-0 max-md:top-5 md:self-center md:justify-self-start";
+const GADGET = "max-md:absolute max-md:right-0 max-md:top-5 md:self-center md:justify-self-center";
 
 export function ResearchSnippet() {
   return (

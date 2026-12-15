@@ -8,7 +8,7 @@ import { useEffect, useRef, useState } from "react";
 // the LEGO car the line builds, and the AS/RS rack. Plain canvas with a tiny
 // perspective projection; no 3D library. It only runs while on screen, and
 // shows a still lab for reduced motion.
-const N = 340;
+const N = 560;
 const HOLD = 3800; // ms resting on a shape (still spinning)
 const MORPH = 2800; // ms flowing to the next, slow and smooth
 const SPIN = 20000; // ms per turn
@@ -50,59 +50,74 @@ const sample = (segs: Seg[]): P[] => {
     const [a, b] = segs[j];
     pts.push([a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f, a[2] + (b[2] - a[2]) * f]);
   }
+  // center the shape on its own bounding box, so every shape sits in the middle of the circle
+  for (const k of [0, 1, 2] as const) {
+    const lo = Math.min(...pts.map((q) => q[k])), hi = Math.max(...pts.map((q) => q[k]));
+    const mid = (lo + hi) / 2;
+    for (const q of pts) q[k] -= mid;
+  }
   // order around the vertical axis so each point flows to a nearby one
   return pts.sort((p, q) => Math.atan2(p[2], p[0]) - Math.atan2(q[2], q[0]) || p[1] - q[1]);
 };
 
-// a station: two posts and a light bar, as on the real line
-const frame = (x: number, z: number, along: "x" | "z"): Seg[] => {
-  const dx = along === "x" ? 0.22 : 0, dz = along === "z" ? 0.22 : 0;
-  return [
-    [[x - dx, -0.7, z - dz], [x - dx, 0.25, z - dz]],
-    [[x + dx, -0.7, z + dz], [x + dx, 0.25, z + dz]],
-    [[x - dx, 0.25, z - dz], [x + dx, 0.25, z + dz]],
-  ];
-};
+const line = (a: P, b: P): Seg[] => [[a, b]];
+// a station frame on the line: two posts and a light bar across the top
+const frame = (x: number, z: number, w = 0.2, y0 = -0.75, y1 = 0.45): Seg[] => [
+  ...line([x - w, y0, z], [x - w, y1, z]),
+  ...line([x + w, y0, z], [x + w, y1, z]),
+  ...line([x - w, y1, z], [x + w, y1, z]),
+];
+const legs = (xs: number[], zs: number[], y0: number, y1: number): Seg[] =>
+  xs.flatMap((x) => zs.flatMap((z) => line([x, y0, z], [x, y1, z])));
+
+// The lab: an assembly line, with a conveyor, three stations behind it and
+// cars riding on it.
 const LAB = sample([
-  ...box(0, -0.7, 0, 2.0, 0.001, 1.7), // floor outline
-  // the U-shaped conveyor: two arms and the bend
-  ...box(-0.62, -0.55, -0.05, 0.16, 0.12, 1.1),
-  ...box(0.62, -0.55, -0.05, 0.16, 0.12, 1.1),
-  ...box(0, -0.55, 0.58, 1.4, 0.12, 0.16),
-  // three stations along it
-  ...frame(-0.85, -0.2, "z"),
-  ...frame(0, 0.82, "x"),
-  ...frame(0.85, -0.2, "z"),
+  ...box(0, -0.3, 0.05, 1.9, 0.1, 0.36), // conveyor bed
+  ...legs([-0.85, 0.85], [-0.1, 0.2], -0.75, -0.35),
+  ...frame(-0.6, -0.42),
+  ...frame(0, -0.42),
+  ...frame(0.6, -0.42),
+  ...box(-0.6, -0.16, 0.05, 0.24, 0.17, 0.2), // cars on the line
+  ...box(0, -0.16, 0.05, 0.24, 0.17, 0.2),
+  ...box(0.6, -0.16, 0.05, 0.24, 0.17, 0.2),
 ]);
+// A workstation: table, legs, an upright frame with a shelf and light bar,
+// one part bin and a work tray.
 const STATION = sample([
-  ...box(0, -0.05, 0, 1.5, 0.07, 0.75), // table top
-  ...box(-0.68, -0.38, -0.3, 0.04, 0.6, 0.04), // legs
-  ...box(0.68, -0.38, -0.3, 0.04, 0.6, 0.04),
-  ...box(-0.68, -0.38, 0.3, 0.04, 0.6, 0.04),
-  ...box(0.68, -0.38, 0.3, 0.04, 0.6, 0.04),
-  ...box(-0.7, 0.4, -0.33, 0.04, 0.85, 0.04), // frame and light bar
-  ...box(0.7, 0.4, -0.33, 0.04, 0.85, 0.04),
-  ...box(0, 0.82, -0.33, 1.44, 0.05, 0.05),
-  ...box(-0.35, 0.1, -0.18, 0.35, 0.22, 0.3), // part bins
-  ...box(0.05, 0.1, -0.18, 0.35, 0.22, 0.3),
-  ...box(0.45, 0.1, -0.18, 0.35, 0.22, 0.3),
+  ...box(0, 0, 0, 1.5, 0.06, 0.72), // table top
+  ...legs([-0.7, 0.7], [-0.3, 0.3], -0.75, -0.03),
+  ...line([-0.72, 0.03, -0.34], [-0.72, 0.85, -0.34]), // upright frame
+  ...line([0.72, 0.03, -0.34], [0.72, 0.85, -0.34]),
+  ...line([-0.72, 0.85, -0.34], [0.72, 0.85, -0.34]),
+  ...line([-0.72, 0.5, -0.34], [0.72, 0.5, -0.34]), // shelf
+  ...box(-0.35, 0.13, -0.12, 0.36, 0.2, 0.28), // part bin
+  ...box(0.32, 0.06, 0.1, 0.46, 0.04, 0.32), // work tray
 ]);
+// The LEGO car the line builds: a blocky body and cabin on four wheels.
 const CAR = sample([
-  ...box(0, -0.18, 0, 1.7, 0.36, 0.78), // body
-  ...box(-0.08, 0.2, 0, 0.85, 0.38, 0.7), // cabin
-  ...ring(-0.52, -0.38, 0.4, 0.2), // wheels
-  ...ring(0.52, -0.38, 0.4, 0.2),
-  ...ring(-0.52, -0.38, -0.4, 0.2),
-  ...ring(0.52, -0.38, -0.4, 0.2),
+  ...box(0, -0.05, 0, 1.7, 0.3, 0.8), // body
+  ...box(-0.12, 0.3, 0, 0.85, 0.4, 0.72), // cabin
+  ...ring(-0.55, -0.24, 0.44, 0.21, 22), // wheels
+  ...ring(0.55, -0.24, 0.44, 0.21, 22),
+  ...ring(-0.55, -0.24, -0.44, 0.21, 22),
+  ...ring(0.55, -0.24, -0.44, 0.21, 22),
+  ...ring(-0.55, -0.24, 0.44, 0.08, 10), // hubs
+  ...ring(0.55, -0.24, 0.44, 0.08, 10),
 ]);
+// The AS/RS: a three-by-three storage rack, two totes stored, and the
+// crane mast with its shuttle in front.
 const RACK = sample([
-  ...box(0, 0, 0, 1.5, 1.4, 0.45), // frame
-  ...box(-0.25, 0, 0, 0.001, 1.4, 0.45), // uprights
-  ...box(0.25, 0, 0, 0.001, 1.4, 0.45),
-  ...box(0, -0.23, 0, 1.5, 0.001, 0.45), // shelves
-  ...box(0, 0.23, 0, 1.5, 0.001, 0.45),
-  ...box(0.25, 0.46, 0.12, 0.3, 0.16, 0.22), // a tote on its way in
-  ...box(-0.5, -0.46, 0.12, 0.3, 0.16, 0.22),
+  ...box(0.2, 0.05, -0.1, 1.3, 1.5, 0.42), // rack frame
+  ...line([-0.03, -0.7, 0.11], [-0.03, 0.8, 0.11]), // uprights
+  ...line([0.43, -0.7, 0.11], [0.43, 0.8, 0.11]),
+  ...line([-0.45, -0.2, 0.11], [0.85, -0.2, 0.11]), // shelves
+  ...line([-0.45, 0.3, 0.11], [0.85, 0.3, 0.11]),
+  ...box(0.2, -0.38, -0.1, 0.32, 0.2, 0.3), // stored totes
+  ...box(0.64, 0.42, -0.1, 0.32, 0.2, 0.3),
+  ...line([-0.8, -0.75, 0.3], [-0.8, 0.85, 0.3]), // crane mast
+  ...line([-0.68, -0.75, 0.3], [-0.68, 0.85, 0.3]),
+  ...box(-0.74, 0.05, 0.3, 0.3, 0.14, 0.3), // shuttle
 ]);
 const SHAPES = [LAB, STATION, CAR, RACK];
 
@@ -180,7 +195,7 @@ export function PlatformGadget({ className = "" }: { className?: string }) {
         const depth = (1 - z2) / 2; // ~0 far .. 1 near
         ctx.globalAlpha = 0.25 + 0.6 * Math.max(0, Math.min(1, depth));
         ctx.fillStyle = accent(i) ? acc : ink;
-        const r = (accent(i) ? 1.15 : 0.8) * dpr * p;
+        const r = (accent(i) ? 1 : 0.68) * dpr * p;
         ctx.beginPath();
         ctx.arc(half + x1 * scale * p, half - y2 * scale * p, r, 0, Math.PI * 2);
         ctx.fill();
