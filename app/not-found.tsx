@@ -8,6 +8,8 @@ import { Nav } from "@/components/Nav";
 export const metadata: Metadata = {
   title: "Page not found",
   robots: { index: false },
+  // a missing page has no canonical URL (the layout default points to the home page)
+  alternates: { canonical: null },
 };
 
 // Exported as out/404.html, which GitHub Pages serves for any unknown path.

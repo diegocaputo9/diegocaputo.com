@@ -12,13 +12,17 @@ import { Reveal } from "@/components/Reveal";
 import { site } from "@/content/site";
 import { tigerMotors as t } from "@/content/tiger-motors";
 
+// search snippet: kept under ~155 characters so it isn't cut off
+const description =
+  "How Auburn's automotive Lean learning factory was put in a browser for anyone to train with, and whether people still learn: quiz scores rose to 80-86%.";
+
 export const metadata: Metadata = {
   title: `Tiger Motors Lean Lab at Auburn University, ${site.name}`,
-  description: t.lede,
+  description,
   alternates: { canonical: "/work/tiger-motors/" },
   openGraph: {
     title: `Tiger Motors Lean Lab at Auburn University, ${site.name}`,
-    description: t.lede,
+    description,
     url: `${site.url}/work/tiger-motors/`,
     type: "article",
     images: [{ url: "/og-card.png", width: 1200, height: 630 }],

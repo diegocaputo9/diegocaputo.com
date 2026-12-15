@@ -12,7 +12,7 @@ import { site } from "@/content/site";
 
 const paper = papers.find((p) => p.slug === "ci-opex")!;
 const description =
-  "A scroll-through of the five-phase, culture-first framework for building a continuous improvement-driven operational excellence program, from a meta-review of 22 systematic reviews and an industry roundtable.";
+  "A scroll-through of the five-phase, culture-first framework for a continuous improvement-driven OpEx program, built from 22 systematic reviews and industry.";
 
 export const metadata: Metadata = {
   title: `The CI-driven OpEx framework, in five phases, ${site.name}`,

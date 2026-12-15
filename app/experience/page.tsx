@@ -9,7 +9,7 @@ import { Nav } from "@/components/Nav";
 import { site } from "@/content/site";
 
 const description =
-  "Full work history: Auburn University research, teaching and the International Lean Six Sigma Green Belt program, plus earlier roles in data, systems engineering and production.";
+  "Diego Caputo's full work history: Auburn research, teaching and Lean Six Sigma programs, plus earlier roles in data, process engineering and production.";
 
 export const metadata: Metadata = {
   title: `Industrial Engineering Experience, ${site.name}`,

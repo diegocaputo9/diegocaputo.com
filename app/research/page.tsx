@@ -16,7 +16,7 @@ import { site } from "@/content/site";
 
 // Search result text: what the research is about, then why the page is worth a click.
 const researchDescription =
-  "PhD research at Auburn University on how Lean manufacturing training is designed, delivered and evaluated: three papers, from what industry needs to sustain improvement to a training platform built on Lean principles.";
+  "Diego Caputo's PhD research at Auburn on how Lean manufacturing training is designed, delivered and evaluated, with three papers and a training platform.";
 
 export const metadata: Metadata = {
   title: `Lean Manufacturing Training Research, ${site.name}`,

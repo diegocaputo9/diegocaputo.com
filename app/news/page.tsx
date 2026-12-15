@@ -10,7 +10,7 @@ import { Reveal } from "@/components/Reveal";
 import { site } from "@/content/site";
 
 const description =
-  "Press coverage: the INCOSE Systems Showdown win, the Germany 2026 Lean Six Sigma cohort, the Tiger Motors Lab, the continuous improvement roundtable and the JT Black Lean Engineering award.";
+  "Press coverage of Diego Caputo: the INCOSE Systems Showdown win, the Germany 2026 Lean Six Sigma cohort, the Tiger Motors Lab and the JT Black award.";
 
 export const metadata: Metadata = {
   title: `${site.name} in the News: Auburn Engineering Coverage`,
