@@ -30,7 +30,7 @@ export function ResearchSnippet() {
           <Reveal as="li" key={p.slug} delay={i * 0.06} className="border-t border-line last:border-b">
             {/* the whole row links to the paper; the cycle icon (CI/OpEx) opens the framework walkthrough */}
             <div className="group relative grid gap-3 py-5 transition-colors md:py-7 md:grid-cols-[220px_minmax(0,580px)_1fr_auto] md:gap-10">
-              <div className="max-md:pr-20">
+              <div className="max-md:pr-28">
                 <p className="font-mono text-[12px] text-ink-3">{p.year}</p>
                 <p className="mt-1 text-[14px] font-medium leading-snug text-ink">{p.venue}</p>
                 <p className="mt-1 text-[13px] text-ink-3">{p.status}</p>

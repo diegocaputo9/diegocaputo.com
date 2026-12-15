@@ -231,7 +231,7 @@ export function PlatformGadget({ className = "" }: { className?: string }) {
       <span className="grid h-14 w-14 place-items-center overflow-hidden rounded-full border border-line bg-bg/70 shadow-[0_1px_2px_rgb(0_0_0/0.06)] backdrop-blur-sm transition-[border-color,box-shadow,scale] duration-300 ease-glide group-hover/gadget:scale-105 group-hover/gadget:border-accent/50 group-hover/gadget:shadow-[0_0_0_4px_color-mix(in_oklab,var(--accent)_12%,transparent)] md:h-[72px] md:w-[72px]">
         <canvas ref={canvas} aria-hidden className="h-full w-full" />
       </span>
-      <span className="grid w-[112px] whitespace-nowrap font-mono text-[11px] text-ink-3 transition-colors group-hover/gadget:text-accent">
+      <span className="grid w-[124px] whitespace-nowrap font-mono text-[11px] text-ink-3 transition-colors group-hover/gadget:text-accent">
         {NAMES.map((l, i) => (
           <span
             key={l}

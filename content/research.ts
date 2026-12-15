@@ -72,7 +72,7 @@ export const papers: Paper[] = [
     status: "Abstract accepted",
     year: "2027",
     summary:
-      "Treats Lean training as a production process, with the learner as the unit of flow, and maps which of the eight wastes each way of teaching Lean carries, across 104 studies.",
+      "Treats Lean training as a production process, with the learner as the unit of flow, and maps which of the seven wastes each way of teaching Lean carries, across 104 studies.",
     sections: [
       {
         label: "Purpose",
@@ -80,18 +80,18 @@ export const papers: Paper[] = [
       },
       {
         label: "Design",
-        text: "A PRISMA 2020 systematic review of Scopus, Web of Science and IEEE Xplore from 2000 to 2026. Of 9,048 records, 104 peer-reviewed studies met the criteria. Each was classified with a two-dimensional taxonomy (physical or virtual, experience-based or not) and coded for the eight wastes. Coding was drafted with AI assistance, verified by the first author and double-coded on a sample by a second reviewer.",
+        text: "A PRISMA 2020 systematic review of Scopus, Web of Science and IEEE Xplore from 2000 to 2026. Of 9,048 records, 104 peer-reviewed studies met the criteria. Each was classified with a two-dimensional taxonomy (physical or virtual, experience-based or not) and coded for Ohno's seven wastes. Coding was drafted with AI assistance, verified by the first author and double-coded on a sample by a second reviewer.",
       },
       {
         label: "Preliminary findings",
-        text: "Physical, in-person formats dominate (games 35%, learning factories 27%), and 48 studies report no evaluation or only learner opinions. Transportation and waiting show up in nearly every design. Remote formats avoid travel, but only 1 of 11 fully remote formats lets learners work with real equipment: a trade-off between access and hands-on fidelity. No study used Lean waste to evaluate training delivery.",
+        text: "Physical, in-person formats dominate (games 35%, learning factories 27%), and 48 studies report no evaluation or only learner opinions. Waiting and transportation are present in 99 and 98 of the 104 studies, and overprocessing in 68. Remote formats avoid travel, but only 1 of 11 fully remote formats lets learners work with real equipment: a trade-off between access and hands-on fidelity. No study used Lean waste to evaluate training delivery.",
       },
       {
         label: "Contribution",
         text: "A map of how Lean manufacturing is taught, a reusable taxonomy of delivery methods, and a waste-based lens that educators and industry trainers can use to choose and improve training designs.",
       },
     ],
-    keywords: ["Lean training", "Systematic review", "PRISMA 2020", "Eight wastes", "Learning factories", "AI-assisted coding"],
+    keywords: ["Lean training", "Systematic review", "PRISMA 2020", "Seven wastes", "Learning factories", "AI-assisted coding"],
   },
   {
     slug: "tiger-motors-platform",

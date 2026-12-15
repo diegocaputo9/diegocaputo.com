@@ -4,15 +4,27 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 
 // The literature review's gadget, beside its research row. A small loop in
-// three scenes, using only numbers stated in the paper's abstract:
+// four scenes, with numbers from the paper (ASEE 2027, v10):
 //   1. a funnel: records rain in, most are screened out, a few pass
 //      (9,048 records -> 104 studies)
-//   2. two bars grow: hands-on games 35%, learning factories 27%
-//   3. the count of included studies, and an invitation to read on
+//   2. two bars grow: physical games 35%, learning factories 27%
+//   3. the seven wastes: share of the 104 studies in which each is present
+//      (Table 3), the three biggest called out in turn
+//   4. the count of included studies, and an invitation to read on
 // It only runs while on screen, and stays on a still frame for reduced motion.
-const LOOP = 10800;
-const SCENES = [0, 4000, 7600]; // start of each scene, ms
-const CAPTIONS = ["9,048 records", "104 studies", "Games 35%", "Factories 27%", "Click to explore"];
+const LOOP = 15600;
+const SCENES = [0, 4000, 7600, 12800]; // start of each scene, ms
+const CAPTIONS = [
+  "9,048 records",
+  "104 studies",
+  "Games 35%",
+  "Factories 27%",
+  "Waiting 95%",
+  "Transport 94%",
+  "Overprocessing 65%",
+  "7 wastes coded",
+  "Click to explore",
+];
 const DOTS = 22;
 const FALL = 1300; // ms for one dot to fall through the funnel
 
@@ -31,6 +43,13 @@ const BARS = [
   { x: -6.2, pct: 35 },
   { x: 1.2, pct: 27 },
 ];
+// present in n of 104 studies: waiting, transportation, overprocessing,
+// defects, inventory, overproduction, motion
+const WASTES = [99, 98, 68, 16, 12, 12, 9];
+const W_BAR = 2;
+const W_GAP = 0.55;
+const W_X0 = -(WASTES.length * W_BAR + (WASTES.length - 1) * W_GAP) / 2;
+const W_MAX = 15.5; // height for all 104
 
 export function ReviewGadget({ className = "" }: { className?: string }) {
   const link = useRef<HTMLAnchorElement>(null);
@@ -38,12 +57,14 @@ export function ReviewGadget({ className = "" }: { className?: string }) {
   const dots = useRef<(SVGCircleElement | null)[]>([]);
   const bars = useRef<SVGGElement>(null);
   const barRects = useRef<(SVGRectElement | null)[]>([]);
+  const wastes = useRef<SVGGElement>(null);
+  const wasteRects = useRef<(SVGRectElement | null)[]>([]);
   const count = useRef<SVGGElement>(null);
   const [caption, setCaption] = useState(0);
 
   useEffect(() => {
     const el = link.current;
-    if (!el || !funnel.current || !bars.current || !count.current) return;
+    if (!el || !funnel.current || !bars.current || !wastes.current || !count.current) return;
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let raf = 0;
     let t0 = 0;
@@ -51,7 +72,8 @@ export function ReviewGadget({ className = "" }: { className?: string }) {
 
     const draw = (t: number) => {
       // scene 1: the funnel
-      const a1 = sceneAlpha(t, SCENES[0] - 450, SCENES[1]);
+      // the funnel fades back in while the count fades out, so the loop has no gap
+      const a1 = Math.max(sceneAlpha(t, SCENES[0] - 450, SCENES[1]), clamp((t - (LOOP - 450)) / 450));
       funnel.current!.style.opacity = a1.toFixed(3);
       dots.current.forEach((d, i) => {
         if (!d) return;
@@ -87,13 +109,37 @@ export function ReviewGadget({ className = "" }: { className?: string }) {
         r.style.opacity = lit ? "1" : "0.35";
       });
 
-      // scene 3: the count
-      const a3 = sceneAlpha(t, SCENES[2], LOOP - 50);
-      count.current!.style.opacity = a3.toFixed(3);
+      // scene 3: the seven wastes, biggest first; the called-out one is lit
+      const a3 = sceneAlpha(t, SCENES[2], SCENES[3]);
+      wastes.current!.style.opacity = a3.toFixed(3);
+      const w = t - SCENES[2];
+      const focus = w < 1500 ? 0 : w < 2700 ? 1 : w < 3900 ? 2 : -1; // -1: all lit
+      wasteRects.current.forEach((r, i) => {
+        if (!r) return;
+        const grow = ease(clamp((w - 150 - i * 90) / 800));
+        const h = (WASTES[i] / 104) * W_MAX * grow;
+        r.setAttribute("y", (BAR_BASE - h).toFixed(2));
+        r.setAttribute("height", h.toFixed(2));
+        r.style.opacity = focus === -1 || focus === i ? "1" : "0.3";
+      });
+
+      // scene 4: the count
+      const a4 = sceneAlpha(t, SCENES[3], LOOP - 50);
+      count.current!.style.opacity = a4.toFixed(3);
 
       // caption follows the scenes
       const c =
-        t < SCENES[0] + 2000 ? 0 : t < SCENES[1] ? 1 : t < SCENES[1] + 1800 ? 2 : t < SCENES[2] ? 3 : 4;
+        t < SCENES[0] + 2000
+          ? 0
+          : t < SCENES[1]
+            ? 1
+            : t < SCENES[1] + 1800
+              ? 2
+              : t < SCENES[2]
+                ? 3
+                : t < SCENES[3]
+                  ? 4 + (focus === -1 ? 3 : focus)
+                  : 8;
       if (c !== shown) {
         shown = c;
         setCaption(c);
@@ -175,7 +221,25 @@ export function ReviewGadget({ className = "" }: { className?: string }) {
               />
             ))}
           </g>
-          {/* scene 3: the count */}
+          {/* scene 3: the seven wastes */}
+          <g ref={wastes} style={{ opacity: 0 }}>
+            <line x1={-9.5} x2={9.5} y1={BAR_BASE + 0.5} y2={BAR_BASE + 0.5} stroke="currentColor" strokeWidth={0.8} opacity={0.4} />
+            {WASTES.map((n, i) => (
+              <rect
+                key={i}
+                ref={(r) => {
+                  wasteRects.current[i] = r;
+                }}
+                x={W_X0 + i * (W_BAR + W_GAP)}
+                y={BAR_BASE}
+                width={W_BAR}
+                height={0}
+                rx={0.6}
+                className="fill-accent transition-opacity duration-500"
+              />
+            ))}
+          </g>
+          {/* scene 4: the count */}
           <g ref={count} style={{ opacity: 0 }}>
             <text
               x={0}
@@ -193,7 +257,7 @@ export function ReviewGadget({ className = "" }: { className?: string }) {
           </g>
         </svg>
       </span>
-      <span className="grid w-[112px] whitespace-nowrap font-mono text-[11px] text-ink-3 transition-colors group-hover/gadget:text-accent">
+      <span className="grid w-[124px] whitespace-nowrap font-mono text-[11px] text-ink-3 transition-colors group-hover/gadget:text-accent">
         {CAPTIONS.map((l, i) => (
           <span
             key={l}
