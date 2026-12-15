@@ -8,8 +8,8 @@ import { useEffect, useRef, useState } from "react";
 // travels and settling on each phase; the caption underneath morphs through
 // a few words. It only runs while the button is on screen.
 const R = 8;
-const HOP = 520; // ms travelling between two phases
-const REST = 680; // ms resting on a phase
+const HOP = 800; // ms travelling between two phases
+const REST = 1100; // ms resting on a phase
 const LABELS = ["Framework", "5 phases", "Click to explore"];
 
 const node = (i: number) => {
@@ -118,7 +118,7 @@ export function FrameworkButton({ className = "" }: { className?: string }) {
           <span
             key={l}
             aria-hidden={i !== label}
-            className={`text-center transition-[opacity,filter,translate] duration-500 ease-glide [grid-area:1/1] ${
+            className={`text-center transition-[opacity,filter,translate] duration-700 ease-glide [grid-area:1/1] ${
               i === label ? "translate-y-0 opacity-100 blur-0" : "translate-y-1 opacity-0 blur-[3px]"
             }`}
           >

@@ -27,6 +27,8 @@ const CAPTIONS = [
 ];
 const DOTS = 22;
 const FALL = 1300; // ms for one dot to fall through the funnel
+// the whole timeline plays this many times slower than the numbers above
+const SLOW = 1.5;
 
 const clamp = (v: number) => Math.min(1, Math.max(0, v));
 const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
@@ -152,7 +154,7 @@ export function ReviewGadget({ className = "" }: { className?: string }) {
     }
     const frame = (now: number) => {
       if (!t0) t0 = now;
-      draw((now - t0) % LOOP);
+      draw(((now - t0) / SLOW) % LOOP);
       raf = requestAnimationFrame(frame);
     };
     const start = () => {
@@ -217,7 +219,7 @@ export function ReviewGadget({ className = "" }: { className?: string }) {
                 width={5}
                 height={0}
                 rx={1}
-                className="fill-accent transition-opacity duration-500"
+                className="fill-accent transition-opacity duration-700"
               />
             ))}
           </g>
@@ -235,23 +237,24 @@ export function ReviewGadget({ className = "" }: { className?: string }) {
                 width={W_BAR}
                 height={0}
                 rx={0.6}
-                className="fill-accent transition-opacity duration-500"
+                className="fill-accent transition-opacity duration-700"
               />
             ))}
           </g>
           {/* scene 4: the count */}
           <g ref={count} style={{ opacity: 0 }}>
+            {/* placed on alphabetic baselines from the glyphs' measured ink (Geist Mono:
+                digits rise 0.726 em, "studies" 0.711 em) so the pair sits centered */}
             <text
               x={0}
-              y={1.2}
+              y={1.05}
               textAnchor="middle"
-              dominantBaseline="middle"
               className="fill-accent font-mono"
               style={{ fontSize: 8.5, fontWeight: 600, letterSpacing: "-0.04em" }}
             >
               104
             </text>
-            <text x={0} y={7.6} textAnchor="middle" className="fill-current font-mono" style={{ fontSize: 3.2 }} opacity={0.7}>
+            <text x={0} y={5.1} textAnchor="middle" className="fill-current font-mono" style={{ fontSize: 3.2 }} opacity={0.7}>
               studies
             </text>
           </g>
@@ -262,7 +265,7 @@ export function ReviewGadget({ className = "" }: { className?: string }) {
           <span
             key={l}
             aria-hidden={i !== caption}
-            className={`text-center transition-[opacity,filter,translate] duration-500 ease-glide [grid-area:1/1] ${
+            className={`text-center transition-[opacity,filter,translate] duration-700 ease-glide [grid-area:1/1] ${
               i === caption ? "translate-y-0 opacity-100 blur-0" : "translate-y-1 opacity-0 blur-[3px]"
             }`}
           >

@@ -9,9 +9,9 @@ import { useEffect, useRef, useState } from "react";
 // perspective projection; no 3D library. It only runs while on screen, and
 // shows a still lab for reduced motion.
 const N = 340;
-const HOLD = 2600; // ms resting on a shape (still spinning)
-const MORPH = 1500; // ms flowing to the next
-const SPIN = 14000; // ms per turn
+const HOLD = 3800; // ms resting on a shape (still spinning)
+const MORPH = 2800; // ms flowing to the next, slow and smooth
+const SPIN = 20000; // ms per turn
 const TILT = 0.55; // radians, looking down a little
 const NAMES = ["The lab", "Workstation", "The LEGO car", "AS/RS"];
 
@@ -236,7 +236,7 @@ export function PlatformGadget({ className = "" }: { className?: string }) {
           <span
             key={l}
             aria-hidden={i !== name}
-            className={`text-center transition-[opacity,filter,translate] duration-500 ease-glide [grid-area:1/1] ${
+            className={`text-center transition-[opacity,filter,translate] duration-700 ease-glide [grid-area:1/1] ${
               i === name ? "translate-y-0 opacity-100 blur-0" : "translate-y-1 opacity-0 blur-[3px]"
             }`}
           >
