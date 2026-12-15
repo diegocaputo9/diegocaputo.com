@@ -19,6 +19,7 @@ Edit freely; the next site build picks it up.
 ## What Diego is looking for
 - Roles: leadership roles, engineering management, lean, consulting, continuous improvement, production supervision, teaching and training, university professor, remote AI jobs, project planning, and developing engineering tools.
 - Location: open to relocating.
+- Travel: very open to travel for work, and he's good at it. Speaking two languages and having traveled his whole life, he moves easily between countries and cultures with no fear, and with excitement about learning new things.
 - Start date: available after his master's graduation in August 2027, or after his PhD graduation in December 2027.
 - Degree status: he has completed all the coursework for his MS in Industrial & Systems Engineering (his second master's, after the Master of Engineering Management); the degree is conferred in August 2027, when he applies to graduate. The PhD is expected in December 2027.
 
@@ -107,6 +108,11 @@ Edit freely; the next site build picks it up.
 - How he got to Auburn: he won a scholarship for academic excellence to do his master's at Auburn, and Auburn then wanted him to stay for a PhD.
 - Favorite places in Auburn: the Red Barn, for disc golf between classes or work. Other than the lab, where he spends the most time is the gym, which he will miss a lot when he leaves Auburn.
 - A good weekend: bike rides, and not only cycling but also on his motorcycle; going to the lake with friends to grill and jump in the water; or winding down playing video games on Discord with his friends from the Dominican Republic.
+- If he weren't an engineer: maybe a chef or a cook. He enjoys cooking, learning and trying new recipes, and has always dreamed of having his own Neapolitan pizzeria: simple, but really delicious.
+- Favorite thing about living in Auburn: the weather is great most of the year, people are extremely friendly, and he feels safe walking around and riding his bike. It has a beautiful campus and a cozy downtown, with nice hikes and lakes not far away.
+- Best place he has traveled to: he really likes Prague, but it's a hard question, because there are so many places he liked, and the people he traveled with made each place special.
+- Where he'd most like to go next: Australia. He's curious about the culture, daily life and food, and wouldn't be opposed to living there for a couple of years. He likes the idea of a beachy lifestyle, similar to the Dominican Republic.
+- Go-to meal after a long ride: scrambled eggs, bacon and a big cinnamon roll.
 
 <!--
 QUESTIONS EMPLOYERS ASK, still to fill in. To turn a section on, move it out of
