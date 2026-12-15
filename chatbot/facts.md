@@ -95,6 +95,15 @@ Edit freely; the next site build picks it up.
 - In 5 to 10 years: improving companies, institutions and organizations, hopefully at a large scale, with tools that can reach the whole world.
 - Proudest personal project right now: the tigermotorslean.com platform, and there's a lot of work left on it.
 
+## A mistake early in his career
+- Early on he neglected his desk time. He was so focused on being on the plant floor with the operators, learning the process and helping it, that he didn't spend a second at his desk. The problem: he was putting out fires every day and never had time to develop processes that would keep the fires from starting.
+- He still believes the most important part of the job is going to the floor, learning the process, talking to operators and making their work easier. But an engineer also has to develop new processes, standardize new tools and implement them so the same fires don't happen again.
+- He learned this in the Lego Lab: now he spends a lot of time at the gemba, and also goes back to his desk to develop new standards.
+
+## The hardest classes he took
+- Linear programming, in his PhD at Auburn, was one of the most difficult classes he has taken. It took many hours of studying and many more of grabbing a piece of paper and working through hundreds of exercises; he set aside specific hours every week just for hands-on practice, and passed with great grades while really learning the content.
+- Model-based systems engineering was hard too, because the topic, the software and the modeling language were all new to him. He got through it with long hours of study, by creating and leading study groups, and by helping classmates who were behind him.
+
 ## Fun facts
 - Favorite Dominican food: habichuelas con dulce, a Dominican sweet-bean dessert.
 - Coffee or tea? Neither!

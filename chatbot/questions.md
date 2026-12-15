@@ -74,8 +74,8 @@ Status: [ ] open · [x] answered (in facts.md) · [-] skipped (Diego chose not t
 
 ### Stories
 - [x] A moment on a shop floor that changed how he thinks about lean?
-- [ ] A mistake early in his career and what it taught him?
-- [ ] The hardest team or class he had to win over, and how he did it?
+- [x] A mistake early in his career and what it taught him?
+- [x] The hardest team or class he had to win over, and how he did it?
 - [ ] Best advice he ever got, and from whom?
 
 ### Opinions
@@ -96,4 +96,4 @@ Status: [ ] open · [x] answered (in facts.md) · [-] skipped (Diego chose not t
 ### How the assistant should talk
 - [x] Tone: casual, professional, or a mix? Any phrases or humor that sound like him?
 - [x] Should it answer in Spanish when someone writes in Spanish?
-- [ ] Topics it should never discuss, or always send to his email?
+- [x] Topics it should never discuss, or always send to his email?
