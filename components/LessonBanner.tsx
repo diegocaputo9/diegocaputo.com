@@ -97,15 +97,14 @@ export function LessonBanner() {
               <p className="text-[15px] leading-relaxed text-ink-2">{l.text}</p>
               <ul className="mt-6 flex flex-wrap gap-x-2 gap-y-2.5">
                 {l.tags.map((t) => (
-                  <li key={t} className="bracket text-[13px] text-ink-2">
+                  // phones: the last tag is left out so the tags fit on one line
+                  <li key={t} className={`bracket text-[13px] text-ink-2 ${t === l.tags[l.tags.length - 1] ? "bracket-phone-off" : ""}`}>
                     {t}
                   </li>
                 ))}
               </ul>
-              <p className="mt-6 text-[13px] text-ink-3">
-                <span className="sm:hidden">Drag sideways to turn the model. Change the batch size to run it again.</span>
-                <span className="hidden sm:inline">Drag to turn the model. Change the batch size to run it again.</span>
-              </p>
+              {/* desktop only: on phones the lesson stays short */}
+              <p className="mt-6 hidden text-[13px] text-ink-3 sm:block">Drag to turn the model. Change the batch size to run it again.</p>
             </div>
             {mounted && <FlowLab />}
           </div>

@@ -17,7 +17,7 @@ export function Speaking() {
           <h2 className="text-4xl font-semibold tracking-[-0.03em] text-ink md:text-5xl">{speaking.title}</h2>
           <p className="mt-5 max-w-[56ch] text-lg leading-relaxed text-ink-2"><PhoneText short={speaking.ledeShort}>{speaking.lede}</PhoneText></p>
         </Reveal>
-        <div className="relative">
+        <div className="relative max-md:hidden">
           <Pareto className="pointer-events-none absolute bottom-[calc(100%+52px)] left-1/2 -z-10 hidden w-[150px] -translate-x-[70%] md:block" />
           <Reveal delay={0.06}>
             <InviteForm label={speaking.cta.label} />
@@ -25,7 +25,11 @@ export function Speaking() {
         </div>
       </div>
 
-      <SpeakingPhotos />
+      <SpeakingPhotos
+        overlay={
+          <InviteForm label={speaking.cta.label} look="photo" />
+        }
+      />
 
       {/* a lesson visitors can run themselves, folded into a banner */}
       {/* the banner and the lesson it opens run as wide as the Get in touch card */}

@@ -637,6 +637,10 @@ html.intro .t-caret:not([data-state="gone"]) {
   padding: 5px 10px;
   line-height: 1.2;
 }
+/* a tag left out on phones (the 3D lesson keeps its tags to one line) */
+@media (max-width: 639px) {
+  .bracket.bracket-phone-off { display: none; }
+}
 .bracket::before,
 .bracket::after {
   content: "";

@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useId, useRef, useState } from "react";
 import { CheckCircle, Microphone, PaperPlaneTilt, X } from "@phosphor-icons/react";
 import { site } from "@/content/site";
 import { setDialogOrigin } from "./dialogOrigin";
@@ -28,14 +28,19 @@ export function InviteForm({
   label: cta,
   kind = "invite",
   trigger,
+  look = "frame",
 }: {
   label: string;
   kind?: "invite" | "contact";
+  /** default opener's style: framed button, or a dark glass button that sits on a photo */
+  look?: "frame" | "photo";
   /** custom opener; gets the open handler (default: the "Invite me to speak" button) */
   trigger?: (open: (e: React.MouseEvent<HTMLElement>) => void) => React.ReactNode;
 }) {
   const invite = kind === "invite";
-  const id = (f: string) => `${invite ? "iv" : "ct"}-${f}`;
+  // unique per copy: the invite opener appears twice (header on desktop, over a photo on phones)
+  const uid = useId();
+  const id = (f: string) => `${invite ? "iv" : "ct"}${uid}-${f}`;
   const dialog = useRef<HTMLDialogElement>(null);
   const [status, setStatus] = useState<Status>("idle");
   const [sentTo, setSentTo] = useState("");
@@ -99,8 +104,12 @@ export function InviteForm({
           type="button"
           onClick={open}
           aria-haspopup="dialog"
-          style={{ "--nudge": "0 -2px" } as React.CSSProperties}
-          className="btn btn-frame"
+          style={look === "frame" ? ({ "--nudge": "0 -2px" } as React.CSSProperties) : undefined}
+          className={
+            look === "photo"
+              ? "inline-flex h-11 items-center gap-2 rounded-ctl bg-black/55 px-4 text-[15px] font-medium text-white shadow-[0_4px_16px_rgb(0_0_0/0.25)] backdrop-blur-md transition-[scale] active:scale-[0.97]"
+              : "btn btn-frame"
+          }
         >
           <Microphone size={18} />
           {cta}

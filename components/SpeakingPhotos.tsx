@@ -19,14 +19,14 @@ const items: GalleryItem[] = speaking.photos.map((p) => ({
   height: p.height,
 }));
 
-export function SpeakingPhotos() {
+export function SpeakingPhotos({ overlay }: { overlay?: React.ReactNode }) {
   return (
     <Gallery items={items} label={speaking.title}>
       {/* full bleed: the two photos sit flush, edge to edge across the screen,
           with their captions in a strip underneath instead of over the image */}
       <ul className="mt-7 ml-[calc(50%-calc(50*var(--vw)))] grid w-[calc(100*var(--vw))] border-y border-line md:grid-cols-12">
         {speaking.photos.map((p, i) => (
-          <Reveal as="li" key={p.name} delay={i * 0.08} className={`${spans[i]} ${i ? "border-t border-line md:border-l md:border-t-0" : ""}`}>
+          <Reveal as="li" key={p.name} delay={i * 0.08} className={`relative ${spans[i]} ${i ? "border-t border-line md:border-l md:border-t-0" : ""}`}>
             <button
               type="button"
               data-open={i}
@@ -61,6 +61,10 @@ export function SpeakingPhotos() {
                 <span className="shrink-0 font-mono text-[12px] text-ink-3">{p.meta}</span>
               </span>
             </button>
+            {/* phones: the invite button sits on the first photo, near its bottom-left corner */}
+            {i === 0 && overlay && (
+              <div className="absolute left-4 top-[calc(75*var(--vw)-60px)] z-10 md:hidden">{overlay}</div>
+            )}
           </Reveal>
         ))}
       </ul>
