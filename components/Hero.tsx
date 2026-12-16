@@ -11,6 +11,7 @@ import { AssemblyLine, RobotArm } from "./Blueprint";
 import { Credentials } from "./Credentials";
 import { GlassCard } from "./GlassCard";
 import { HeroCrosshair } from "./HeroCrosshair";
+import { HeroTitle, typingTimes } from "./HeroTitle";
 import { Portrait } from "./Portrait";
 import { academicProfiles } from "./profiles";
 
@@ -22,44 +23,53 @@ const social =
 // First screen: one statement, two actions, and the portrait standing on the
 // shop-floor line. Everything else (credentials, focus areas) sits below it.
 export function Hero() {
+  // when the typed statement finishes; the rest of the intro is timed from it
+  const tEnd = typingTimes(site.headline).end;
   return (
-    <section id="top" className="relative isolate overflow-clip">
+    <section id="top" className="relative isolate overflow-clip" style={{ "--t-end": `${tEnd}ms` } as CSSProperties}>
       <HeroCrosshair />
 
-      <div className="relative mx-auto grid max-w-[1274px] items-end gap-x-12 gap-y-10 px-5 pt-[104px] md:px-8 lg:min-h-[min(720px,calc(calc(100*var(--dvh))-245px))] lg:grid-cols-[1.25fr_0.75fr] lg:pt-[92px]">
+      <div className="relative mx-auto grid max-w-[1274px] items-end gap-x-12 gap-y-5 px-5 pt-[76px] sm:gap-y-10 sm:pt-[104px] md:px-8 lg:min-h-[min(720px,calc(calc(100*var(--dvh))-245px))] lg:grid-cols-[1.25fr_0.75fr] lg:pt-[92px]">
         {/* the statement */}
-        <div className="pb-4 lg:self-center lg:pb-16">
+        <div className="sm:pb-4 lg:self-center lg:pb-16">
           <div className="rise" style={d(60)}>
-            <h1 className="hero-quote max-w-[17ch] text-[44px] font-semibold leading-[1.03] tracking-[-0.04em] text-ink sm:text-6xl lg:text-[68px] xl:text-[78px]">
-              <span aria-hidden className="text-ink-3/60">
-                “
-              </span>
-              {site.headline}
-              <span aria-hidden className="text-ink-3/60">
-                ”
-              </span>
-            </h1>
+            <HeroTitle
+              text={site.headline}
+              className="max-w-[17ch] text-[36px] font-semibold min-[400px]:text-[40px] leading-[1.03] tracking-[-0.04em] text-ink sm:text-6xl lg:text-[68px] xl:text-[78px]"
+            />
           </div>
           <div className="rise" style={d(160)}>
-            <p className="mt-7 flex items-start gap-3.5 text-[15px] leading-snug text-ink-3">
+            <p className="relative mt-4 flex items-start gap-3.5 text-[15px] leading-snug text-ink-3 sm:mt-7">
               <span
                 aria-hidden
                 data-dot="cap"
                 data-dot-scroll="0.07"
                 data-dot-dwell="1000"
-                className="mt-[10px] h-px w-9 shrink-0 bg-ink-3/70"
+                className="intro-rule mt-[10px] h-px w-9 shrink-0 bg-ink-3/70"
               />
-              <span>
+              <span className="intro-name">
                 <span className="font-semibold text-ink">{site.name}</span>
                 <span className="block sm:inline">
                   <span className="hidden sm:inline">, </span>
                   {site.title}, {site.org}
                 </span>
               </span>
+              {/* phones: the résumé link sits beside the name, so the profile card fits on the first screen */}
+              {site.links.resume && (
+                <a
+                  href={site.links.resume}
+                  data-pdf-title="Diego Caputo, Résumé"
+                  className="intro-in group absolute right-0 top-0 inline-flex items-center gap-1.5 text-[14px] font-medium text-ink-2 transition-colors hover:text-ink sm:hidden"
+                  style={d(tEnd + 560)}
+                >
+                  <FileText size={16} className="text-ink-3 transition-colors group-hover:text-accent" />
+                  <span className="underline decoration-ink-3/40 decoration-1 underline-offset-[5px]">Résumé</span>
+                </a>
+              )}
             </p>
           </div>
           <div className="rise" style={d(260)}>
-            <div className="mt-10 flex flex-wrap items-center gap-x-3 gap-y-3">
+            <div className="intro-cta mt-5 flex flex-wrap items-center gap-x-3 gap-y-3 sm:mt-10">
               <a
                 href="#work"
                 className="btn btn-primary"
@@ -78,7 +88,7 @@ export function Hero() {
                 <a
                   href={site.links.resume}
                   data-pdf-title="Diego Caputo, Résumé"
-                  className="group inline-flex h-12 items-center gap-1.5 px-2 text-[15px] font-medium text-ink-2 transition-colors hover:text-ink"
+                  className="group hidden h-12 items-center gap-1.5 px-2 text-[15px] sm:inline-flex font-medium text-ink-2 transition-colors hover:text-ink"
                 >
                   <FileText
                     size={17}
@@ -101,8 +111,8 @@ export function Hero() {
             <Portrait />
           </div>
         ) : (
-          <div className="rise relative mx-auto w-full max-w-sm pb-10 lg:mr-0 lg:max-w-[400px] lg:self-center lg:pb-16 xl:max-w-[440px]" style={d(360)}>
-            <GlassCard className="rounded-card p-6 sm:p-7">
+          <div className="rise intro-card relative mx-auto w-full max-w-sm pb-10 lg:mr-0 lg:max-w-[400px] lg:self-center lg:pb-16 xl:max-w-[440px]" style={d(360)}>
+            <GlassCard className="rounded-card p-5 sm:p-7">
               <div className="flex items-center gap-5">
                 {/* eslint-disable-next-line @next/next/no-img-element -- static export, pre-sized webp */}
                 <img
@@ -113,35 +123,36 @@ export function Hero() {
                   width={600}
                   height={600}
                   fetchPriority="high"
-                  className="aspect-[4/5] w-[150px] sm:w-[168px] shrink-0 rounded-panel object-cover object-[50%_15%] shadow-[0_1px_2px_rgb(0_0_0/0.08),0_8px_24px_rgb(24_24_27/0.14)]"
+                  className="intro-photo aspect-[4/5] w-[150px] sm:w-[168px] shrink-0 rounded-panel object-cover object-[50%_15%] shadow-[0_1px_2px_rgb(0_0_0/0.08),0_8px_24px_rgb(24_24_27/0.14)]"
                 />
                 <div>
-                  <p className="text-lg font-semibold tracking-tight text-ink">{site.name}</p>
-                  <p className="text-sm text-ink-2">{site.role}</p>
-                  <p className="mt-3 flex items-center gap-1.5 text-sm text-ink-2">
+                  <p className="intro-in text-lg font-semibold tracking-tight text-ink" style={d(1250)}>{site.name}</p>
+                  <p className="intro-in text-sm text-ink-2" style={d(1330)}>{site.role}</p>
+                  <p className="intro-in mt-3 flex items-center gap-1.5 text-sm text-ink-2" style={d(1410)}>
                     <MapPin size={16} className="text-ink-3" />
                     {site.location}
                   </p>
                 </div>
               </div>
 
-              <ul className="mt-5 flex flex-wrap gap-x-2 gap-y-2.5 border-t border-line pt-5">
-                {site.focus.map((f) => (
-                  <li key={f} className="bracket text-[13px] text-ink-2">
+              {/* the focus areas; left out on phones so the whole card fits on the first screen */}
+              <ul className="mt-5 hidden flex-wrap gap-x-2 gap-y-2.5 border-t border-line pt-5 sm:flex">
+                {site.focus.map((f, i) => (
+                  <li key={f} className="intro-in bracket text-[13px] text-ink-2" style={d(1500 + i * 70)}>
                     {f}
                   </li>
                 ))}
               </ul>
 
-              <div className="-mx-1.5 mt-5 flex gap-1">
-                <a href={site.links.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn" className={social}>
+              <div className="-mx-1.5 mt-4 flex gap-1 max-sm:border-t max-sm:border-line max-sm:pt-3 sm:mt-5">
+                <a href={site.links.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn" className={`intro-pop ${social}`} style={d(1700)}>
                   <LinkedinLogo size={20} />
                 </a>
-                <a href={site.links.github} target="_blank" rel="noreferrer" aria-label="GitHub" className={social}>
+                <a href={site.links.github} target="_blank" rel="noreferrer" aria-label="GitHub" className={`intro-pop ${social}`} style={d(1760)}>
                   <GithubLogo size={20} />
                 </a>
-                {academicProfiles.map(({ label, href, Icon }) => (
-                  <a key={label} href={href} target="_blank" rel="noreferrer" aria-label={label} className={social}>
+                {academicProfiles.map(({ label, href, Icon }, i) => (
+                  <a key={label} href={href} target="_blank" rel="noreferrer" aria-label={label} className={`intro-pop ${social}`} style={d(1820 + i * 60)}>
                     <Icon size={18} />
                   </a>
                 ))}
@@ -151,16 +162,16 @@ export function Hero() {
         )}
 
         {/* robot cell: stands at the right edge of the screen, partly behind the profile card */}
-        <RobotArm caption={false} className="absolute right-[max(10px,calc(calc(50*var(--vw))-745px))] top-[64px] -z-10 hidden w-[230px] lg:block" />
+        <RobotArm caption={false} className="intro-sketch absolute right-[max(10px,calc(calc(50*var(--vw))-745px))] top-[64px] -z-10 hidden w-[230px] lg:block" />
 
         {/* shop floor: the assembly line runs along the hero's base line, behind everything */}
-        <AssemblyLine className="sketch-fade-top absolute bottom-0 left-[22%] -z-20 hidden w-[min(760px,calc(66*var(--vw)))] lg:block" />
+        <AssemblyLine className="intro-sketch sketch-fade-top absolute bottom-0 left-[22%] -z-20 hidden w-[min(760px,calc(66*var(--vw)))] lg:block" />
       </div>
 
       {/* base line of the first screen, then the credentials as a title-block strip */}
-      <div className="mx-auto max-w-[1274px] px-5 md:px-8">
+      <div className="intro-strip mx-auto max-w-[1274px] px-5 md:px-8">
         <div aria-hidden className="sheet-rule" />
-        <div className="rise pb-10 pt-5 md:pb-10" style={d(460)}>
+        <div className="rise intro-credits pb-10 pt-5 md:pb-10" style={d(460)}>
           <Credentials wide />
         </div>
       </div>

@@ -349,6 +349,191 @@ p, li, figcaption, dd {
 }
 
 /* ------------------------------------------------------------------
+   Home intro: the first visit in a tab starts on a blank page, types the
+   statement (components/HeroTitle.tsx), then builds the rest of the first
+   screen around it. html.intro is set by an inline script in app/layout.tsx
+   (home page, no hash, motion allowed, once per tab session); html.intro-done
+   is added on the first tap, scroll or key press and skips to the end.
+   --t-end (set on #top) is when the last letter lands.
+------------------------------------------------------------------- */
+.t-caret {
+  display: none;
+}
+html.intro .t-caret:not([data-state="gone"]) {
+  display: block;
+}
+@media (prefers-reduced-motion: no-preference) {
+  /* the old one-step entrance steps aside for the intro */
+  html.intro #top .rise {
+    animation: none;
+  }
+
+  /* letters: each one lands with a small drop */
+  html.intro .tc {
+    opacity: 0;
+    animation: tc-in 170ms var(--glide) forwards;
+    animation-delay: var(--td);
+  }
+  html.intro .tq-open {
+    opacity: 0;
+    animation: tc-in 300ms var(--glide) 160ms forwards;
+  }
+  /* the caret (components/HeroCaret.tsx) follows the typing, blinks twice at
+     the end, then the closing quote mark grows in its place */
+  html.intro .t-caret {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: max(2px, 0.055em);
+    margin-left: 0.05em;
+    border-radius: 1px;
+    background: var(--accent);
+    pointer-events: none;
+    opacity: 0;
+  }
+  html.intro .t-caret[data-state="on"] {
+    opacity: 1;
+  }
+  html.intro .t-caret[data-state="end"] {
+    animation: caret-end 720ms linear forwards;
+  }
+  html.intro .tq-close {
+    display: inline-block;
+    opacity: 0;
+    transform-origin: 10% 80%;
+    animation: quote-morph 520ms var(--glide) forwards;
+    animation-delay: calc(var(--t-end) + 620ms);
+  }
+  /* the hand-drawn underline under "AI" */
+  html.intro .tq-squiggle path {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: squiggle 760ms cubic-bezier(0.65, 0, 0.35, 1) forwards;
+    animation-delay: calc(var(--t-end) + 380ms);
+  }
+
+  /* the profile card slides in from the side while the words are typed */
+  html.intro .intro-card {
+    animation: slide-in-side 1200ms cubic-bezier(0.16, 1, 0.3, 1) 650ms both;
+  }
+  html.intro .intro-photo {
+    animation: photo-reveal 1000ms cubic-bezier(0.16, 1, 0.3, 1) 950ms both;
+  }
+  html.intro .intro-in {
+    animation: rise-soft 800ms var(--glide) both;
+    animation-delay: var(--d);
+  }
+  html.intro .intro-pop {
+    animation: pop-in 520ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+    animation-delay: var(--d);
+  }
+
+  /* then the name line draws its rule and slides out from behind it */
+  html.intro .intro-rule {
+    transform-origin: left center;
+    animation: rule-grow 520ms var(--glide) both;
+    animation-delay: calc(var(--t-end) - 80ms);
+  }
+  html.intro .intro-name {
+    animation: wipe-in 760ms cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation-delay: calc(var(--t-end) + 120ms);
+  }
+  /* buttons one after another, with a little spring */
+  html.intro .intro-cta > * {
+    animation: rise-spring 760ms cubic-bezier(0.34, 1.4, 0.64, 1) both;
+  }
+  html.intro .intro-cta > :nth-child(1) { animation-delay: calc(var(--t-end) + 260ms); }
+  html.intro .intro-cta > :nth-child(2) { animation-delay: calc(var(--t-end) + 350ms); }
+  html.intro .intro-cta > :nth-child(3) { animation-delay: calc(var(--t-end) + 440ms); }
+
+  /* the drawings, the base line and the credentials come in last, then the nav */
+  html.intro .intro-sketch {
+    animation: fade-in 1400ms ease-out both;
+    animation-delay: calc(var(--t-end) + 300ms);
+  }
+  html.intro .intro-strip .sheet-rule {
+    transform-origin: left center;
+    animation: rule-grow 1000ms var(--glide) both;
+    animation-delay: calc(var(--t-end) + 420ms);
+  }
+  html.intro .intro-strip .intro-credits {
+    animation: rise-soft 900ms var(--glide) both;
+    animation-delay: calc(var(--t-end) + 620ms);
+  }
+  /* the guide dot waits until the first screen has settled */
+  html.intro .guide-layer {
+    transition: opacity 600ms ease;
+  }
+  html.intro:not(.intro-over) .guide-layer {
+    opacity: 0;
+  }
+  html.intro .nav-bar {
+    animation: nav-in 800ms var(--glide) both;
+    animation-delay: calc(var(--t-end, 2400ms) + 520ms);
+  }
+
+  /* any tap, scroll or key press: show the finished page at once */
+  html.intro.intro-done :is(.tc, .tq, .tq-squiggle path, .intro-card, .intro-photo, .intro-in, .intro-pop, .intro-rule, .intro-name, .intro-cta > *, .intro-sketch, .intro-strip .sheet-rule, .intro-credits, .nav-bar),
+  html.intro.intro-done .t-caret {
+    animation-delay: 0ms !important;
+    animation-duration: 1ms !important;
+  }
+}
+
+@keyframes tc-in {
+  from { opacity: 0; transform: translateY(0.06em); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes caret-end {
+  0%, 30% { opacity: 1; }
+  31%, 55% { opacity: 0; }
+  56%, 85% { opacity: 1; }
+  86%, 100% { opacity: 0; }
+}
+@keyframes quote-morph {
+  from { opacity: 0; transform: scale(0.25, 1.35); filter: blur(2px); color: var(--accent); }
+  to { opacity: 1; transform: none; filter: blur(0); }
+}
+@keyframes squiggle {
+  to { stroke-dashoffset: 0; }
+}
+@keyframes slide-in-side {
+  from { opacity: 0; transform: translate3d(72px, 0, 0) scale(0.965); filter: blur(10px); }
+  to { opacity: 1; transform: none; filter: blur(0); }
+}
+@keyframes photo-reveal {
+  from { clip-path: inset(100% 0 0 0 round 18px); transform: scale(1.06); }
+  to { clip-path: inset(0 0 0 0 round 18px); transform: none; }
+}
+@keyframes rise-soft {
+  from { opacity: 0; transform: translate3d(0, 12px, 0); filter: blur(4px); }
+  to { opacity: 1; transform: none; filter: blur(0); }
+}
+@keyframes pop-in {
+  from { opacity: 0; transform: scale(0.6); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes rule-grow {
+  from { transform: scaleX(0); }
+  to { transform: none; }
+}
+@keyframes wipe-in {
+  from { opacity: 0; clip-path: inset(0 100% 0 0); transform: translate3d(-18px, 0, 0); }
+  to { opacity: 1; clip-path: inset(0 0 0 0); transform: none; }
+}
+@keyframes rise-spring {
+  from { opacity: 0; transform: translate3d(0, 18px, 0) scale(0.96); filter: blur(4px); }
+  to { opacity: 1; transform: none; filter: blur(0); }
+}
+@keyframes fade-in {
+  from { opacity: 0; }
+}
+@keyframes nav-in {
+  from { opacity: 0; transform: translate3d(0, -10px, 0); }
+  to { opacity: 1; transform: none; }
+}
+
+/* ------------------------------------------------------------------
    Blueprint sketches (components/Blueprint.tsx)
 ------------------------------------------------------------------- */
 .sketch {
