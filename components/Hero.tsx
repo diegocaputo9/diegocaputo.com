@@ -102,17 +102,20 @@ export function Hero() {
           <div className="rise intro-card relative mx-auto w-full max-w-sm pb-10 lg:mr-0 lg:max-w-[400px] lg:self-center lg:pb-16 xl:max-w-[440px]" style={d(360)}>
             <GlassCard className="rounded-card p-5 sm:p-7">
               <div className="flex items-center gap-5">
-                {/* eslint-disable-next-line @next/next/no-img-element -- static export, pre-sized webp */}
-                <img
-                  src="/headshot-600.webp"
-                  srcSet="/headshot-400.webp 400w, /headshot-600.webp 600w"
-                  sizes="168px"
-                  alt={`Portrait of ${site.name}`}
-                  width={600}
-                  height={600}
-                  fetchPriority="high"
-                  className="intro-photo aspect-[4/5] w-[150px] sm:w-[168px] shrink-0 rounded-panel object-cover object-[50%_15%] shadow-[0_1px_2px_rgb(0_0_0/0.08),0_8px_24px_rgb(24_24_27/0.14)]"
-                />
+                {/* the frame keeps the corners and shadow steady while the photo is revealed inside it */}
+                <span className="intro-frame block aspect-[4/5] w-[150px] shrink-0 overflow-hidden rounded-panel [-webkit-mask-image:-webkit-radial-gradient(white,black)] shadow-[0_1px_2px_rgb(0_0_0/0.08),0_8px_24px_rgb(24_24_27/0.14)] sm:w-[168px]">
+                  {/* eslint-disable-next-line @next/next/no-img-element -- static export, pre-sized webp */}
+                  <img
+                    src="/headshot-600.webp"
+                    srcSet="/headshot-400.webp 400w, /headshot-600.webp 600w"
+                    sizes="168px"
+                    alt={`Portrait of ${site.name}`}
+                    width={600}
+                    height={600}
+                    fetchPriority="high"
+                    className="intro-photo h-full w-full object-cover object-[50%_15%]"
+                  />
+                </span>
                 <div>
                   <p className="intro-in text-lg font-semibold tracking-tight text-ink" style={d(1250)}>{site.name}</p>
                   <p className="intro-in text-sm text-ink-2" style={d(1330)}>{site.role}</p>

@@ -409,6 +409,9 @@ html.intro .t-caret:not([data-state="gone"]) {
   html.intro #top .intro-card {
     animation: slide-in-side 1200ms cubic-bezier(0.16, 1, 0.3, 1) 650ms backwards;
   }
+  html.intro .intro-frame {
+    animation: frame-in 500ms ease-out 950ms backwards;
+  }
   html.intro .intro-photo {
     animation: photo-reveal 1000ms cubic-bezier(0.16, 1, 0.3, 1) 950ms backwards;
   }
@@ -449,6 +452,9 @@ html.intro .t-caret:not([data-state="gone"]) {
       animation-duration: 1200ms;
       animation-delay: calc(var(--t-end) + 2000ms);
     }
+    html.intro .intro-frame {
+      animation-delay: calc(var(--t-end) + 2000ms);
+    }
     html.intro .intro-card .intro-in {
       animation-duration: 1000ms;
       animation-delay: calc(var(--d) * 1.4 + var(--t-end) + 700ms);
@@ -486,7 +492,7 @@ html.intro .t-caret:not([data-state="gone"]) {
   }
 
   /* any tap, scroll or key press: show the finished page at once */
-  html.intro.intro-done :is(.tc, .tq, .intro-card, .intro-photo, .intro-in, .intro-pop, .intro-rule, .intro-name, .intro-cta > *, .intro-sketch, .intro-strip .sheet-rule, .intro-credits, .nav-bar),
+  html.intro.intro-done :is(.tc, .tq, .intro-card, .intro-frame, .intro-photo, .intro-in, .intro-pop, .intro-rule, .intro-name, .intro-cta > *, .intro-sketch, .intro-strip .sheet-rule, .intro-credits, .nav-bar),
   html.intro.intro-done .t-caret {
     animation-delay: 0ms !important;
     animation-duration: 1ms !important;
@@ -511,9 +517,13 @@ html.intro .t-caret:not([data-state="gone"]) {
   /* visibility too: the glass's backdrop blur can show through a parent's opacity */
   from { opacity: 0; visibility: hidden; transform: translateX(72px) scale(0.965); filter: blur(10px); }
 }
+/* square clip: the frame around the photo (.intro-frame) owns the rounded corners */
 @keyframes photo-reveal {
-  from { clip-path: inset(100% 0 0 0 round 18px); transform: scale(1.06); }
-  to { clip-path: inset(0 0 0 0 round 18px); transform: none; }
+  from { clip-path: inset(100% 0 0 0); transform: scale(1.06); }
+  to { clip-path: inset(0); transform: none; }
+}
+@keyframes frame-in {
+  from { opacity: 0; }
 }
 @keyframes rise-soft {
   from { opacity: 0; transform: translateY(12px); filter: blur(4px); }
