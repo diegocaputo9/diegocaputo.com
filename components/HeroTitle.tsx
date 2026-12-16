@@ -6,8 +6,7 @@ import { HeroCaret } from "./HeroCaret";
 // out here at build time, so the typing runs on CSS alone and starts before any
 // JavaScript loads. The rhythm is uneven on purpose, like a person typing: a
 // small fixed jitter per letter, a breath after the comma. A caret rides on the
-// letter being typed (HeroCaret), blinks at the end and becomes the closing quote mark; a
-// hand-drawn line then underlines "AI".
+// letter being typed (HeroCaret), blinks at the end and becomes the closing quote mark.
 //
 // The heading's aria-label gives screen readers the sentence in one piece, so it
 // isn't read out letter by letter; search engines read the letters as one line.
@@ -64,25 +63,7 @@ export function HeroTitle({ text, className = "" }: { text: string; className?: 
         {mark >= 0 ? (
           <>
             {chars(0, mark)}
-            <span className="tq-mark relative whitespace-nowrap">
-              {chars(mark, mark + 2)}
-              <svg
-                aria-hidden
-                viewBox="0 0 100 12"
-                preserveAspectRatio="none"
-                className="tq-squiggle pointer-events-none absolute -bottom-[0.12em] -left-[6%] h-[0.22em] w-[112%] overflow-visible text-accent"
-              >
-                <path
-                  d="M2 8.5 C 16 4, 30 10.5, 46 6.5 S 78 3.5, 98 6"
-                  pathLength={1}
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth={2.4}
-                  strokeLinecap="round"
-                  vectorEffect="non-scaling-stroke"
-                />
-              </svg>
-            </span>
+            <span className="whitespace-nowrap">{chars(mark, mark + 2)}</span>
             {chars(mark + 2, text.length)}
           </>
         ) : (
