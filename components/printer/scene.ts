@@ -307,6 +307,9 @@ export function createPrinter(
     const m = models[mi];
     const geo = new ExtrudeGeometry(m.shape, { depth: m.height, bevelEnabled: false, curveSegments: 20 });
     geo.rotateX(-Math.PI / 2);
+    // a hair above the bed: a bottom face exactly on the plate's top fights it in the
+    // depth buffer, and the dark plate shows through the first layers as streaks
+    geo.translate(0, 0.003, 0);
     part = new Group();
     part.add(new Mesh(geo, partFront), new Mesh(geo, partBack));
     scene.add(part);
