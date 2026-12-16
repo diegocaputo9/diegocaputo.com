@@ -265,9 +265,13 @@ export function createPrinter(
   const plain = new Color(0xb4b6bd);
   const hotOf = (c: Color) => c.clone().lerp(new Color(0xffffff), 0.55);
   const clip = [new Plane(new Vector3(0, -1, 0), N)];
-  const partFront = track(new MeshStandardMaterial({ color: plain.clone(), roughness: 0.55, metalness: 0.05, clippingPlanes: clip, side: FrontSide, transparent: true }));
+  // flat shading: the extruded walls otherwise get smooth normals across the sharp tooth and
+  // hole corners, which shade every flat face from dark to light like stray shadows.
+  // Transparent only while the finished part fades out (see "swap"), so the two
+  // passes never fight over draw order while it prints.
+  const partFront = track(new MeshStandardMaterial({ color: plain.clone(), roughness: 0.6, metalness: 0.05, clippingPlanes: clip, side: FrontSide, flatShading: true }));
   const hot = hotOf(plain);
-  const partBack = track(new MeshBasicMaterial({ color: hot.clone(), clippingPlanes: clip, side: BackSide, transparent: true }));
+  const partBack = track(new MeshBasicMaterial({ color: hot.clone(), clippingPlanes: clip, side: BackSide }));
   let lit = opts.lit ? 1 : 0; // 0 plain .. 1 accent, eased
   let litTo = lit;
   let flash = 0; // a soft glow as the dot arrives, fading out
@@ -347,7 +351,7 @@ export function createPrinter(
       for (let k = 0; k < n; k++) pos.setXYZ(k, path[k].x, N + 0.002, path[k].y);
       pos.needsUpdate = true;
       trailGeo.setDrawRange(0, n);
-      glow.intensity = 0.9;
+      glow.intensity = 0.3; // a warm hint at the nozzle; brighter it paints a moving hot spot on the part
       if (layer !== lastLayer) {
         lastLayer = layer;
         opts.onTick?.({ name: m.name, material: m.material, layer: layer + 1, layers: m.layers, done: false });
@@ -376,11 +380,13 @@ export function createPrinter(
       h = m.height * (1 - kk);
       if (part) {
         part.position.y = N - m.height + 0.9 * kk; // rises away from the plate…
+        partFront.transparent = partBack.transparent = true;
         partFront.opacity = partBack.opacity = 1 - kk;
       }
       if (k >= 1) {
         mi = (mi + 1) % models.length;
         partFront.opacity = partBack.opacity = 1;
+        partFront.transparent = partBack.transparent = false;
         load();
         phase = "print";
         t0 = now;
