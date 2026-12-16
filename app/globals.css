@@ -992,7 +992,8 @@ html.intro .t-caret:not([data-state="gone"]) {
 /* the opening quotation mark hangs in the margin so the text edge stays straight */
 .hero-quote { text-indent: -0.44em; } /* width of the opening mark in Geist, plus its gap */
 .hero-quote .tq-open { margin-right: 0.05em; }
-.hero-quote .tq-close { margin-left: 0.14em; }
+/* text-indent is inherited: Safari applies it inside the inline-block quote and pulls it onto the period */
+.hero-quote .tq-close { margin-left: 0.1em; text-indent: 0; }
 
 /* portrait (photo or placeholder) dissolves into the page at the floor line */
 .portrait-fade {
