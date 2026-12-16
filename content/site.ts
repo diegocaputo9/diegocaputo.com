@@ -1056,6 +1056,16 @@ export const certificates: {
   },
   {
     group: "Leadership, data and research",
+    title: "Verified AI Research Certificate: Winter AI Bootcamp for Researchers",
+    shortTitle: "Winter AI Bootcamp for Researchers",
+    logo: "/work/scite-logo.png",
+    issuer: "scite (Research Solutions), issued through GutenbergCerts",
+    date: "Dec 2026",
+    note: "Open Badge 3.0, verifiable online",
+    href: "/certificates/scite-winter-ai-bootcamp-for-researchers-2026.pdf",
+  },
+  {
+    group: "Leadership, data and research",
     title: "Responsible Conduct of Research",
     logo: "/work/citi-logo.png",
     issuer: "CITI Program, under requirements set by Auburn University",

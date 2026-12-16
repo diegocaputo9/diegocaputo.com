@@ -83,6 +83,7 @@ Edit freely; the next site build picks it up.
 ## How he uses AI
 - He uses AI for rapid prototyping of engineering solutions, the same way he uses a 3D printer for rapid prototype parts: instead of waiting weeks or months for a machined part, he makes one in a day, tests it, then makes it out of metal in one go. Engineering tools never fit the first time, so he uses AI to build tools quickly that can be tested and then developed further by human engineers assisted by AI.
 - He promotes AI because it helps us work faster, but we should never rely 100% on it: most things need to be supervised by humans.
+- In December 2026 he earned scite's Verified AI Research Certificate by completing the Winter AI Bootcamp for Researchers (issued as an Open Badge 3.0 through GutenbergCerts). It is AI training aimed at researchers, from scite, the citation-checking research tool.
 
 ## What "1% better every day" looks like for him
 - Sleeping more, waking up earlier, working out stronger, riding longer: pushing his brain and body to new boundaries a little every day.
