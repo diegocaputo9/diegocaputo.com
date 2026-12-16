@@ -32,6 +32,8 @@ import {
   Vector3,
   WebGLRenderer,
   BackSide,
+  DoubleSide,
+  ShapeGeometry,
   FrontSide,
   ACESFilmicToneMapping,
   type Material,
@@ -272,6 +274,13 @@ export function createPrinter(
   const partFront = track(new MeshStandardMaterial({ color: plain.clone(), roughness: 0.6, metalness: 0.05, clippingPlanes: clip, side: FrontSide, flatShading: true }));
   const hot = hotOf(plain);
   const partBack = track(new MeshBasicMaterial({ color: hot.clone(), clippingPlanes: clip, side: BackSide }));
+  // the freshly laid layer: a flat lid at the nozzle, so you never look down into the
+  // part and see its bottom face (some of its triangles come out flipped and read as
+  // dark or off-colour patches on the first layers)
+  const capMat = track(new MeshBasicMaterial({ color: hot.clone(), side: DoubleSide }));
+  const cap = new Mesh(new BufferGeometry(), capMat);
+  cap.position.y = N - 0.0008;
+  scene.add(cap);
   let lit = opts.lit ? 1 : 0; // 0 plain .. 1 accent, eased
   let litTo = lit;
   let flash = 0; // a soft glow as the dot arrives, fading out
@@ -280,6 +289,7 @@ export function createPrinter(
     partFront.emissive.copy(accent).multiplyScalar(0.45 * flash);
     const h = hotOf(partFront.color);
     partBack.color.copy(h);
+    capMat.color.copy(h);
     (trail.material as LineBasicMaterial).color.copy(h);
   };
 
@@ -312,6 +322,9 @@ export function createPrinter(
     geo.translate(0, 0.003, 0);
     part = new Group();
     part.add(new Mesh(geo, partFront), new Mesh(geo, partBack));
+    cap.geometry.dispose();
+    cap.geometry = new ShapeGeometry(m.shape, 20);
+    cap.geometry.rotateX(-Math.PI / 2);
     scene.add(part);
     // perimeter toolpath (shape x, y → world x, -z)
     path = m.shape.getSpacedPoints(TRAIL - 1).map((p) => new Vector2(p.x, -p.y));
@@ -400,6 +413,7 @@ export function createPrinter(
     if (part && phase !== "swap") part.position.y = N - h;
     // the cut plane follows the nozzle; at rest show the whole part
     clip[0].constant = phase === "print" ? N : 99;
+    cap.visible = phase === "print";
 
     // camera: slow sweep around the front, a touch of pointer parallax
     const a = opts.reduceMotion ? 0.2 : 0.2 + Math.sin(now / 9000) * 0.26 + px * 0.12;
@@ -482,6 +496,7 @@ export function createPrinter(
       ro.disconnect();
       canvas.removeEventListener("pointermove", onMove);
       if (part) part.children.forEach((c) => (c as Mesh).geometry.dispose());
+      cap.geometry.dispose();
       disposables.forEach((d) => d.dispose());
       renderer.dispose();
     },
