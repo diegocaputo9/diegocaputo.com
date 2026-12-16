@@ -29,7 +29,7 @@ export function Hero() {
     <section id="top" className="relative isolate overflow-clip" style={{ "--t-end": `${tEnd}ms` } as CSSProperties}>
       <HeroCrosshair />
 
-      <div className="relative mx-auto grid max-w-[1274px] items-end gap-x-12 gap-y-5 px-5 pt-[76px] sm:gap-y-10 sm:pt-[104px] md:px-8 lg:min-h-[min(720px,calc(calc(100*var(--dvh))-245px))] lg:grid-cols-[1.25fr_0.75fr] lg:pt-[92px]">
+      <div className="relative mx-auto grid max-w-[1274px] items-end max-sm:min-h-[calc(100svh+12px)] max-sm:content-start gap-x-12 gap-y-5 px-5 pt-[76px] sm:gap-y-10 sm:pt-[104px] md:px-8 lg:min-h-[min(720px,calc(calc(100*var(--dvh))-245px))] lg:grid-cols-[1.25fr_0.75fr] lg:pt-[92px]">
         {/* the statement */}
         <div className="sm:pb-4 lg:self-center lg:pb-16">
           <div className="rise" style={d(60)}>
@@ -39,7 +39,7 @@ export function Hero() {
             />
           </div>
           <div className="rise" style={d(160)}>
-            <p className="relative mt-4 flex items-start gap-3.5 text-[15px] leading-snug text-ink-3 sm:mt-7">
+            <p className="mt-4 flex items-start gap-3.5 text-[15px] leading-snug text-ink-3 sm:mt-7">
               <span
                 aria-hidden
                 data-dot="cap"
@@ -54,18 +54,6 @@ export function Hero() {
                   {site.title}, {site.org}
                 </span>
               </span>
-              {/* phones: the résumé link sits beside the name, so the profile card fits on the first screen */}
-              {site.links.resume && (
-                <a
-                  href={site.links.resume}
-                  data-pdf-title="Diego Caputo, Résumé"
-                  className="intro-in group absolute right-0 top-0 inline-flex items-center gap-1.5 text-[14px] font-medium text-ink-2 transition-colors hover:text-ink sm:hidden"
-                  style={d(tEnd + 560)}
-                >
-                  <FileText size={16} className="text-ink-3 transition-colors group-hover:text-accent" />
-                  <span className="underline decoration-ink-3/40 decoration-1 underline-offset-[5px]">Résumé</span>
-                </a>
-              )}
             </p>
           </div>
           <div className="rise" style={d(260)}>
@@ -132,6 +120,18 @@ export function Hero() {
                     <MapPin size={16} className="text-ink-3" />
                     {site.location}
                   </p>
+                  {/* phones: the résumé link lives in the card, under the location */}
+                  {site.links.resume && (
+                    <a
+                      href={site.links.resume}
+                      data-pdf-title="Diego Caputo, Résumé"
+                      className="intro-in group mt-2.5 inline-flex items-center gap-1.5 text-sm font-medium text-ink-2 transition-colors hover:text-ink sm:hidden"
+                      style={d(1490)}
+                    >
+                      <FileText size={16} className="text-ink-3 transition-colors group-hover:text-accent" />
+                      <span className="underline decoration-ink-3/40 decoration-1 underline-offset-[5px]">Résumé</span>
+                    </a>
+                  )}
                 </div>
               </div>
 

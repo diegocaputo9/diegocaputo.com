@@ -413,14 +413,14 @@ html.intro .t-caret:not([data-state="gone"]) {
   }
 
   /* the profile card slides in from the side while the words are typed */
-  html.intro .intro-card {
-    animation: slide-in-side 1200ms cubic-bezier(0.16, 1, 0.3, 1) 650ms both;
+  html.intro #top .intro-card {
+    animation: slide-in-side 1200ms cubic-bezier(0.16, 1, 0.3, 1) 650ms backwards;
   }
   html.intro .intro-photo {
-    animation: photo-reveal 1000ms cubic-bezier(0.16, 1, 0.3, 1) 950ms both;
+    animation: photo-reveal 1000ms cubic-bezier(0.16, 1, 0.3, 1) 950ms backwards;
   }
   html.intro .intro-in {
-    animation: rise-soft 800ms var(--glide) both;
+    animation: rise-soft 800ms var(--glide) backwards;
     animation-delay: var(--d);
   }
   html.intro .intro-pop {
@@ -440,11 +440,24 @@ html.intro .t-caret:not([data-state="gone"]) {
   }
   /* buttons one after another, with a little spring */
   html.intro .intro-cta > * {
-    animation: rise-spring 760ms cubic-bezier(0.34, 1.4, 0.64, 1) both;
+    animation: rise-spring 760ms cubic-bezier(0.34, 1.4, 0.64, 1) backwards;
   }
   html.intro .intro-cta > :nth-child(1) { animation-delay: calc(var(--t-end) + 260ms); }
   html.intro .intro-cta > :nth-child(2) { animation-delay: calc(var(--t-end) + 350ms); }
   html.intro .intro-cta > :nth-child(3) { animation-delay: calc(var(--t-end) + 440ms); }
+
+  /* phones: the card waits until the title and the lines under it are built */
+  @media (max-width: 639px) {
+    html.intro #top .intro-card {
+      animation-delay: calc(var(--t-end) + 700ms);
+    }
+    html.intro .intro-photo {
+      animation-delay: calc(var(--t-end) + 1000ms);
+    }
+    html.intro .intro-card :is(.intro-in, .intro-pop) {
+      animation-delay: calc(var(--d) + var(--t-end) + 50ms);
+    }
+  }
 
   /* the drawings, the base line and the credentials come in last, then the nav */
   html.intro .intro-sketch {
@@ -456,8 +469,8 @@ html.intro .t-caret:not([data-state="gone"]) {
     animation: rule-grow 1000ms var(--glide) both;
     animation-delay: calc(var(--t-end) + 420ms);
   }
-  html.intro .intro-strip .intro-credits {
-    animation: rise-soft 900ms var(--glide) both;
+  html.intro #top .intro-strip .intro-credits {
+    animation: rise-soft 900ms var(--glide) backwards;
     animation-delay: calc(var(--t-end) + 620ms);
   }
   /* the guide dot waits until the first screen has settled */
@@ -498,16 +511,15 @@ html.intro .t-caret:not([data-state="gone"]) {
   to { stroke-dashoffset: 0; }
 }
 @keyframes slide-in-side {
-  from { opacity: 0; transform: translate3d(72px, 0, 0) scale(0.965); filter: blur(10px); }
-  to { opacity: 1; transform: none; filter: blur(0); }
+  /* visibility too: the glass's backdrop blur can show through a parent's opacity */
+  from { opacity: 0; visibility: hidden; transform: translateX(72px) scale(0.965); filter: blur(10px); }
 }
 @keyframes photo-reveal {
   from { clip-path: inset(100% 0 0 0 round 18px); transform: scale(1.06); }
   to { clip-path: inset(0 0 0 0 round 18px); transform: none; }
 }
 @keyframes rise-soft {
-  from { opacity: 0; transform: translate3d(0, 12px, 0); filter: blur(4px); }
-  to { opacity: 1; transform: none; filter: blur(0); }
+  from { opacity: 0; transform: translateY(12px); filter: blur(4px); }
 }
 @keyframes pop-in {
   from { opacity: 0; transform: scale(0.6); }
@@ -522,8 +534,7 @@ html.intro .t-caret:not([data-state="gone"]) {
   to { opacity: 1; clip-path: inset(0 0 0 0); transform: none; }
 }
 @keyframes rise-spring {
-  from { opacity: 0; transform: translate3d(0, 18px, 0) scale(0.96); filter: blur(4px); }
-  to { opacity: 1; transform: none; filter: blur(0); }
+  from { opacity: 0; transform: translateY(16px); }
 }
 @keyframes fade-in {
   from { opacity: 0; }
@@ -982,7 +993,9 @@ html.intro .t-caret:not([data-state="gone"]) {
    Hero
 ------------------------------------------------------------------- */
 /* the opening quotation mark hangs in the margin so the text edge stays straight */
-.hero-quote { text-indent: -0.39em; } /* width of the opening mark in Geist */
+.hero-quote { text-indent: -0.44em; } /* width of the opening mark in Geist, plus its gap */
+.hero-quote .tq-open { margin-right: 0.05em; }
+.hero-quote .tq-close { margin-left: 0.14em; }
 
 /* portrait (photo or placeholder) dissolves into the page at the floor line */
 .portrait-fade {
