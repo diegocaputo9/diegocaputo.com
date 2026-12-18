@@ -9,8 +9,8 @@
 export const caseStudy = {
   slug: "lego-inspector",
   path: "/ai/lego-inspector",
-  title: "Lego Inspector",
-  subtitle: "Automated optical inspection for manual assembly",
+  title: "Vision AOI",
+  subtitle: "Automated optical inspection (AOI) for manual assembly, prototyped in the Tiger Motors Lego lab",
   lede:
     "An iPhone camera and OpenCV check every step of a build: is each part there, in the right place, turned the right way and the right color? Teach it a step with one golden photo; it explains what went wrong instead of just saying fail. Open source, built to deploy in any industry.",
   headline: { value: "29/29", label: "defects caught", sub: "in the detection-limits test, 0 false alarms on good builds" },

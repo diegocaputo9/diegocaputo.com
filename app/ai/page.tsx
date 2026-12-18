@@ -10,7 +10,7 @@ import { Work } from "@/components/Work";
 import { site } from "@/content/site";
 
 const description =
-  "AI and software Diego Caputo builds for industrial engineering: Lego Inspector vision inspection, digital Heijunka and Kanban, ChapterCore and the Tiger Motors platform.";
+  "AI and software Diego Caputo builds for industrial engineering: vision AOI (automated optical inspection), digital Heijunka and Kanban, ChapterCore and the Tiger Motors platform.";
 
 export const metadata: Metadata = {
   title: `AI & Software for Industrial Engineering, ${site.name}`,

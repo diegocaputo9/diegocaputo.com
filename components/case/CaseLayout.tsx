@@ -1,0 +1,153 @@
+import { ArrowLeft } from "@phosphor-icons/react/dist/ssr";
+import type { ReactNode } from "react";
+import { Backdrop } from "@/components/Backdrop";
+import { BackHome } from "@/components/BackHome";
+import { Footer } from "@/components/Footer";
+import { HomeLink } from "@/components/HomeLink";
+import { Nav } from "@/components/Nav";
+import { SectionIndex } from "./SectionIndex";
+
+// Shared shell of the /ai case studies: a pinned column (title, the result,
+// facts, section list) beside a scrolling column of numbered sections.
+
+export type CaseHeader = {
+  path: string;
+  title: string;
+  subtitle: string;
+  lede: string;
+  headline: { value: string; label: string; sub: string };
+  facts: [string, string][];
+  tags: string[];
+};
+
+export function CaseShell({ cs, sections, children }: { cs: CaseHeader; sections: { id: string; label: string }[]; children: ReactNode }) {
+  return (
+    <>
+      <Backdrop />
+      <Nav />
+      <main id="main" tabIndex={-1} className="relative isolate pt-12 outline-none md:pt-16">
+        <div className="mx-auto max-w-page px-5 pt-16 md:px-8">
+          <HomeLink fallback="/ai/" className="inline-flex items-center gap-1.5 text-sm text-ink-3 transition-colors hover:text-ink">
+            <ArrowLeft size={14} />
+            AI
+          </HomeLink>
+        </div>
+
+        <div className="mx-auto max-w-page px-5 pb-10 pt-6 md:px-8 lg:grid lg:grid-cols-12 lg:gap-12">
+          <aside className="lg:sticky lg:top-[84px] lg:col-span-5 lg:max-h-[calc(100dvh-100px)] lg:self-start lg:overflow-y-auto">
+            <p className="font-mono text-[12px] text-ink-3">{cs.path}</p>
+            <span aria-hidden className="mt-3 block h-1.5 w-20 bg-accent" />
+            <h1 className="num mt-4 text-[56px] uppercase text-ink md:text-[72px]">{cs.title}</h1>
+            <p className="mt-3 text-[17px] font-medium leading-snug text-ink">{cs.subtitle}</p>
+            <p className="mt-3 text-[15px] leading-relaxed text-ink-2">{cs.lede}</p>
+            <span aria-hidden className="mt-6 block h-1 w-full bg-accent" />
+            <p className="mt-4 flex items-baseline gap-3">
+              <span className="num text-[64px] text-ink">{cs.headline.value}</span>
+              <span className="font-mono text-[12px] uppercase tracking-[0.06em] text-accent">{cs.headline.label}</span>
+            </p>
+            <p className="font-mono text-[12px] text-ink-3">{cs.headline.sub}</p>
+            <dl className="mt-5 grid grid-cols-[6.5rem_1fr] gap-x-3 gap-y-1.5 border-t border-line pt-4 font-mono text-[12px]">
+              {cs.facts.map(([k, v]) => (
+                <div key={k} className="contents">
+                  <dt className="text-ink-3">{k}</dt>
+                  <dd className="text-ink-2">{v}</dd>
+                </div>
+              ))}
+            </dl>
+            <ul className="mt-4 flex flex-wrap gap-1.5">
+              {cs.tags.map((t) => (
+                <li key={t} className="border border-line px-2 py-0.5 font-mono text-[11px] text-ink-2">{t}</li>
+              ))}
+            </ul>
+            <div className="mt-5 hidden border-t border-line pt-4 lg:block">
+              <SectionIndex sections={sections} />
+            </div>
+          </aside>
+
+          <article className="mt-12 space-y-14 lg:col-span-7 lg:mt-0">{children}</article>
+        </div>
+        <BackHome fallback="/ai/" />
+      </main>
+      <Footer />
+    </>
+  );
+}
+
+// One numbered section of the scrolling column.
+export function Section({ id, n, title, children }: { id: string; n: number; title: string; children: ReactNode }) {
+  return (
+    <section id={id} aria-labelledby={`${id}-h`} className="scroll-mt-24 border-t-2 border-ink pt-4">
+      <h2 id={`${id}-h`} className="font-mono text-[12px] uppercase tracking-[0.08em] text-ink-3">
+        0{n} — {title}
+      </h2>
+      <div className="mt-4 space-y-5 text-[16px] leading-relaxed text-ink-2">{children}</div>
+    </section>
+  );
+}
+
+export function Fig({ n, name, caption, children }: { n: number; name: string; caption: string; children: ReactNode }) {
+  return (
+    <figure className="!mt-8">
+      {children}
+      <figcaption className="mt-2.5">
+        <span className="font-mono text-[12px] text-ink">fig_0{n} — {name}</span>
+        <span className="mt-0.5 block text-[13px] leading-snug text-ink-3">{caption}</span>
+      </figcaption>
+    </figure>
+  );
+}
+
+// A numbered list of steps: bold name, then what happens.
+export function Steps({ items }: { items: readonly (readonly [string, string])[] }) {
+  return (
+    <ol className="divide-y divide-line border-y border-line">
+      {items.map(([t, d], i) => (
+        <li key={t} className="grid grid-cols-[2rem_1fr] gap-2 py-2.5 text-[15px]">
+          <span className="font-mono text-[12px] leading-[1.7] text-accent">{i + 1}</span>
+          <span>
+            <b className="font-semibold text-ink">{t}:</b> {d}
+          </span>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
+export function Bullets({ items, tone = "accent" }: { items: string[]; tone?: "accent" | "red" }) {
+  return (
+    <ul className="space-y-2.5">
+      {items.map((f) => (
+        <li key={f} className="flex gap-3">
+          <span aria-hidden className={`mt-[0.6em] h-1.5 w-1.5 shrink-0 ${tone === "red" ? "bg-[#e5484d]" : "bg-accent"}`} />
+          {f}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+// Test / outcome / detail table.
+export function ResultTable({ rows, head = ["Test", "Outcome", "Detail"] }: { rows: { test: string; outcome: string; detail: string }[]; head?: [string, string, string] }) {
+  return (
+    <div className="overflow-x-auto">
+      <table className="w-full min-w-[28rem] border-collapse text-left text-[14px]">
+        <thead>
+          <tr className="border-b border-ink font-mono text-[11px] uppercase tracking-[0.06em] text-ink-3">
+            {head.map((h, i) => (
+              <th key={h} className={`py-2 font-normal ${i < 2 ? "pr-3" : ""}`}>{h}</th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((r) => (
+            <tr key={r.test} className="border-b border-line align-top">
+              <td className="py-2.5 pr-3 text-ink">{r.test}</td>
+              <td className="whitespace-nowrap py-2.5 pr-3 font-semibold text-ink">{r.outcome}</td>
+              <td className="py-2.5 text-ink-2">{r.detail}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}

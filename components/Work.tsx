@@ -1,4 +1,5 @@
 import {
+  ArrowRight,
   ArrowUpRight,
   Brain,
   ClipboardText,
@@ -146,8 +147,18 @@ function Card({ p, dot, phoneKeep, compact }: { p: Project; dot: boolean; phoneK
         <p className="text-[14px] font-semibold tracking-tight text-ink-2">{p.kind}</p>
         <h3 className="mt-1 text-xl font-semibold tracking-tight text-ink">{p.title}</h3>
         <p className={`mt-2 max-w-[52ch] text-[15px] leading-relaxed text-ink-2 ${compact ? "md:text-[14px] md:leading-snug" : ""}`}>
-          <PhoneText short={p.short} off={!phoneKeep}>{p.summary}</PhoneText>
+          {/* projects with a case study keep the card short and link to it */}
+          {p.caseStudy ? p.short ?? p.summary : <PhoneText short={p.short} off={!phoneKeep}>{p.summary}</PhoneText>}
         </p>
+        {p.caseStudy && (
+          <Link
+            href={p.caseStudy}
+            className="group/case mt-4 inline-flex items-center gap-2 self-start border border-ink px-3.5 py-1.5 text-[14px] font-medium text-ink transition-colors hover:bg-ink hover:text-bg"
+          >
+            Read the case study
+            <ArrowRight size={15} aria-hidden className="transition-transform group-hover/case:translate-x-0.5" />
+          </Link>
+        )}
         {p.report && (
           <a
             href={p.report.href}

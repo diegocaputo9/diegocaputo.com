@@ -29,8 +29,9 @@ export function TrackDoors() {
                 </div>
                 <p aria-hidden className="num mt-4 text-[96px] text-ink md:text-[120px] xl:text-[140px]">{t.word}</p>
                 <h2 className="mt-4 text-xl font-semibold tracking-tight text-ink md:text-2xl">{t.title}</h2>
-                <p className="mt-2 max-w-[56ch] text-[15px] leading-relaxed text-ink-2">{t.intro}</p>
-                <dl className="mt-6 grid grid-cols-3 gap-4 border-t border-line pt-5">
+                <p className="mb-6 mt-2 max-w-[56ch] text-[15px] leading-relaxed text-ink-2">{t.intro}</p>
+                {/* mt-auto: the three doors line their results up at the bottom */}
+                <dl className="mt-auto grid grid-cols-3 gap-4 border-t border-line pt-5">
                   {t.numbers.map((n) => (
                     <div key={n.label}>
                       <dt className="sr-only">{n.label}</dt>
@@ -108,7 +109,7 @@ export function LegoInspector() {
           width={2880}
           height={1400}
           loading="lazy"
-          alt="Lego Inspector step editor: the start photo of a Lego Speed Champions chassis beside the golden photo with four gray wheel holders and two black wedge tiles added"
+          alt="Vision AOI step editor: the start photo of a Lego Speed Champions chassis beside the golden photo with four gray wheel holders and two black wedge tiles added"
           className="block h-auto w-full"
         />
         <p className="border-t border-line px-4 py-2.5 font-mono text-[11px] uppercase tracking-[0.05em] text-ink-3">

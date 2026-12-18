@@ -177,9 +177,9 @@ export const tracks = {
     intro:
       "Tools I build to see systems faster: vision inspection for assembly, digital Heijunka and Kanban, learning platforms and the assistant on this site.",
     numbers: [
-      { value: "29/29", unit: "defects caught", label: "in Lego Inspector's simulated tests, 0 false alarms", href: "#lego-inspector" },
-      { value: "1st", unit: "place", label: "INCOSE Systems Showdown 2026 with ChapterCore", href: "https://eng.auburn.edu/news/2026/04/ise-grad-student-wins-systems-showdown-competition" },
-      { value: "112", unit: "learners", label: "accounts on the Tiger Motors platform I built", href: "/work/tiger-motors/" },
+      { value: "29/29", unit: "defects caught", label: "by the vision AOI in simulated tests, 0 false alarms", href: "#lego-inspector" },
+      { value: "1st", unit: "place, INCOSE", label: "INCOSE Systems Showdown 2026 with ChapterCore", href: "https://eng.auburn.edu/news/2026/04/ise-grad-student-wins-systems-showdown-competition" },
+      { value: "112+", unit: "online learners", label: "in Tiger Motors, the online Lean course I built, and growing", href: "/work/tiger-motors/" },
     ],
   },
   ops: {
@@ -213,8 +213,8 @@ export const tracks = {
 // README (tests/limits_test.py) and the real inspection log (12 inspections
 // of kit 30709, 138-231 ms each). No real-photo accuracy has been labeled yet.
 export const legoInspector = {
-  title: "Lego Inspector",
-  kind: "Vision inspection prototype",
+  title: "Vision AOI for manual assembly",
+  kind: "Computer vision · Quality inspection",
   year: "Dec 2026",
   summary:
     "Open-source automated optical inspection for manual assembly, built to deploy in any industry. An iPhone camera and OpenCV check every step of a build: is each part there, in the right place, turned the right way and the right color? I teach it a step with one golden photo, and it explains what went wrong instead of just saying fail.",
@@ -355,6 +355,7 @@ export type Project = {
   stack?: boolean;
   report?: { href: string; label: string; meta: string }; // a same-origin PDF (opens in the site's PDF viewer)
   press?: { outlet: string; title: string; date: string; href: string };
+  caseStudy?: string; // its /ai case study: the card shows the short text and a link
 };
 
 export const projects: Project[] = [
@@ -484,12 +485,12 @@ export const projects: Project[] = [
     },
   },
   {
-    title: "Ask about Diego: the AI agent on this site",
+    title: "Retrieval-augmented AI agent: the assistant on this site",
     track: "ai",
     kind: "AI agent",
     year: "2026",
     summary:
-      "The assistant in the corner of every page, built and run end to end. It answers from a knowledge base rebuilt on every GitHub deploy (the site, résumé, my own notes and my public ORCID and GitHub profiles), runs as a Cloudflare Worker on Workers AI, and works as an agent: it decides which tools it needs, searches the site again in its own words, reads my live ORCID record and drafts an email to me for the visitor. Questions it can't answer go to a D1 database and a weekly email through Resend, scheduled rounds propose new questions, and my answers go back into what it knows.",
+      "The assistant in the corner of every page, built and run end to end: a Cloudflare Worker on Workers AI that answers from a knowledge base rebuilt on every GitHub deploy, and works as an agent with tools (site search, my live ORCID record, an email draft to me). Unanswered questions go to a D1 database and a weekly Resend email, and my answers go back into what it knows.",
     short: "The assistant on this site: a Cloudflare Worker agent with live ORCID, site search, a D1 log and weekly email review.",
     size: "md",
     visual: "ai",
@@ -504,13 +505,14 @@ export const projects: Project[] = [
     },
   },
   {
-    title: "AI-assisted engineering tools",
+    title: "Digital Heijunka & Kanban production control",
     track: "ai",
-    kind: "Software",
+    kind: "Production control software",
+    caseStudy: "/ai/digital-kanban/",
     year: "Ongoing",
     summary:
       "A digital Heijunka and Kanban system for the Tiger Motors lab: the heijunka box releases the build mix from customer demand, station tablets show what to build against takt, and a live OEE board tracks the run. Plus websites, data utilities and Lean templates in Python and R, built with AI-assisted development.",
-    short: "A digital Heijunka and Kanban system for the Tiger Motors lab, with station screens and a live OEE board.",
+    short: "Leveled releases, pull signals between stations and live OEE for a mixed-model line, with a paper-kanban OCAP for when the system goes down.",
     size: "md",
     visual: "ai",
     video: {
@@ -678,13 +680,14 @@ export const projects: Project[] = [
     ],
   },
   {
-    title: "ChapterCore",
+    title: "ChapterCore: operations platform for student organizations",
     track: "ai",
-    kind: "INCOSE Systems Showdown winner",
+    kind: "Systems engineering · INCOSE Systems Showdown, 1st place",
+    caseStudy: "/ai/chaptercore/",
     year: "2026",
     summary:
       "A centralized management platform for student organizations: communication, records and leadership handovers in one app, with attendance-based points that reward engagement. First place out of Auburn's student teams.",
-    short: "One app for student organizations: communication, records, handovers and attendance points. First place at Auburn.",
+    short: "Stakeholder analysis, an OV-1, use cases and a V-model validation plan, with a working prototype. First place out of Auburn's student teams.",
     size: "md",
     visual: "app",
     photo: {
