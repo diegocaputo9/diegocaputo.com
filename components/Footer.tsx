@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { site } from "@/content/site";
+import { ResumeBand } from "./ResumeBand";
 
 // Plain links to every inner page: helps visitors past the home page and lets
 // search engines discover each page from anywhere on the site.
@@ -22,6 +23,7 @@ export function Footer() {
   ];
   return (
     <footer className="mx-auto max-w-page px-5 pb-12 pt-4 md:px-8">
+      <ResumeBand />
       <nav aria-label="Explore the site" className="mb-4 border border-line px-4 py-3">
         <p className="text-[12px] font-medium uppercase tracking-[0.08em] text-ink-3">Explore</p>
         <ul className="mt-1 flex flex-wrap gap-x-5">

@@ -120,7 +120,7 @@ function Card({ p, dot, phoneKeep, compact }: { p: Project; dot: boolean; phoneK
         </div>
       ) : (
         <div
-          className={`relative ${p.collage ? "min-h-64 md:min-h-28" : "min-h-28"} flex-1 overflow-hidden rounded-2xl bg-gradient-to-br from-zinc-100/80 to-zinc-200/40 dark:from-zinc-800/50 dark:to-zinc-900/30 ${texture[p.visual]}`}
+          className={`relative ${p.collage ? (compact ? "aspect-[4/3] md:aspect-auto md:w-[56%] md:shrink-0" : "aspect-[4/3] w-full flex-none") : "min-h-28 flex-1"} overflow-hidden rounded-2xl bg-gradient-to-br from-zinc-100/80 to-zinc-200/40 dark:from-zinc-800/50 dark:to-zinc-900/30 ${texture[p.visual]}`}
         >
           {p.collage && (
             <Gallery items={p.collage} label={`${p.title}: photos`}>

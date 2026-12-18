@@ -13,7 +13,7 @@ export function Approach() {
     <section id="approach" aria-labelledby="approach-title" className="relative isolate mx-auto max-w-page px-5 pb-16 pt-14 md:px-8 md:pb-20 md:pt-16">
       <Reveal>
         <p className="font-mono text-[12px] uppercase tracking-[0.08em] text-ink-3">
-          <span className="text-accent">01</span> / {approach.label}
+          {approach.label}
         </p>
         <h2 id="approach-title" className="mt-4 max-w-[30ch] text-[28px] font-semibold leading-[1.1] tracking-[-0.03em] text-ink md:text-[40px] xl:text-[46px]">
           <PhoneText short={approach.headlineShort}>{approach.headline}</PhoneText>
@@ -29,10 +29,10 @@ export function Approach() {
             delay={i * 0.06}
             className="flex flex-col border-b border-r border-line p-4 sm:p-5 md:p-6"
           >
-            <p className="font-mono text-[12px] uppercase tracking-[0.08em] text-ink-3">
-              0{i + 1} /
-            </p>
-            <h3 className="mt-2 text-xl font-semibold tracking-tight text-ink">{s.title}</h3>
+            <h3 className="flex items-baseline gap-3 text-xl font-semibold tracking-tight text-ink">
+              <span className="num text-[34px] leading-none text-accent" aria-hidden>0{i + 1}</span>
+              {s.title}
+            </h3>
             <p className="mt-2 text-[15px] leading-relaxed text-ink-2">{s.text}</p>
             <ul className="mt-4 hidden flex-wrap gap-x-2 gap-y-2 sm:flex">
               {s.tools.map((t) => (
@@ -60,7 +60,7 @@ export function Approach() {
       {/* industries */}
       <Reveal className="mt-16 md:mt-20">
         <p className="font-mono text-[12px] uppercase tracking-[0.08em] text-ink-3">
-          <span className="text-accent">02</span> / Industries I&apos;ve worked in
+          Industries I&apos;ve worked in
         </p>
       </Reveal>
       <ul className="mt-5 grid grid-cols-2 border-l border-t border-line lg:grid-cols-4">

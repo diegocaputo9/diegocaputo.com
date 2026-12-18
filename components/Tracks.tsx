@@ -14,7 +14,7 @@ export function TrackDoors() {
     <section aria-labelledby="doors-title" className="mx-auto max-w-page px-5 pb-6 pt-14 md:px-8 md:pt-16">
       <Reveal>
         <p id="doors-title" className="font-mono text-[12px] uppercase tracking-[0.08em] text-ink-3">
-          <span className="text-accent">02</span> / What I work on
+          What I work on
         </p>
       </Reveal>
       <ul className="mt-6 grid border-l border-t border-line md:mt-8 lg:grid-cols-3">
@@ -89,7 +89,7 @@ export function LegoInspector() {
     <section id="lego-inspector" aria-labelledby="li-title" className="mx-auto max-w-page scroll-mt-24 px-5 pt-16 md:px-8 md:pt-20">
       <Reveal>
         <p className="font-mono text-[12px] uppercase tracking-[0.08em] text-ink-3">
-          <span className="text-accent">01</span> / {li.kind} · {li.year}
+          {li.kind} · {li.year}
         </p>
         <h2 id="li-title" className="mt-3 text-[30px] font-semibold tracking-[-0.03em] text-ink md:text-[44px]">{li.title}</h2>
         <p className="mt-3 max-w-[68ch] text-[17px] leading-relaxed text-ink-2">{li.summary}</p>

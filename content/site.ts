@@ -31,6 +31,7 @@ export const site = {
   // The Résumé button's chooser. Same facts in all three; only order and emphasis
   // change. Built from resume/resume-ai.html, resume-ops.html and cv-academic.html
   // (shared resume-base.css), printed to Letter PDFs. No phone, no Gmail.
+  resumesUpdated: "Dec 2026",
   resumes: [
     { id: "ai", label: "AI & Software", note: "Résumé, 2 pages", href: "/Diego-Caputo-Resume-AI.pdf" },
     { id: "ops", label: "Operations & Lean", note: "Résumé, 2 pages", href: "/Diego-Caputo-Resume-Operations.pdf" },
