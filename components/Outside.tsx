@@ -31,7 +31,7 @@ export function Outside() {
   const c = outside.cycling;
   const pr = outside.printing;
   return (
-    <section id="outside" className="relative isolate mx-auto max-w-[1274px] px-5 py-12 md:px-8 md:py-16">
+    <section id="outside" className="relative isolate mx-auto max-w-page px-5 py-12 md:px-8 md:py-16">
       {/* drafting rule: draws across as the section scrolls in */}
       <div aria-hidden className="sheet-rule mb-8 md:mb-10" />
       <Reveal className="grid items-end gap-8 lg:grid-cols-[1fr_auto] lg:gap-14">

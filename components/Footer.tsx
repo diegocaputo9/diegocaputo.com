@@ -21,7 +21,7 @@ export function Footer() {
     ["Sheet", `© ${new Date().getFullYear()}`],
   ];
   return (
-    <footer className="mx-auto max-w-[1274px] px-5 pb-12 pt-4 md:px-8">
+    <footer className="mx-auto max-w-page px-5 pb-12 pt-4 md:px-8">
       <nav aria-label="Explore the site" className="mb-4 border border-line px-4 py-3">
         <p className="text-[12px] font-medium uppercase tracking-[0.08em] text-ink-3">Explore</p>
         <ul className="mt-1 flex flex-wrap gap-x-5">

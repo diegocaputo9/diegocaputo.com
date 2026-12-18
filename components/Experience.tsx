@@ -17,7 +17,7 @@ export function Experience({ phoneLimit, title = "Experience", asH1 }: { phoneLi
   return (
     <section
       id="experience"
-      className="relative isolate mx-auto max-w-[1274px] px-5 py-12 md:px-8 md:py-20"
+      className="relative isolate mx-auto max-w-page px-5 py-12 md:px-8 md:py-20"
     >
       {/* drafting rule: draws across as the section scrolls in */}
       <div aria-hidden className="sheet-rule mb-8 md:mb-10" />

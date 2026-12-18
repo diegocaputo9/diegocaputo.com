@@ -33,7 +33,7 @@ export default function OpexFrameworkPage() {
       <Backdrop />
       <Nav />
       <main id="main" tabIndex={-1} className="relative isolate outline-none">
-        <header className="mx-auto max-w-[1274px] px-5 pb-6 pt-32 md:px-8 md:pt-40">
+        <header className="mx-auto max-w-page px-5 pb-6 pt-32 md:px-8 md:pt-40">
           <Link
             href="/research/#ci-opex"
             className="inline-flex items-center gap-1.5 text-sm text-ink-3 transition-colors hover:text-ink"
@@ -56,7 +56,7 @@ export default function OpexFrameworkPage() {
 
         <OpexWalkthrough />
 
-        <section className="mx-auto max-w-[1274px] px-5 pb-10 pt-16 md:px-8">
+        <section className="mx-auto max-w-page px-5 pb-10 pt-16 md:px-8">
           <p className="max-w-[60ch] text-[15px] leading-relaxed text-ink-2">
             The phases build on the systematic approach in ICAMS Technical Report 24-01 (initiation, planning, execution, improvement, sustainment), reordered around what practitioners put first: culture at the start, and sustainment as a designed capability.
           </p>

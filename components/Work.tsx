@@ -195,7 +195,7 @@ function Card({ p, dot, phoneKeep, compact }: { p: Project; dot: boolean; phoneK
 // phoneOrder: on phones these titles come first, in this order.
 export function Work({ phoneKeep, phoneOrder }: { phoneKeep?: string[]; phoneOrder?: string[] }) {
   return (
-    <section className="mx-auto max-w-[1274px] px-5 pb-4 pt-5 md:px-8 md:pb-6">
+    <section className="mx-auto max-w-page px-5 pb-4 pt-5 md:px-8 md:pb-6">
       <ul className="grid grid-cols-1 gap-5 md:grid-cols-12">
         {cells().map((cell, i) => {
           const titles = cell.map((p) => p.title);

@@ -13,7 +13,7 @@ import { Reveal, RevealItem } from "./Reveal";
 export function Leadership() {
   const [lead, ...rest] = leadership;
   return (
-    <section id="leadership" className="relative isolate mx-auto max-w-[1274px] px-5 py-12 md:px-8 md:py-16">
+    <section id="leadership" className="relative isolate mx-auto max-w-page px-5 py-12 md:px-8 md:py-16">
       {/* drafting rule: draws across as the section scrolls in */}
       <div aria-hidden className="sheet-rule mb-8 md:mb-10" />
       <KanbanCard className="absolute right-[2%] top-16 -z-10 hidden w-[200px] rotate-[4deg] xl:block" />
@@ -64,7 +64,7 @@ export function Leadership() {
       </div>
 
       {/* Education + honors side by side */}
-      <div className="mx-auto mt-14 grid max-w-[1060px] gap-12 md:mt-20 md:grid-cols-2 md:gap-14">
+      <div className="mx-auto mt-14 grid max-w-none gap-12 md:mt-20 md:grid-cols-2 md:gap-14">
         <Reveal>
           <h3 data-dot="underline" data-dot-enter="0.8" className="w-fit text-xl font-semibold tracking-tight text-ink">Education</h3>
           <ul className="mt-5">
@@ -160,7 +160,7 @@ export function Leadership() {
       </div>
 
       {/* In the news: two on phones, five on larger screens, with a quiet link to the full list */}
-      <Reveal className="mx-auto mt-14 max-w-[1060px] md:mt-20">
+      <Reveal className="mx-auto mt-14 max-w-none md:mt-20">
         <h3 className="text-xl font-semibold tracking-tight text-ink">In the news</h3>
         <NewsList phoneLimit={2} limit={5} />
       </Reveal>

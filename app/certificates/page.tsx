@@ -32,7 +32,7 @@ export default function CertificatesPage() {
       <Backdrop />
       <Nav />
       <main id="main" tabIndex={-1} className="relative isolate outline-none">
-        <header className="mx-auto max-w-[1274px] px-5 pb-6 pt-32 md:px-8 md:pt-40">
+        <header className="mx-auto max-w-page px-5 pb-6 pt-32 md:px-8 md:pt-40">
           <div className="rise">
             <Link href="/" className="inline-flex items-center gap-1.5 text-sm text-ink-3 transition-colors hover:text-ink">
               <ArrowLeft size={14} />
@@ -45,7 +45,7 @@ export default function CertificatesPage() {
           </div>
         </header>
 
-        <section className="mx-auto max-w-[1274px] px-5 pt-10 md:px-8">
+        <section className="mx-auto max-w-page px-5 pt-10 md:px-8">
           <Reveal>
             <h2 className="text-3xl font-semibold tracking-[-0.03em] text-ink">Credentials</h2>
             <ul className="mt-8">
@@ -73,7 +73,7 @@ export default function CertificatesPage() {
           </Reveal>
         </section>
 
-        <section id="manufacturing-academy" className="mx-auto max-w-[1274px] scroll-mt-24 px-5 pt-20 md:px-8">
+        <section id="manufacturing-academy" className="mx-auto max-w-page scroll-mt-24 px-5 pt-20 md:px-8">
           <Reveal>
             <h2 className="text-3xl font-semibold tracking-[-0.03em] text-ink">Apple Manufacturing Academy</h2>
             <p className="mt-3 max-w-[65ch] text-ink-2">Michigan State University & Apple · Online course completion</p>
@@ -100,7 +100,7 @@ export default function CertificatesPage() {
         </section>
 
         {groups.map((g) => (
-          <section key={g} className="mx-auto max-w-[1274px] px-5 pt-20 last-of-type:pb-24 md:px-8">
+          <section key={g} className="mx-auto max-w-page px-5 pt-20 last-of-type:pb-24 md:px-8">
             <Reveal>
               <h2 className="text-3xl font-semibold tracking-[-0.03em] text-ink">{g}</h2>
               <ul className={g === "Other training" ? "mt-6 grid gap-x-10 sm:grid-cols-2" : "mt-8"}>

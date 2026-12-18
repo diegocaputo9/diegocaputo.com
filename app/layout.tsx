@@ -1,6 +1,6 @@
 import { PauseOffscreen } from "@/components/PauseOffscreen";
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Big_Shoulders, Geist, Geist_Mono } from "next/font/google";
 import { site } from "@/content/site";
 import "./globals.css";
 import { RouteMemory } from "@/components/BackHome";
@@ -16,6 +16,14 @@ const geistSans = Geist({
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
+});
+
+// display face for the name: tall, narrow, after Chicago's industrial signage
+const display = Big_Shoulders({
+  variable: "--font-big-shoulders",
+  subsets: ["latin"],
+  weight: "variable",
+  axes: ["opsz"],
 });
 
 export const metadata: Metadata = {
@@ -96,7 +104,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     // the zoom script below sets --uz on <html> before React loads; that one
     // attribute is expected to differ from the server HTML
-    <html lang="en" className={`${geistSans.variable} ${geistMono.variable} antialiased`} suppressHydrationWarning>
+    <html lang="en" className={`${geistSans.variable} ${geistMono.variable} ${display.variable} antialiased`} suppressHydrationWarning>
       <head>
         {process.env.NODE_ENV === "production" && <meta httpEquiv="Content-Security-Policy" content={csp} />}
         {/* large-monitor zoom: measure whether this browser scales vw by the page zoom (see globals.css) */}

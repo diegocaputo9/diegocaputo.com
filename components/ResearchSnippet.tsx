@@ -12,7 +12,7 @@ const GADGET = "max-md:absolute max-md:right-0 max-md:top-5 md:self-center md:ju
 
 export function ResearchSnippet() {
   return (
-    <section id="research" className="relative isolate mx-auto max-w-[1274px] px-5 pb-12 pt-12 md:px-8 md:pb-16 md:pt-16">
+    <section id="research" className="relative isolate mx-auto max-w-page px-5 pb-12 pt-12 md:px-8 md:pb-16 md:pt-16">
       {/* drafting rule: draws across as the section scrolls in */}
       <div aria-hidden className="sheet-rule mb-8 md:mb-10" />
       {/* value stream map as a faded background behind the heading, fading toward the text */}

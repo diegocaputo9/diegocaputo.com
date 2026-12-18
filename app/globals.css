@@ -91,6 +91,8 @@
 }
 
 @theme inline {
+  /* page column: wide, so the layout uses the whole screen (was 1274px) */
+  --container-page: 1600px;
   --color-bg: var(--bg);
   --color-bg-2: var(--bg-2);
   --color-ink: var(--ink);
@@ -100,6 +102,7 @@
   --color-accent: var(--accent);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --font-display: var(--font-big-shoulders);
   --ease-glide: var(--glide);
 
   /* Corner radius scale: machined edges, not bubbles. Every Tailwind step is
@@ -1252,8 +1255,8 @@ html.intro .t-caret:not([data-state="gone"]) {
   animation: box-fill var(--fill-ms, 2400ms) linear both;
 }
 
-/* Large monitors: the layout is designed around a 1274px column, which leaves
-   half of a 27-inch screen empty. Above 1680px wide the whole page scales up
+/* Large monitors: the layout is designed around a column up to 1600px, which
+   still leaves a 27-inch screen half empty. Above 1680px wide the whole page scales up
    proportionally (type, photos, spacing) instead of stretching the columns.
    Chrome multiplies vw/vh by the zoom; WebKit does not, so a small script in
    the head measures it into --uz and layout code uses --vw/--vh/--dvh, which
@@ -1463,3 +1466,4 @@ html.intro .t-caret:not([data-state="gone"]) {
 [data-offscreen] *::after {
   animation-play-state: paused !important;
 }
+

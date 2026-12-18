@@ -29,7 +29,7 @@ export function Hero() {
     <section id="top" className="relative isolate overflow-clip" style={{ "--t-end": `${tEnd}ms` } as CSSProperties}>
       <HeroCrosshair />
 
-      <div className="relative mx-auto grid max-w-[1274px] items-end max-sm:min-h-[calc(100svh+12px)] max-sm:content-start gap-x-12 gap-y-5 px-5 pt-[76px] sm:gap-y-10 sm:pt-[104px] md:px-8 lg:min-h-[min(720px,calc(calc(100*var(--dvh))-245px))] lg:grid-cols-[1.25fr_0.75fr] lg:pt-[92px]">
+      <div className="relative mx-auto grid max-w-page items-end max-sm:min-h-[calc(100svh+12px)] max-sm:content-start gap-x-12 gap-y-5 px-5 pt-[76px] sm:gap-y-10 sm:pt-[104px] md:px-8 lg:min-h-[min(720px,calc(calc(100*var(--dvh))-245px))] lg:grid-cols-[1.25fr_0.75fr] lg:pt-[92px]">
         {/* the statement */}
         <div className="sm:pb-4 lg:self-center lg:pb-16">
           <div className="rise" style={d(60)}>
@@ -117,8 +117,11 @@ export function Hero() {
                   />
                 </span>
                 <div>
-                  <p className="intro-in text-lg font-semibold tracking-tight text-ink" style={d(1250)}>{site.name}</p>
-                  <p className="intro-in text-sm text-ink-2" style={d(1330)}>{site.role}</p>
+                  <p className="intro-in font-display text-[36px] font-[800] uppercase leading-[0.84] tracking-[-0.005em] text-ink [font-variation-settings:'opsz'_72] sm:text-[54px]" style={d(1250)}>
+                    {site.name.split(" ")[0]}{" "}
+                    <span className="block text-accent">{site.name.split(" ").slice(1).join(" ")}</span>
+                  </p>
+                  <p className="intro-in mt-2.5 text-sm text-ink-2" style={d(1330)}>{site.role}</p>
                   <p className="intro-in mt-3 flex items-center gap-1.5 text-sm text-ink-2" style={d(1410)}>
                     <MapPin size={16} className="text-ink-3" />
                     {site.location}
@@ -165,14 +168,14 @@ export function Hero() {
         )}
 
         {/* robot cell: stands at the right edge of the screen, partly behind the profile card */}
-        <RobotArm caption={false} className="intro-sketch absolute right-[max(10px,calc(calc(50*var(--vw))-745px))] top-[64px] -z-10 hidden w-[230px] lg:block" />
+        <RobotArm caption={false} className="intro-sketch absolute right-[max(10px,calc(calc(50*var(--vw))-908px))] top-[64px] -z-10 hidden w-[230px] lg:block" />
 
         {/* shop floor: the assembly line runs along the hero's base line, behind everything */}
         <AssemblyLine className="intro-sketch sketch-fade-top absolute bottom-0 left-[22%] -z-20 hidden w-[min(760px,calc(66*var(--vw)))] lg:block" />
       </div>
 
       {/* base line of the first screen, then the credentials as a title-block strip */}
-      <div className="intro-strip mx-auto max-w-[1274px] px-5 md:px-8">
+      <div className="intro-strip mx-auto max-w-page px-5 md:px-8">
         <div aria-hidden className="sheet-rule" />
         <div className="rise intro-credits pb-10 pt-5 md:pb-10" style={d(460)}>
           <Credentials wide />
