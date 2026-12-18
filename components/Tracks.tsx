@@ -93,6 +93,13 @@ export function LegoInspector() {
         </p>
         <h2 id="li-title" className="mt-3 text-[30px] font-semibold tracking-[-0.03em] text-ink md:text-[44px]">{li.title}</h2>
         <p className="mt-3 max-w-[68ch] text-[17px] leading-relaxed text-ink-2">{li.summary}</p>
+        <Link
+          href="/ai/lego-inspector/"
+          className="group mt-5 inline-flex items-center gap-2 border border-ink px-4 py-2 text-[14px] font-medium text-ink transition-colors hover:bg-ink hover:text-bg"
+        >
+          Read the case study
+          <ArrowRight size={15} aria-hidden className="transition-transform group-hover:translate-x-0.5" />
+        </Link>
       </Reveal>
       <Reveal className="mt-8 border border-line">
         {/* eslint-disable-next-line @next/next/no-img-element */}

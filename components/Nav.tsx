@@ -6,6 +6,7 @@ import { motion, useReducedMotion, useScroll, useSpring } from "motion/react";
 import { site } from "@/content/site";
 import { FileText } from "@phosphor-icons/react";
 import { markHomeReturn } from "./homeReturn";
+import { ResumeMenu } from "./ResumeMenu";
 import { ThemeSwitch } from "./ThemeSwitch";
 import { zoomScale } from "./zoomScale";
 
@@ -184,19 +185,10 @@ export function Nav() {
             <li className="ml-4 mr-3 max-sm:hidden">
               <ThemeSwitch />
             </li>
-            {site.links.resume && (
-              <li className="ml-1.5 max-sm:hidden">
-                {/* opens in the in-page PDF viewer (it has an Open PDF button) */}
-                <a
-                  href={site.links.resume}
-                  data-pdf-title="Diego Caputo, Résumé"
-                  className="flex items-center gap-1.5 border border-line px-3 py-[7px] text-[14px] text-ink transition-colors hover:border-ink-3"
-                >
-                  <FileText size={15} className="text-accent" aria-hidden />
-                  Résumé
-                </a>
-              </li>
-            )}
+            <li className="ml-1.5 max-sm:hidden">
+              {/* a chooser of the three versions; each opens in the in-page PDF viewer */}
+              <ResumeMenu />
+            </li>
             <li className="ml-1.5">
               <a
                 data-tab="contact"
@@ -245,19 +237,27 @@ export function Nav() {
                 </a>
               </li>
             ))}
-            {site.links.resume && (
-              <li className="sm:hidden">
-                <a
-                  href={site.links.resume}
-                  data-pdf-title="Diego Caputo, Résumé"
-                  onClick={() => setMenuOpen(false)}
-                  className="flex items-center gap-3 py-3.5 text-[17px] text-ink-2"
-                >
-                  <FileText size={16} className="text-accent" aria-hidden />
-                  Résumé
-                </a>
-              </li>
-            )}
+            <li className="border-b border-line py-3 sm:hidden">
+              <p className="flex items-center gap-2 pb-1 text-[17px] text-ink-2">
+                <FileText size={16} className="text-accent" aria-hidden />
+                Résumé
+              </p>
+              <ul>
+                {site.resumes.map((r) => (
+                  <li key={r.id}>
+                    <a
+                      href={r.href}
+                      data-pdf-title={`Diego Caputo, ${r.label}`}
+                      onClick={() => setMenuOpen(false)}
+                      className="flex items-baseline justify-between gap-3 py-2 pl-6 text-[15px] text-ink-2"
+                    >
+                      {r.label}
+                      <span className="font-mono text-[10.5px] text-ink-3">{r.note}</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </li>
             <li className="py-4 sm:hidden">
               <ThemeSwitch className="text-[13px]" />
             </li>

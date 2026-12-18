@@ -28,6 +28,14 @@ export const site = {
     email: "hello@diegocaputo.com", // Namecheap forwarder to his Gmail (Gmail itself stays private)
     resume: "/Diego-Caputo-Resume.pdf", // built from resume/resume.html (no phone, no Gmail)
   },
+  // The Résumé button's chooser. Same facts in all three; only order and emphasis
+  // change. Built from resume/resume-ai.html, resume-ops.html and cv-academic.html
+  // (shared resume-base.css), printed to Letter PDFs. No phone, no Gmail.
+  resumes: [
+    { id: "ai", label: "AI & Software", note: "Résumé, 2 pages", href: "/Diego-Caputo-Resume-AI.pdf" },
+    { id: "ops", label: "Operations & Lean", note: "Résumé, 2 pages", href: "/Diego-Caputo-Resume-Operations.pdf" },
+    { id: "cv", label: "Academic CV", note: "Full CV, 3 pages", href: "/Diego-Caputo-CV.pdf" },
+  ],
   // "Invite me to speak" / "Send me a message" forms: the chat Worker emails the
   // entries to Diego through Resend, Reply-To the visitor (chatbot/worker/src/invite.js)
   inviteEndpoint: "https://ask-diego.diegocaputo9.workers.dev/invite",
