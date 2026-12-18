@@ -15,6 +15,7 @@ import { HeroTitle, typingTimes } from "./HeroTitle";
 import { Portrait } from "./Portrait";
 import { academicProfiles } from "./profiles";
 import { LookingFor } from "./LookingFor";
+import Link from "next/link";
 
 const d = (ms: number) => ({ "--d": `${ms}ms` }) as CSSProperties;
 
@@ -69,9 +70,9 @@ export function Hero() {
                   <ArrowDown size={16} weight="bold" />
                 </span>
               </a>
-              <a href="#contact" className="btn btn-frame">
+              <Link href="/contact/" className="btn btn-frame">
                 Get in touch
-              </a>
+              </Link>
               {/* quiet text link: opens in the in-page PDF viewer, so visitors stay on the site */}
               {site.links.resume && (
                 <a
