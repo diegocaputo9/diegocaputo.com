@@ -32,8 +32,8 @@ export function Speaking() {
       />
 
       {/* a lesson visitors can run themselves, folded into a banner */}
-      {/* the banner and the lesson it opens run as wide as the Get in touch card */}
-      <Reveal delay={0.1} className="min-[1360px]:-mx-[43px]">
+      {/* the banner and the lesson it opens run as wide as the page column */}
+      <Reveal delay={0.1}>
         <LessonBanner />
       </Reveal>
     </section>

@@ -167,9 +167,6 @@ export function Hero() {
           </div>
         )}
 
-        {/* robot cell: stands at the right edge of the screen, partly behind the profile card */}
-        <RobotArm caption={false} className="intro-sketch absolute right-[max(10px,calc(calc(50*var(--vw))-908px))] top-[64px] -z-10 hidden w-[230px] lg:block" />
-
         {/* shop floor: the assembly line runs along the hero's base line, behind everything */}
         <AssemblyLine className="intro-sketch sketch-fade-top absolute bottom-0 left-[22%] -z-20 hidden w-[min(760px,calc(66*var(--vw)))] lg:block" />
       </div>

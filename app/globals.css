@@ -1255,6 +1255,14 @@ html.intro .t-caret:not([data-state="gone"]) {
   animation: box-fill var(--fill-ms, 2400ms) linear both;
 }
 
+/* Page gutter: the space between the screen edge and the content. Grows with
+   the screen so wide layouts never run into the edge (20px phones, 32px
+   tablets, about 3.4% of the width on laptops, at most 56px). */
+:root { --gutter: 20px; }
+@media (min-width: 768px) { :root { --gutter: 32px; } }
+@media (min-width: 1024px) { :root { --gutter: clamp(32px, calc(3.4 * var(--vw)), 56px); } }
+.max-w-page { padding-inline: var(--gutter); }
+
 /* Large monitors: the layout is designed around a column up to 1600px, which
    still leaves a 27-inch screen half empty. Above 1680px wide the whole page scales up
    proportionally (type, photos, spacing) instead of stretching the columns.

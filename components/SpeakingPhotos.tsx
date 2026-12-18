@@ -53,7 +53,7 @@ export function SpeakingPhotos({ overlay }: { overlay?: React.ReactNode }) {
                 </span>
               </span>
               {/* caption strip */}
-              <span className={`flex flex-1 flex-col gap-1 border-t sm:flex-row sm:items-baseline sm:justify-between sm:gap-6 border-line px-5 py-3 md:py-3 ${i === 0 ? "md:pl-[max(2rem,calc(calc(50*var(--vw))-605px))] md:pr-8" : "md:pl-8 md:pr-[max(2rem,calc(calc(50*var(--vw))-605px))]"}`}>
+              <span className={`flex flex-1 flex-col gap-1 border-t sm:flex-row sm:items-baseline sm:justify-between sm:gap-6 border-line px-5 py-3 md:py-3 ${i === 0 ? "md:pl-[max(var(--gutter),calc(calc(50*var(--vw))-800px+var(--gutter)))] md:pr-8" : "md:pl-8 md:pr-[max(var(--gutter),calc(calc(50*var(--vw))-800px+var(--gutter)))]"}`}>
                 <span className="min-w-0">
                   <span className="block text-[12px] font-medium uppercase tracking-[0.08em] text-ink-3">{p.kicker}</span>
                   <span className="mt-1 block text-[16px] font-medium leading-snug tracking-tight text-ink transition-colors group-hover:text-accent">{p.title}</span>
