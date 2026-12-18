@@ -87,7 +87,7 @@ export function TrackHeader({ track }: { track: Key }) {
 export function LegoInspector() {
   const li = legoInspector;
   return (
-    <section id="lego-inspector" aria-labelledby="li-title" className="mx-auto max-w-page scroll-mt-24 px-5 pt-16 md:px-8 md:pt-20">
+    <section id="vision-aoi" aria-labelledby="li-title" className="mx-auto max-w-page scroll-mt-24 px-5 pt-16 md:px-8 md:pt-20">
       <Reveal>
         <p className="font-mono text-[12px] uppercase tracking-[0.08em] text-ink-3">
           {li.kind} · {li.year}
@@ -95,10 +95,10 @@ export function LegoInspector() {
         <h2 id="li-title" className="mt-3 text-[30px] font-semibold tracking-[-0.03em] text-ink md:text-[44px]">{li.title}</h2>
         <p className="mt-3 max-w-[68ch] text-[17px] leading-relaxed text-ink-2">{li.summary}</p>
         <Link
-          href="/ai/lego-inspector/"
+          href="/ai/vision-aoi/"
           className="group mt-5 inline-flex items-center gap-2 border border-ink px-4 py-2 text-[14px] font-medium text-ink transition-colors hover:bg-ink hover:text-bg"
         >
-          Read the case study
+          See the project
           <ArrowRight size={15} aria-hidden className="transition-transform group-hover:translate-x-0.5" />
         </Link>
       </Reveal>

@@ -1,13 +1,13 @@
 import { ArrowLeft } from "@phosphor-icons/react/dist/ssr";
+import Link from "next/link";
 import type { ReactNode } from "react";
 import { Backdrop } from "@/components/Backdrop";
 import { BackHome } from "@/components/BackHome";
 import { Footer } from "@/components/Footer";
-import { HomeLink } from "@/components/HomeLink";
 import { Nav } from "@/components/Nav";
 import { SectionIndex } from "./SectionIndex";
 
-// Shared shell of the /ai case studies: a pinned column (title, the result,
+// Shared shell of the /ai project pages: a pinned column (title, the result,
 // facts, section list) beside a scrolling column of numbered sections.
 
 export type CaseHeader = {
@@ -27,10 +27,11 @@ export function CaseShell({ cs, sections, children }: { cs: CaseHeader; sections
       <Nav />
       <main id="main" tabIndex={-1} className="relative isolate pt-12 outline-none md:pt-16">
         <div className="mx-auto max-w-page px-5 pt-16 md:px-8">
-          <HomeLink fallback="/ai/" className="inline-flex items-center gap-1.5 text-sm text-ink-3 transition-colors hover:text-ink">
+          {/* always back to the AI page (not home) */}
+          <Link href="/ai/" className="inline-flex items-center gap-1.5 text-sm text-ink-3 transition-colors hover:text-ink">
             <ArrowLeft size={14} />
             AI
-          </HomeLink>
+          </Link>
         </div>
 
         <div className="mx-auto max-w-page px-5 pb-10 pt-6 md:px-8 lg:grid lg:grid-cols-12 lg:gap-12">
@@ -45,7 +46,7 @@ export function CaseShell({ cs, sections, children }: { cs: CaseHeader; sections
               <span className="num text-[64px] text-ink">{cs.headline.value}</span>
               <span className="font-mono text-[12px] uppercase tracking-[0.06em] text-accent">{cs.headline.label}</span>
             </p>
-            <p className="font-mono text-[12px] text-ink-3">{cs.headline.sub}</p>
+            <p className="mt-3 font-mono text-[12px] text-ink-3">{cs.headline.sub}</p>
             <dl className="mt-5 grid grid-cols-[6.5rem_1fr] gap-x-3 gap-y-1.5 border-t border-line pt-4 font-mono text-[12px]">
               {cs.facts.map(([k, v]) => (
                 <div key={k} className="contents">

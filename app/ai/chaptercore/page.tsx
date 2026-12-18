@@ -7,11 +7,11 @@ const description =
   "ChapterCore: a systems-engineered operations platform for student organizations, from stakeholder analysis and an OV-1 to a working prototype and a V-model validation plan. First place, INCOSE Systems Showdown 2026.";
 
 export const metadata: Metadata = {
-  title: `ChapterCore: Systems Engineering Case Study, ${site.name}`,
+  title: `ChapterCore: Systems Engineering Project, ${site.name}`,
   description,
   alternates: { canonical: "/ai/chaptercore/" },
   openGraph: {
-    title: `ChapterCore: Systems Engineering Case Study, ${site.name}`,
+    title: `ChapterCore: Systems Engineering Project, ${site.name}`,
     description,
     url: `${site.url}/ai/chaptercore/`,
     type: "article",

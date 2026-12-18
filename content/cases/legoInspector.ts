@@ -1,4 +1,4 @@
-// Lego Inspector case study (/ai/lego-inspector/). Every figure here is recorded
+// Vision AOI project page (/ai/vision-aoi/; first called Lego Inspector). Every figure here is recorded
 // output from the project folder (~/Desktop/Lego Inspector, Dec 18 2026):
 //   lego.py test          -> 18/18 checks correct (synthetic_test.py)
 //   tests/limits_test.py  -> missing 8/8, moved 1 stud 8/8, wrong color 8/8,
@@ -7,8 +7,8 @@
 // No real-photo accuracy yet: no inspection has a good/bad label.
 
 export const caseStudy = {
-  slug: "lego-inspector",
-  path: "/ai/lego-inspector",
+  slug: "vision-aoi",
+  path: "/ai/vision-aoi",
   title: "Vision AOI",
   subtitle: "Automated optical inspection (AOI) for manual assembly, prototyped in the Tiger Motors Lego lab",
   lede:

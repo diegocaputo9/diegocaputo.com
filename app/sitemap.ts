@@ -30,7 +30,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8,
     },
     {
-      url: `${site.url}/ai/lego-inspector/`,
+      url: `${site.url}/ai/vision-aoi/`,
       lastModified: new Date(),
       changeFrequency: "monthly",
       priority: 0.8,
@@ -43,6 +43,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${site.url}/ai/chaptercore/`,
+      lastModified: new Date(),
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
+    {
+      url: `${site.url}/ai/ai-agent/`,
       lastModified: new Date(),
       changeFrequency: "monthly",
       priority: 0.8,

@@ -177,7 +177,7 @@ export const tracks = {
     intro:
       "Tools I build to see systems faster: vision inspection for assembly, digital Heijunka and Kanban, learning platforms and the assistant on this site.",
     numbers: [
-      { value: "29/29", unit: "defects caught", label: "by the vision AOI in simulated tests, 0 false alarms", href: "#lego-inspector" },
+      { value: "29/29", unit: "defects caught", label: "by the vision AOI in simulated tests, 0 false alarms", href: "#vision-aoi" },
       { value: "1st", unit: "place, INCOSE", label: "INCOSE Systems Showdown 2026 with ChapterCore", href: "https://eng.auburn.edu/news/2026/04/ise-grad-student-wins-systems-showdown-competition" },
       { value: "112+", unit: "online learners", label: "in Tiger Motors, the online Lean course I built, and growing", href: "/work/tiger-motors/" },
     ],
@@ -355,7 +355,7 @@ export type Project = {
   stack?: boolean;
   report?: { href: string; label: string; meta: string }; // a same-origin PDF (opens in the site's PDF viewer)
   press?: { outlet: string; title: string; date: string; href: string };
-  caseStudy?: string; // its /ai case study: the card shows the short text and a link
+  caseStudy?: string; // its /ai project page: the card shows the short text and a link
 };
 
 export const projects: Project[] = [
@@ -488,20 +488,22 @@ export const projects: Project[] = [
     title: "Retrieval-augmented AI agent: the assistant on this site",
     track: "ai",
     kind: "AI agent",
+    caseStudy: "/ai/ai-agent/",
     year: "2026",
     summary:
       "The assistant in the corner of every page, built and run end to end: a Cloudflare Worker on Workers AI that answers from a knowledge base rebuilt on every GitHub deploy, and works as an agent with tools (site search, my live ORCID record, an email draft to me). Unanswered questions go to a D1 database and a weekly Resend email, and my answers go back into what it knows.",
-    short: "The assistant on this site: a Cloudflare Worker agent with live ORCID, site search, a D1 log and weekly email review.",
+    short: "BM25 retrieval over 61 knowledge chunks, tool calling on an open Gemma model, streamed from a Cloudflare Worker, with a D1 log that fills its gaps.",
     size: "md",
     visual: "ai",
     photo: {
-      thumb: "/work/assistant-agent-900.webp",
+      thumb: "/work/assistant-agent-1200.webp",
+      thumbSet: "/work/assistant-agent-1200.webp 1200w, /work/assistant-agent.webp 2400w",
       src: "/work/assistant-agent.webp",
       alt: "Two views of the Ask about Diego chat: a visitor asks what papers Diego has published, the assistant checks his ORCID record, then answers with his manuscripts and their venues",
       caption: "Ask about Diego: it checks the live ORCID record, then answers",
       credit: "Ask about Diego: a real answer, after checking the live ORCID record",
-      width: 1800,
-      height: 1200,
+      width: 2400,
+      height: 1600,
     },
   },
   {
@@ -747,6 +749,27 @@ export const projects: Project[] = [
         height: 533,
       },
     ],
+  },
+  {
+    title: "3D capture to digital twin: Gaussian splatting and Blender",
+    track: "ai",
+    kind: "3D reconstruction · Open source",
+    year: "2026",
+    summary:
+      "Turning a real place into a 3D scene I can measure, edit and render. Overlapping photos (or frames from a video) go through structure from motion (COLMAP or RealityScan), which solves where every camera stood and a sparse point cloud. I built the open-source LichtFeld Studio from source on an Apple Silicon Mac to train 3D Gaussian splats from that: the 251-photo Tanks and Temples truck trained in 173 s to 300,000 splats. I clean the floaters, export PLY and bring it into Blender to add people and objects and render. iPhone LiDAR room scans give measured walls and openings for editable models.",
+    short: "Photos and video to camera poses (COLMAP), Gaussian splats trained in open-source LichtFeld Studio, then cleaned and rendered in Blender.",
+    size: "md",
+    visual: "ai",
+    photo: {
+      thumb: "/work/splat-truck-800.webp",
+      thumbSet: "/work/splat-truck-800.webp 800w, /work/splat-truck-1600.webp 1600w",
+      src: "/work/splat-truck-1600.webp",
+      alt: "A Gaussian splat of a pickup truck on a street, trained from photos, with a 3D human worker figure added in Blender",
+      caption: "Gaussian splat of the Tanks and Temples truck (251 photos), rendered in Blender with a worker added for scale",
+      credit: "Gaussian splat trained in LichtFeld Studio, rendered in Blender (Tanks and Temples dataset)",
+      width: 1600,
+      height: 900,
+    },
   },
 ];
 
