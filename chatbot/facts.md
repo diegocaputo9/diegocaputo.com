@@ -8,7 +8,7 @@ Edit freely; the next site build picks it up.
 
 <!-- Drafted from the site content: please check and edit. -->
 ## Leadership roles
-- Program Director, International Lean Six Sigma Green Belt programs (Auburn University, Mar 2025 - present): designs and teaches the program in the USA, Germany and Spain, runs industry partnerships, and led a Six Sigma project on a BSH Bosch vacuum production line.
+- Program Director, International Lean Six Sigma Green Belt programs (Auburn University, Mar 2025 - present): designs and teaches the program in the USA, Germany and Spain, runs industry partnerships, and led a Six Sigma project on a BSH Bosch vacuum production line that improved the defect identification rate by 65%.
 - Lead Platform Developer, Tiger Motors Lean Education Center ($400K NSF grant, 2024 - present): designed and built the platform, its 360° lab tours and learning modules; lead author of the related work.
 - Lab lead, Lean Systems course (Auburn, 2022 - present): runs every lab for 60 to 80 engineers each semester and advises the Kaizen projects.
 - President, SME Auburn (2025 - 2026): grew membership from 170 to 230 and raised $8,000+; now graduate advisor.
@@ -75,7 +75,9 @@ Edit freely; the next site build picks it up.
 
 ## Earlier roles, in more detail
 - Bank Superintendence (Dominican Republic, 2021): reported directly to the HR director. Built HR dashboards on headcount, payroll and other key HR metrics, helped implement Great Place to Work (ran the survey and analyzed its data), and led projects such as digitizing databases.
-- IE Industrial Electric (2016): the plant makes control panels, switch panels and electrical meter panels, mostly for industrial and commercial customers with large equipment. He improved production flow by finding the bottleneck with his analysis and value stream mapping and optimizing it using the theory of constraints.
+- Claro Dominicana (2017 - 2021): he worked on the team designing a new internal operational system with Netcracker to provision and maintain B2C and B2B services; before it, the work ran across more than 12 separate systems, and the new system centralized it in one, designed with the users in mind.
+- Sawmill process diagnostics for Auburn's Rural Partnership Institute: his value stream map of a partner sawmill (log arrival to planer mill) found the dry kilns to be the bottleneck.
+- IE Industrial Electric (2016): the plant makes control panels, switch panels and electrical meter panels, mostly for industrial and commercial customers with large equipment. He improved production flow by finding the bottleneck with his analysis and value stream mapping and optimizing it using the theory of constraints, improving production flow by 14%.
 
 ## What lean taught him on the shop floor
 - Once you understand that the people on the floor are the main drivers of value, you see that the organization's main job is to help them: do a better job, have an easier job, and so on. Lean makes this clear, even if it's a bit implicit: improving lead time directly improves the operators' work.

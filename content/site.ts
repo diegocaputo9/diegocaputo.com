@@ -146,11 +146,11 @@ export const approach = {
 // it is documented (news article, role, project or research).
 export const industries = [
   { name: "Automotive", value: "55+", unit: "trained", text: "Honda Alabama Auto Plant engineers and managers trained in Lean in the Tiger Motors lab (2024, 2025).", href: "https://eng.auburn.edu/news/2025/05/honda-returns-to-auburn-for-lean-manufacturing-training.html" },
-  { name: "Appliances", value: "DMAIC", unit: "", text: "Led a Six Sigma project on a BSH Bosch vacuum production line, Germany 2026.", href: "/work/#international-lean-six-sigma-green-belt-programs" },
+  { name: "Appliances", value: "+65%", unit: "defect detection", text: "Improved the defect identification rate on a BSH Bosch vacuum production line with a Six Sigma DMAIC project, Germany 2026.", href: "/work/#international-lean-six-sigma-green-belt-programs" },
   { name: "Food & beverage", value: "5", unit: "companies", text: "analyzed in a two-week program with the Germany 2026 cohort, closing with results at the Pax Bräu brewery.", href: "https://www.mainpost.de/rhoengrabfeld/kreuzberg/oberelsbach-prozess-turbo-in-oberelsbach-us-team-nimmt-pax-braeu-unter-die-lupe-und-findet-schnelle-loesungen-2-114220703" },
-  { name: "Forest products", value: "VSM", unit: "", text: "Mapped a partner sawmill end to end, from log arrival to the planer mill, to find improvements for Auburn's Rural Partnership Institute.", href: "/work/#sawmill-process-diagnostics" },
-  { name: "Electrical manufacturing", value: "TOC", unit: "", text: "Found and relieved the production bottleneck with theory of constraints and value stream mapping, leading about 50 operators.", href: "/experience/#production-supervisor" },
-  { name: "Telecom", value: "1 yr", unit: "to promotion", text: "Promoted to Engineer III at Claro while automating service provisioning processes.", href: "/experience/#engineer-iii-processes" },
+  { name: "Forest products", value: "Kilns", unit: "bottleneck found", text: "Value stream mapped a partner sawmill from log arrival to the planer mill and found the dry kilns set the pace, for Auburn's Rural Partnership Institute.", href: "/work/#sawmill-process-diagnostics" },
+  { name: "Electrical manufacturing", value: "+14%", unit: "production flow", text: "Found and relieved the bottleneck with theory of constraints and value stream mapping, leading about 50 operators.", href: "/experience/#production-supervisor" },
+  { name: "Telecom", value: "12+→1", unit: "systems", text: "Helped design a new operational system on Netcracker at Claro for provisioning and maintaining B2C and B2B services, replacing 12+ separate systems.", href: "/experience/#engineer-iii-processes" },
   { name: "Banking & finance", value: "1", unit: "week", text: "cut from every reporting cycle with reusable ETL pipelines and Power BI dashboards for a bank regulator.", href: "/experience/#data-specialist" },
   { name: "Engineering education", value: "20+", unit: "organizations", text: "trained with the Tiger Motors platform I built, including Honda, GE Aerospace and Brose.", href: "/work/tiger-motors/" },
 ];
@@ -280,7 +280,7 @@ export const projects: Project[] = [
     kind: "Program Director",
     year: "Ongoing",
     summary:
-      "Green Belt programs in the United States, Germany and Spain: instruction, industry partnerships and student DMAIC projects, including a vacuum production line at BSH Bosch. Germany 2026 graduates earned the International Lean Six Sigma Green Belt, issued by Auburn and THWS. 2027: Italy, Germany and Spain with new partner companies.",
+      "Green Belt programs in the United States, Germany and Spain: instruction, industry partnerships and student DMAIC projects, including a vacuum production line at BSH Bosch where the defect identification rate improved by 65%. Germany 2026 graduates earned the International Lean Six Sigma Green Belt, issued by Auburn and THWS. 2027: Italy, Germany and Spain with new partner companies.",
     short: "Green Belt programs in the US, Germany and Spain, with DMAIC projects at partners such as BSH Bosch.",
     size: "lg",
     visual: "germany",
@@ -813,12 +813,12 @@ export const experience: Role[] = [
     period: "Mar 2025 - Present",
     points: [
       "Designed a 3-week Lean Six Sigma module with a full DMAIC project and deliverables",
-      "Led a Six Sigma project on a BSH Bosch vacuum production line",
+      "Led a Six Sigma project on a BSH Bosch vacuum production line that improved the defect identification rate by 65%",
       "Programs run in the United States, Germany and Spain; Italy, Germany and Spain planned for 2027",
     ],
     details: [
       "I designed the three-week Lean Six Sigma module that students complete abroad, built around a full DMAIC project and its deliverables, and I teach it on site.",
-      "I handle program logistics and industry partnerships and supervise student improvement projects at partner companies, including a Six Sigma project on a BSH Bosch vacuum production line.",
+      "I handle program logistics and industry partnerships and supervise student improvement projects at partner companies, including a Six Sigma project on a BSH Bosch vacuum production line that improved the defect identification rate by 65%.",
       "Cohorts ran in Germany and in Pamplona, Spain, in 2025 and 2026. Germany 2026 graduates earned the International Lean Six Sigma Green Belt, issued by Auburn and THWS.",
     ],
     countries: [
@@ -871,13 +871,14 @@ export const experience: Role[] = [
     place: "Dominican Republic",
     period: "2017 - 2021",
     points: [
+      "Helped design a new operational system on Netcracker for provisioning and maintaining B2C and B2B services, replacing 12+ separate systems",
       "Analyzed and automated service provisioning processes for operating system services",
       "Assessed system requirements and feasibility to make service activation more efficient",
       "Promoted from Senior Process/Data Analyst (2017 - 2018)",
     ],
     details: [
       "I joined Claro as a Senior Process/Data Analyst and was promoted to Engineer III in the processes team in 2018.",
-      "I analyzed the provisioning processes for operating system services, assessed requirements and feasibility, and automated steps to make service activation more efficient.",
+      "I analyzed the provisioning processes for operating system services, assessed requirements and feasibility, and automated steps to make service activation more efficient. I also worked on the team designing a new internal operational system with Netcracker to provision and maintain B2C and B2B services: before it, the work ran across more than 12 separate systems, and the new system brought it into one, designed around the people using it.",
     ],
   },
   {
@@ -889,12 +890,12 @@ export const experience: Role[] = [
     points: [
       "Supervised about 50 operators against production, safety and quality targets",
       "Coordinated daily production schedules with limited resources",
-      "Improved production flow by finding and relieving the bottleneck with the theory of constraints and value stream mapping",
+      "Improved production flow by 14% by finding and relieving the bottleneck with the theory of constraints and value stream mapping",
     ],
     details: [
       "The plant builds control panels, switch panels and electrical meter panels, mostly for industrial and commercial customers with large equipment.",
       "I supervised about 50 plant operators against production, safety and quality requirements, and coordinated daily production schedules with limited resources.",
-      "Using the theory of constraints and value stream mapping, I analyzed the line, found the bottleneck and optimized it to improve the flow of production.",
+      "Using the theory of constraints and value stream mapping, I analyzed the line, found the bottleneck and optimized it, improving the flow of production by 14%.",
     ],
   },
 ];
