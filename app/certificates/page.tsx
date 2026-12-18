@@ -149,7 +149,7 @@ export default function CertificatesPage() {
             </Reveal>
           </section>
         ))}
-        <BackHome fallback="/#leadership" />
+        <BackHome fallback="/" />
       </main>
       <Footer />
     </>

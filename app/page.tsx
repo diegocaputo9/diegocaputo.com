@@ -3,18 +3,15 @@ import { About } from "@/components/About";
 import { Approach } from "@/components/Approach";
 import { Backdrop } from "@/components/Backdrop";
 import { Contact } from "@/components/Contact";
-import { Experience } from "@/components/Experience";
 import { Featured } from "@/components/Featured";
 import { Footer } from "@/components/Footer";
 import { GuideDot } from "@/components/GuideDot";
 import { Hero } from "@/components/Hero";
-import { Leadership } from "@/components/Leadership";
 import { Nav } from "@/components/Nav";
-import { Outside } from "@/components/Outside";
 import { ResearchSnippet } from "@/components/ResearchSnippet";
 import { Stats } from "@/components/Stats";
 import { Speaking } from "@/components/Speaking";
-import { Work } from "@/components/Work";
+import { TrackDoors } from "@/components/Tracks";
 import { about, credentials, honors, outside, site } from "@/content/site";
 
 // schema.org Person: lets Google show a knowledge-panel style result for your name.
@@ -94,13 +91,10 @@ export default function Home() {
           <Stats />
         </div>
         <Approach />
+        <TrackDoors />
         <Speaking />
         <Featured phoneCompact />
-        <Work phoneKeep={["International Lean Six Sigma Green Belt programs", "ChapterCore"]} />
         <ResearchSnippet />
-        <Experience phoneLimit={3} />
-        <Leadership />
-        <Outside />
         <Contact />
       </main>
       <Footer />

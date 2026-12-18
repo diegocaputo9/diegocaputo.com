@@ -3,6 +3,7 @@
 /* screen-filling sections (About + numbers, Contact) only fill the screen on
    landscape windows; a tall window (a half-screen split on a big monitor)
    would leave a screen of empty space under them */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 @custom-variant fill-lg (@media (min-width: 1024px) and (min-aspect-ratio: 5/4));
 @custom-variant fill-md (@media (min-width: 768px) and (min-aspect-ratio: 5/4));
 
@@ -58,8 +59,10 @@
   --glide: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
+
+:root[data-theme="dark"] {
+  &:root {
+    color-scheme: dark;
     --bg: #0c0c0e;
     --bg-2: #141417;
     --ink: #f4f4f5;
@@ -1131,7 +1134,7 @@ html.intro .t-caret:not([data-state="gone"]) {
       cursor: url("/cursors/arrow-accent.png") 2 2, pointer;
       cursor: image-set(url("/cursors/arrow-accent.png") 1x, url("/cursors/arrow-accent@2x.png") 2x) 2 2, pointer;
     }
-    @media (prefers-color-scheme: dark) {
+    :root[data-theme="dark"] {
       :is(a, button, summary, select, label[for], [role="button"], [role="radio"]):not(:disabled) {
         cursor: url("/cursors/arrow-accent-dark.png") 2 2, pointer;
         cursor: image-set(url("/cursors/arrow-accent-dark.png") 1x, url("/cursors/arrow-accent-dark@2x.png") 2x) 2 2, pointer;
@@ -1406,7 +1409,7 @@ html.intro .t-caret:not([data-state="gone"]) {
     0 2px 6px rgb(24 24 27 / 0.06),
     0 24px 64px rgb(63 63 70 / 0.22);
 }
-@media (prefers-color-scheme: dark) {
+:root[data-theme="dark"] {
   .ask-panel {
     background:
       radial-gradient(520px circle at 15% 0%, rgb(255 255 255 / 0.06), transparent 55%),

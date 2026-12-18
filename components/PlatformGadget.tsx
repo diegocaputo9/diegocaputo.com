@@ -1,5 +1,7 @@
 "use client";
 
+import { darkQuery } from "./theme";
+
 import { useEffect, useRef, useState } from "react";
 
 // The Tiger Motors platform paper's gadget, beside its research row: a slowly
@@ -136,7 +138,7 @@ export function PlatformGadget({ className = "" }: { className?: string }) {
     const ctx = cv?.getContext("2d");
     if (!el || !cv || !ctx) return;
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const dark = window.matchMedia("(prefers-color-scheme: dark)");
+    const dark = darkQuery();
     let ink = "", acc = "";
     const readColors = () => {
       const cs = getComputedStyle(el);

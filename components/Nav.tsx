@@ -4,15 +4,20 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { motion, useReducedMotion, useScroll, useSpring } from "motion/react";
 import { site } from "@/content/site";
+import { FileText } from "@phosphor-icons/react";
 import { markHomeReturn } from "./homeReturn";
+import { ThemeSwitch } from "./ThemeSwitch";
 import { zoomScale } from "./zoomScale";
 
-// All links scroll to home-page sections; from /research they jump back home.
+// Tabs are pages; Contact is a framed button that goes to the contact block on
+// the home page.
 const links = [
-  { id: "work", label: "Work" },
-  { id: "research", label: "Research" },
-  { id: "experience", label: "Experience" },
-  { id: "contact", label: "Contact" },
+  { id: "ai", href: "/ai/", label: "AI" },
+  { id: "operations", href: "/operations/", label: "Operations" },
+  { id: "teaching", href: "/teaching/", label: "Teaching" },
+  { id: "research", href: "/research/", label: "Research" },
+  { id: "experience", href: "/experience/", label: "Experience" },
+  { id: "outside", href: "/outside/", label: "Outside the lab" },
 ];
 
 const glide = { type: "spring", stiffness: 420, damping: 34, mass: 0.7 } as const;
@@ -30,11 +35,12 @@ const corner = "absolute h-[7px] w-[7px] border-current";
 export function Nav() {
   const router = useRouter();
   const pathname = usePathname();
-  const onResearchPage = pathname.startsWith("/research");
   const onHome = pathname === "/";
   const [scrollActive, setActive] = useState<string | null>(null);
-  // "home" = the name in the top bar
-  const active = onResearchPage ? "research" : pathname.startsWith("/work") ? "work" : onHome ? (scrollActive ?? "home") : null;
+  const [menuOpen, setMenuOpen] = useState(false);
+  // "home" = the name in the top bar; on a page, its tab
+  const page = links.find((l) => pathname.startsWith(l.href.slice(0, -1)))?.id ?? null;
+  const active = onHome ? (scrollActive ?? "home") : page;
   const [hovered, setHovered] = useState<string | null>(null);
   const reduce = useReducedMotion();
   const { scrollYProgress } = useScroll();
@@ -44,9 +50,8 @@ export function Nav() {
   // scroll-spy until it settles so the frame goes straight to the clicked tab.
   const lockUntil = useRef(0);
 
-  // Scroll-spy: the current section is the last one whose top has passed 45%
-  // of the screen; above Work it is the name ("home"). At the very bottom of
-  // the page Contact wins, since it can be too short to reach the 45% line.
+  // Scroll-spy on the home page: the name ("home") until the contact block
+  // passes 45% of the screen (or the page bottom), then Contact.
   useEffect(() => {
     if (!onHome) return;
     let raf = 0;
@@ -55,10 +60,8 @@ export function Nav() {
       if (Date.now() < lockUntil.current) return;
       const line = window.innerHeight * 0.45;
       let id = "home";
-      for (const l of links) {
-        const el = document.getElementById(l.id);
-        if (el && el.getBoundingClientRect().top <= line) id = l.id;
-      }
+      const el = document.getElementById("contact");
+      if (el && el.getBoundingClientRect().top <= line) id = "contact";
       const doc = document.documentElement;
       if (window.scrollY + window.innerHeight >= doc.scrollHeight - 4) id = "contact";
       setActive(id);
@@ -85,7 +88,8 @@ export function Nav() {
     const measure = () => {
       const host = bar.current;
       const el = lit ? host?.querySelector<HTMLElement>(`[data-tab="${lit}"]`) : null;
-      if (!host || !el) return setBox((b) => ({ ...b, show: false }));
+      // a tab folded into the phone menu has no box: hide the frame
+      if (!host || !el || el.getBoundingClientRect().width === 0) return setBox((b) => ({ ...b, show: false }));
       const z = zoomScale(host);
       const r = el.getBoundingClientRect();
       const x = (r.left - host.getBoundingClientRect().left) / z;
@@ -159,31 +163,107 @@ export function Nav() {
         </a>
 
         <nav aria-label="Primary" onMouseLeave={() => setHovered(null)}>
-          <ul className="-mr-2.5 flex items-center sm:-mr-4">
+          <ul className="-mr-2.5 flex items-center sm:-mr-1">
             {links.map((l) => (
-              <li key={l.id}>
+              <li key={l.id} className="max-xl:hidden">
                 <a
                   data-tab={l.id}
-                  href={onHome ? `#${l.id}` : `/#${l.id}`}
+                  href={l.href}
                   onMouseEnter={() => setHovered(l.id)}
                   onFocus={() => setHovered(l.id)}
                   onBlur={() => setHovered(null)}
-                  onClick={() => {
-                    lockUntil.current = Date.now() + 900;
-                    setActive(l.id);
-                  }}
-                  aria-current={active === l.id ? "true" : undefined}
-                  className={`relative block px-2.5 py-2.5 text-[13px] transition-colors duration-300 sm:px-4 sm:text-[14px] ${
-                    active === l.id ? "text-ink" : lit === l.id ? "text-ink" : "text-ink-3 hover:text-ink"
+                  aria-current={active === l.id ? "page" : undefined}
+                  className={`relative block px-3.5 py-2.5 text-[14px] transition-colors duration-300 ${
+                    active === l.id || lit === l.id ? "text-ink" : "text-ink-3 hover:text-ink"
                   }`}
                 >
                   {l.label}
                 </a>
               </li>
             ))}
+            <li className="ml-4 mr-3 max-sm:hidden">
+              <ThemeSwitch />
+            </li>
+            {site.links.resume && (
+              <li className="ml-1.5 max-sm:hidden">
+                {/* opens in the in-page PDF viewer (it has an Open PDF button) */}
+                <a
+                  href={site.links.resume}
+                  data-pdf-title="Diego Caputo, Résumé"
+                  className="flex items-center gap-1.5 border border-line px-3 py-[7px] text-[14px] text-ink transition-colors hover:border-ink-3"
+                >
+                  <FileText size={15} className="text-accent" aria-hidden />
+                  Résumé
+                </a>
+              </li>
+            )}
+            <li className="ml-1.5">
+              <a
+                data-tab="contact"
+                href={onHome ? "#contact" : "/#contact"}
+                onMouseEnter={() => setHovered("contact")}
+                onFocus={() => setHovered("contact")}
+                onBlur={() => setHovered(null)}
+                onClick={() => {
+                  lockUntil.current = Date.now() + 900;
+                  setActive("contact");
+                  setMenuOpen(false);
+                }}
+                className="relative block border border-line px-3.5 py-[7px] text-[14px] text-ink transition-colors hover:border-ink-3"
+              >
+                Contact
+              </a>
+            </li>
+            {/* phones and tablets: the tabs fold into a menu */}
+            <li className="ml-2 xl:hidden">
+              <button
+                type="button"
+                aria-expanded={menuOpen}
+                aria-controls="nav-menu"
+                onClick={() => setMenuOpen((o) => !o)}
+                className="block border border-line px-3 py-[7px] font-mono text-[12px] uppercase tracking-[0.06em] text-ink-2"
+              >
+                {menuOpen ? "Close" : "Menu"}
+              </button>
+            </li>
           </ul>
         </nav>
       </div>
+      {menuOpen && (
+        <div id="nav-menu" className="nav-bar border-t border-line xl:hidden">
+          <ul className="mx-auto max-w-page px-5 py-2 md:px-8">
+            {links.map((l, i) => (
+              <li key={l.id} className="border-b border-line last:border-b-0">
+                <a
+                  href={l.href}
+                  aria-current={active === l.id ? "page" : undefined}
+                  onClick={() => setMenuOpen(false)}
+                  className={`flex items-baseline gap-3 py-3.5 text-[17px] ${active === l.id ? "text-ink" : "text-ink-2"}`}
+                >
+                  <span className="font-mono text-[11px] text-accent">0{i + 1}</span>
+                  {l.label}
+                </a>
+              </li>
+            ))}
+            {site.links.resume && (
+              <li className="sm:hidden">
+                <a
+                  href={site.links.resume}
+                  data-pdf-title="Diego Caputo, Résumé"
+                  onClick={() => setMenuOpen(false)}
+                  className="flex items-center gap-3 py-3.5 text-[17px] text-ink-2"
+                >
+                  <FileText size={16} className="text-accent" aria-hidden />
+                  Résumé
+                </a>
+              </li>
+            )}
+            <li className="py-4 sm:hidden">
+              <ThemeSwitch className="text-[13px]" />
+            </li>
+          </ul>
+        </div>
+      )}
       {/* scroll gauge */}
       <motion.span
         aria-hidden

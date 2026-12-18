@@ -98,6 +98,10 @@ const csp = [
 // the resize event makes the guide dot re-measure.
 const introScript = `(function(){try{var r=document.documentElement;if(location.pathname!=="/"||location.hash||matchMedia("(prefers-reduced-motion: reduce)").matches||sessionStorage.getItem("intro:seen"))return;sessionStorage.setItem("intro:seen","1");r.classList.add("intro");var ev=["pointerdown","wheel","keydown","touchstart"];var off=function(){ev.forEach(function(e){removeEventListener(e,done,true)})};var over=function(){if(r.classList.contains("intro-over"))return;r.classList.add("intro-over");dispatchEvent(new Event("resize"))};var done=function(){r.classList.add("intro-done");off();setTimeout(over,60)};ev.forEach(function(e){addEventListener(e,done,{capture:true,passive:true})});addEventListener("load",function(){var t=document.getElementById("top");if(!t||!t.getAnimations){setTimeout(over,4000);return}var a=t.getAnimations({subtree:true}).filter(function(x){return x.effect&&x.effect.getTiming().iterations!==Infinity});Promise.all(a.map(function(x){return x.finished.catch(function(){})})).then(function(){off();over()});setTimeout(over,8000)});}catch(e){}})();`;
 
+// Theme before paint: the saved choice, else the system setting (and follow the
+// system while nothing is saved). No flash of the wrong theme.
+const themeScript = `(function(){var r=document.documentElement,q=matchMedia("(prefers-color-scheme: dark)");function a(){var t=null;try{t=localStorage.getItem("theme")}catch(e){}r.dataset.theme=t==="light"||t==="dark"?t:q.matches?"dark":"light"}a();q.addEventListener("change",a);})();`;
+
 const unitZoomScript = `(function(){var r=document.documentElement;function m(){var z=parseFloat(getComputedStyle(r).zoom)||1;var d=document.createElement("div");d.style.cssText="position:absolute;top:0;left:0;width:100vw;height:0;visibility:hidden;pointer-events:none";r.appendChild(d);var w=d.offsetWidth;r.removeChild(d);var u=z>1&&w>0?w/(innerWidth/z):1;u=Math.abs(u-1)<0.02?1:u;r.style.setProperty("--uz",String(u));}m();addEventListener("resize",m);})();`;
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -108,6 +112,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <head>
         {process.env.NODE_ENV === "production" && <meta httpEquiv="Content-Security-Policy" content={csp} />}
         {/* large-monitor zoom: measure whether this browser scales vw by the page zoom (see globals.css) */}
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <script dangerouslySetInnerHTML={{ __html: unitZoomScript }} />
         <script dangerouslySetInnerHTML={{ __html: introScript }} />
       </head>

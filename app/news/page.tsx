@@ -33,7 +33,7 @@ export default function NewsPage() {
       <Nav />
       <main id="main" tabIndex={-1} className="relative isolate pt-12 outline-none md:pt-16">
         <div className="mx-auto max-w-page px-5 pt-16 md:px-8">
-          <Link href="/#leadership" className="inline-flex items-center gap-1.5 text-sm text-ink-3 transition-colors hover:text-ink">
+          <Link href="/" className="inline-flex items-center gap-1.5 text-sm text-ink-3 transition-colors hover:text-ink">
             <ArrowLeft size={14} />
             Home
           </Link>
@@ -46,7 +46,7 @@ export default function NewsPage() {
             </div>
           </Reveal>
         </section>
-        <BackHome fallback="/#leadership" />
+        <BackHome fallback="/" />
       </main>
       <Footer />
     </>

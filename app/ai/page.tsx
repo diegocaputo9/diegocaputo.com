@@ -1,0 +1,53 @@
+import { ArrowLeft } from "@phosphor-icons/react/dist/ssr";
+import type { Metadata } from "next";
+import { Backdrop } from "@/components/Backdrop";
+import { BackHome } from "@/components/BackHome";
+import { Footer } from "@/components/Footer";
+import { HomeLink } from "@/components/HomeLink";
+import { Nav } from "@/components/Nav";
+import { LegoInspector, TrackHeader } from "@/components/Tracks";
+import { Work } from "@/components/Work";
+import { site } from "@/content/site";
+
+const description =
+  "AI and software Diego Caputo builds for industrial engineering: Lego Inspector vision inspection, digital Heijunka and Kanban, ChapterCore and the Tiger Motors platform.";
+
+export const metadata: Metadata = {
+  title: `AI & Software for Industrial Engineering, ${site.name}`,
+  description,
+  alternates: { canonical: "/ai/" },
+  openGraph: {
+    title: `AI & Software for Industrial Engineering, ${site.name}`,
+    description,
+    url: `${site.url}/ai/`,
+    type: "website",
+    images: [{ url: "/og-card.png", width: 1200, height: 630 }],
+  },
+};
+
+export default function AiPage() {
+  return (
+    <>
+      <Backdrop />
+      <Nav />
+      <main id="main" tabIndex={-1} className="relative isolate pt-12 outline-none md:pt-16">
+        <div className="mx-auto max-w-page px-5 pt-16 md:px-8">
+          <HomeLink fallback="/" className="inline-flex items-center gap-1.5 text-sm text-ink-3 transition-colors hover:text-ink">
+            <ArrowLeft size={14} />
+            Home
+          </HomeLink>
+        </div>
+        <TrackHeader track="ai" />
+        <LegoInspector />
+        <div className="mx-auto max-w-page px-5 pt-16 md:px-8 md:pt-20">
+          <p className="font-mono text-[12px] uppercase tracking-[0.08em] text-ink-3">
+            <span className="text-accent">02</span> / More AI and software projects
+          </p>
+        </div>
+        <Work track="ai" />
+        <BackHome fallback="/" />
+      </main>
+      <Footer />
+    </>
+  );
+}

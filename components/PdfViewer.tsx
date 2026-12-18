@@ -303,10 +303,10 @@ export function PdfViewer() {
                 target="_blank"
                 rel="noreferrer"
                 data-pdf-native
-                aria-label="Open in a new tab"
-                className={btn}
+                className="ml-1 inline-flex h-10 shrink-0 items-center gap-1.5 rounded-ctl border border-white/25 px-3 text-[14px] font-medium text-white/90 transition-[color,background-color,scale] hover:bg-white/15 hover:text-white active:scale-[0.97]"
               >
-                <ArrowSquareOut size={18} />
+                <ArrowSquareOut size={17} />
+                Open PDF
               </a>
             </div>
           </div>

@@ -155,6 +155,75 @@ export const industries = [
   { name: "Engineering education", value: "20+", unit: "organizations", text: "trained with the Tiger Motors platform I built, including Honda, GE Aerospace and Brose.", href: "/work/tiger-motors/" },
 ];
 
+// The two tracks shown as "doors" on the home page and as page headers.
+export const tracks = {
+  ai: {
+    label: "AI",
+    word: "AI",
+    title: "AI & software for industrial engineering",
+    intro:
+      "Tools I build to see systems faster: vision inspection for assembly, digital Heijunka and Kanban, learning platforms and the assistant on this site.",
+    numbers: [
+      { value: "29/29", unit: "defects caught", label: "in Lego Inspector's simulated tests, 0 false alarms", href: "#lego-inspector" },
+      { value: "1st", unit: "place", label: "INCOSE Systems Showdown 2026 with ChapterCore", href: "https://eng.auburn.edu/news/2026/04/ise-grad-student-wins-systems-showdown-competition" },
+      { value: "112", unit: "learners", label: "accounts on the Tiger Motors platform I built", href: "/work/tiger-motors/" },
+    ],
+  },
+  ops: {
+    label: "Operations",
+    word: "OPS",
+    title: "Operations, Lean and Six Sigma",
+    intro:
+      "I study the process on the floor, measure it, choose the model that fits and train the people who run it: Six Sigma projects, process diagnostics and lab operations.",
+    numbers: [
+      { value: "+65%", unit: "defect detection", label: "BSH Bosch vacuum line, Six Sigma DMAIC", href: "/teaching/#international-lean-six-sigma-green-belt-programs" },
+      { value: "+14%", unit: "production flow", label: "bottleneck relieved at IE Industrial Electric", href: "/experience/#production-supervisor" },
+      { value: "12+→1", unit: "systems", label: "replaced by one operational system at Claro", href: "/experience/#engineer-iii-processes" },
+    ],
+  },
+  teach: {
+    label: "Teaching",
+    word: "TEACH",
+    title: "Teaching Lean, on the floor and abroad",
+    intro:
+      "Hands-on Lean labs every semester, Lean Six Sigma Green Belt programs in three countries, industry training for Honda and senior design teams I advise.",
+    numbers: [
+      { value: "60-80", unit: "engineers", label: "trained in hands-on Lean labs every semester", href: "/experience/#graduate-teaching-assistant-lean-systems" },
+      { value: "55+", unit: "trained", label: "Honda engineers and managers in the Tiger Motors lab", href: "https://eng.auburn.edu/news/2025/05/honda-returns-to-auburn-for-lean-manufacturing-training.html" },
+      { value: "3", unit: "countries", label: "Green Belt programs: USA, Germany, Spain", href: "#international-lean-six-sigma-green-belt-programs" },
+    ],
+  },
+};
+
+// Lego Inspector: automated optical inspection (AOI) prototype for the Lego
+// lab, Dec 2026. Only measured figures: the simulated defect test in its
+// README (tests/limits_test.py) and the real inspection log (12 inspections
+// of kit 30709, 138-231 ms each). No real-photo accuracy has been labeled yet.
+export const legoInspector = {
+  title: "Lego Inspector",
+  kind: "Vision inspection prototype",
+  year: "Dec 2026",
+  summary:
+    "Open-source automated optical inspection for manual assembly, built to deploy in any industry. An iPhone camera and OpenCV check every step of a build: is each part there, in the right place, turned the right way and the right color? I teach it a step with one golden photo, and it explains what went wrong instead of just saying fail.",
+  numbers: [
+    { value: "29/29", unit: "defects caught", label: "missing, shifted one stud, wrong color and turned parts, in simulated tests" },
+    { value: "0", unit: "false alarms", label: "on good builds in the same tests" },
+    { value: "<0.25", unit: "s / check", label: "per inspection on real photos (12 runs, 138-231 ms)" },
+    { value: "5", unit: "failure types", label: "diagnosed: missing, moved, turned, wrong color, wrong part" },
+  ],
+  points: [
+    "Deployable in any industry: teach any product with a start photo and a golden photo; nothing in the code is tied to one set",
+    "Open source: the code is being published on GitHub",
+    "Hands-free mode: checks the build once it sits still, then shows PASS or FAIL with a sound",
+    "Every inspection logged to CSV with pieces right and what was wrong, ready for yield and Pareto charts",
+    "Good/bad labels saved with every photo to train a machine learning model later",
+    "Runs on a Mac with an iPhone camera and a printed mat: no cloud, no account, no cost",
+  ],
+  limits: "Can't see a part raised by one plate from above; a second, angled camera is planned. Real-photo accuracy is being labeled now.",
+  stack: ["Python", "OpenCV", "Flask", "Swift", "SQLite", "iPhone Continuity Camera"],
+  next: "Goes into the Lego lab in 2027.",
+};
+
 // Real figures from resume, CV and notes.
 export const stats = [
   { value: "10+", unit: "years", label: "across engineering, data and instruction" },
@@ -251,6 +320,7 @@ export type Project = {
   short?: string; // phone wording on the home page
   size: "lg" | "md";
   visual: "plant" | "germany" | "ai" | "asrs" | "standard" | "app";
+  track: "ai" | "ops" | "teach"; // which page lists it: /ai, /operations or /teaching
   photo?: GalleryItem & { credit: string }; // fills the card's visual slot
   collage?: GalleryItem[]; // up to four photos that take turns growing to fill the visual slot
   photoMore?: GalleryItem[]; // further photos: the slot crossfades through them (same 3:2 shape)
@@ -277,6 +347,7 @@ export type Project = {
 export const projects: Project[] = [
   {
     title: "International Lean Six Sigma Green Belt programs",
+    track: "teach",
     kind: "Program Director",
     year: "Ongoing",
     summary:
@@ -355,6 +426,7 @@ export const projects: Project[] = [
   },
   {
     title: "Sawmill process diagnostics",
+    track: "ops",
     kind: "AURPI research",
     year: "Ongoing",
     summary:
@@ -400,6 +472,7 @@ export const projects: Project[] = [
   },
   {
     title: "AI-assisted engineering tools",
+    track: "ai",
     kind: "Software",
     year: "Ongoing",
     summary:
@@ -416,6 +489,7 @@ export const projects: Project[] = [
   },
   {
     title: "Senior design advising",
+    track: "teach",
     kind: "Capstone projects",
     year: "Spring 2026",
     summary:
@@ -467,6 +541,7 @@ export const projects: Project[] = [
   },
   {
     title: "Lab standard work system",
+    track: "ops",
     kind: "Lean lab operations",
     year: "Ongoing",
     summary:
@@ -477,6 +552,7 @@ export const projects: Project[] = [
   {
     // shares the Lab standard work grid cell (stack), so the section keeps its length
     title: "SimCar Lab partnership, THWS Germany",
+    track: "teach",
     kind: "International lab advising",
     year: "Summer 2025",
     summary:
@@ -570,6 +646,7 @@ export const projects: Project[] = [
   },
   {
     title: "ChapterCore",
+    track: "ai",
     kind: "INCOSE Systems Showdown winner",
     year: "2026",
     summary:

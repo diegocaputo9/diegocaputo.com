@@ -1,3 +1,4 @@
+import { darkQuery } from "../theme";
 // Interactive 3D terrain tile for the "Outside the lab" section.
 // Placeholder: a procedurally generated mountain that stands in for a real
 // photogrammetry survey until Diego has one to publish. Loaded on demand.
@@ -510,7 +511,7 @@ export function createTerrain(canvas: HTMLCanvasElement, opts: Opts): TerrainHan
 
   // --- theme
   let theme: Theme = LIGHT;
-  const media = window.matchMedia("(prefers-color-scheme: dark)");
+  const media = darkQuery();
   function applyTheme() {
     theme = media.matches ? DARK : LIGHT;
     uniforms.uLow.value.set(theme.low);

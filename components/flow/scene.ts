@@ -1,3 +1,4 @@
+import { darkQuery } from "../theme";
 // Interactive 3D lean lesson for the Teaching & speaking section: two identical
 // lines (three stations, one minute per part) make the same ten parts. The back
 // line moves one part at a time; the front line moves them in batches. Loaded
@@ -262,7 +263,7 @@ export function createFlow(canvas: HTMLCanvasElement, opts: Opts): FlowHandle {
   // --- theme
   const cRaw = new Color();
   const cAccent = new Color();
-  const media = window.matchMedia("(prefers-color-scheme: dark)");
+  const media = darkQuery();
   function applyTheme() {
     const t = media.matches ? DARK : LIGHT;
     bodyMat.color.set(t.body);

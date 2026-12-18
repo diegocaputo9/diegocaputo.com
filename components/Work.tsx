@@ -44,9 +44,10 @@ const texture: Record<Project["visual"], string> = {
 };
 
 // Projects marked stack share the grid cell of the project before them.
-function cells() {
+function cells(track?: Project["track"]) {
   const out: Project[][] = [];
   for (const p of projects) {
+    if (track && p.track !== track) continue;
     if (p.stack && out.length) out[out.length - 1].push(p);
     else out.push([p]);
   }
@@ -195,11 +196,12 @@ function Card({ p, dot, phoneKeep, compact }: { p: Project; dot: boolean; phoneK
 
 // phoneKeep: on phones show only these projects (by title) and link to /work/ for the rest.
 // phoneOrder: on phones these titles come first, in this order.
-export function Work({ phoneKeep, phoneOrder }: { phoneKeep?: string[]; phoneOrder?: string[] }) {
+// track: only the projects of one page (/ai or /operations).
+export function Work({ phoneKeep, phoneOrder, track }: { phoneKeep?: string[]; phoneOrder?: string[]; track?: Project["track"] }) {
   return (
     <section className="mx-auto max-w-page px-5 pb-4 pt-5 md:px-8 md:pb-6">
       <ul className="grid grid-cols-1 gap-5 md:grid-cols-12">
-        {cells().map((cell, i) => {
+        {cells(track).map((cell, i) => {
           const titles = cell.map((p) => p.title);
           const order = phoneOrder ? Math.min(...titles.map((t) => (phoneOrder.includes(t) ? phoneOrder.indexOf(t) : 9))) : -1;
           const shared = cell.length > 1;
