@@ -1,4 +1,4 @@
-import { ArrowLeft, ArrowUpRight, FileText, Presentation } from "@phosphor-icons/react/dist/ssr";
+import { ArrowLeft, ArrowRight, ArrowUpRight, FileText, Presentation } from "@phosphor-icons/react/dist/ssr";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Backdrop } from "@/components/Backdrop";
@@ -102,9 +102,16 @@ export default function ResearchPage() {
                     <span className="font-mono text-[12px] text-ink-3">{p.year}</span>
                   </div>
                   <h2 className="mt-5 max-w-[40ch] text-2xl font-semibold leading-snug tracking-tight text-ink md:text-[28px]">
-                    {p.title}
+                    <Link href={p.page} className="transition-colors hover:text-accent">
+                      {p.title}
+                    </Link>
                   </h2>
                   <p className="mt-3 text-[14px] text-ink-3">{p.authors}</p>
+                  {/* the paper's full page: methods, numbers, figures */}
+                  <Link href={p.page} className="btn btn-sm btn-frame mt-6 inline-flex">
+                    {p.slug === "ci-opex" ? "Explore the paper and its framework" : "Explore the full paper"}
+                    <ArrowRight size={14} />
+                  </Link>
 
                   <div className="mt-8 grid gap-10 border-t border-line pt-8 lg:grid-cols-[1fr_220px]">
                     {/* Structured description: Purpose / Design / Findings / Implications */}

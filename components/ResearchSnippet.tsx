@@ -37,7 +37,7 @@ export function ResearchSnippet() {
               </div>
               <div>
                 <h3 className="text-xl font-semibold tracking-tight text-ink transition-colors group-hover:text-accent">
-                  <Link href={`/research/#${p.slug}`} className="after:absolute after:inset-0 after:content-['']">
+                  <Link href={p.page} className="after:absolute after:inset-0 after:content-['']">
                     {p.short}
                   </Link>
                 </h3>

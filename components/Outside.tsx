@@ -23,9 +23,11 @@ function Tags({ items }: { items: string[] }) {
   );
 }
 
-// Personal section: drone photogrammetry, thermal inspection and Auburn Flyers cycling.
+// Personal section: drone photogrammetry, thermal inspection, Auburn Flyers cycling,
+// Gaussian splatting and 3D printing.
 export function Outside() {
   const p = outside.photogrammetry;
+  const sp = outside.splat;
   const t = outside.thermal;
   const b = outside.brand;
   const c = outside.cycling;
@@ -166,6 +168,39 @@ export function Outside() {
             />
           </div>
           <p className="mt-3 text-[13px] text-ink-3">Open any photo to see the full set.</p>
+        </Reveal>
+      </div>
+
+      {/* Gaussian splatting: text beside the rebuilt room, the pipeline as steps */}
+      <div className="mt-14 grid items-center gap-10 md:mt-20 lg:grid-cols-[0.8fr_1.2fr] lg:gap-14">
+        <Reveal>
+          <h3 className="text-2xl font-semibold tracking-tight text-ink">{sp.title}</h3>
+          <p className="mt-3 text-[15px] leading-relaxed text-ink-2"><PhoneText short={sp.short}>{sp.text}</PhoneText></p>
+          <ol className="mt-6 space-y-2 max-md:hidden">
+            {sp.steps.map((st, i) => (
+              <li key={st} className="flex gap-3 text-[14px] text-ink-2">
+                <span className="font-mono text-[12px] leading-[1.7] text-accent">{i + 1}</span>
+                {st}
+              </li>
+            ))}
+          </ol>
+          <Tags items={sp.tags} />
+        </Reveal>
+        <Reveal delay={0.08}>
+          <figure>
+            {/* eslint-disable-next-line @next/next/no-img-element -- static export, pre-sized */}
+            <img
+              src={sp.photo.src}
+              srcSet={sp.photo.srcSet}
+              sizes="(min-width: 1024px) 55vw, 100vw"
+              width={sp.photo.width}
+              height={sp.photo.height}
+              alt={sp.photo.alt}
+              loading="lazy"
+              className="block h-auto w-full rounded-2xl border border-line"
+            />
+            <figcaption className="mt-3 text-[13px] text-ink-3">{sp.photo.caption}</figcaption>
+          </figure>
         </Reveal>
       </div>
 

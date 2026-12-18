@@ -7,7 +7,7 @@ import { Footer } from "@/components/Footer";
 import { Nav } from "@/components/Nav";
 import { SectionIndex } from "./SectionIndex";
 
-// Shared shell of the /ai project pages: a pinned column (title, the result,
+// Shared shell of the /ai project pages and /research paper pages: a pinned column (title, the result,
 // facts, section list) beside a scrolling column of numbered sections.
 
 export type CaseHeader = {
@@ -20,17 +20,27 @@ export type CaseHeader = {
   tags: string[];
 };
 
-export function CaseShell({ cs, sections, children }: { cs: CaseHeader; sections: { id: string; label: string }[]; children: ReactNode }) {
+export function CaseShell({
+  cs,
+  sections,
+  children,
+  back = { href: "/ai/", label: "AI" },
+}: {
+  cs: CaseHeader;
+  sections: { id: string; label: string }[];
+  children: ReactNode;
+  back?: { href: string; label: string };
+}) {
   return (
     <>
       <Backdrop />
       <Nav />
       <main id="main" tabIndex={-1} className="relative isolate pt-12 outline-none md:pt-16">
         <div className="mx-auto max-w-page px-5 pt-16 md:px-8">
-          {/* always back to the AI page (not home) */}
-          <Link href="/ai/" className="inline-flex items-center gap-1.5 text-sm text-ink-3 transition-colors hover:text-ink">
+          {/* always back to the section page (AI or Research), not home */}
+          <Link href={back.href} className="inline-flex items-center gap-1.5 text-sm text-ink-3 transition-colors hover:text-ink">
             <ArrowLeft size={14} />
-            AI
+            {back.label}
           </Link>
         </div>
 
@@ -67,7 +77,7 @@ export function CaseShell({ cs, sections, children }: { cs: CaseHeader; sections
 
           <article className="mt-12 space-y-14 lg:col-span-7 lg:mt-0">{children}</article>
         </div>
-        <BackHome fallback="/ai/" />
+        <BackHome fallback={back.href} />
       </main>
       <Footer />
     </>

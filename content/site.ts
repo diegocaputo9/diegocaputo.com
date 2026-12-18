@@ -750,27 +750,6 @@ export const projects: Project[] = [
       },
     ],
   },
-  {
-    title: "3D capture to digital twin: Gaussian splatting and Blender",
-    track: "ai",
-    kind: "3D reconstruction · Open source",
-    year: "2026",
-    summary:
-      "Turning a real place into a 3D scene I can measure, edit and render. Overlapping photos (or frames from a video) go through structure from motion (COLMAP or RealityScan), which solves where every camera stood and a sparse point cloud. I compiled the open-source LichtFeld Studio from its source code for my Apple Silicon Mac and train 3D Gaussian splats with it: the 251-photo Tanks and Temples truck trained in 173 s to 300,000 splats. I clean the floaters, export PLY and bring it into Blender to add people and objects and render. iPhone LiDAR room scans give measured walls and openings for editable models.",
-    short: "Photos and video to camera poses (COLMAP), Gaussian splats trained in open-source LichtFeld Studio, then cleaned and rendered in Blender.",
-    size: "md",
-    visual: "ai",
-    photo: {
-      thumb: "/work/splat-truck-800.webp",
-      thumbSet: "/work/splat-truck-800.webp 800w, /work/splat-truck-1600.webp 1600w",
-      src: "/work/splat-truck-1600.webp",
-      alt: "A Gaussian splat of a pickup truck on a street, trained from photos, with a 3D human worker figure added in Blender",
-      caption: "Gaussian splat of the Tanks and Temples truck (251 photos), rendered in Blender with a worker added for scale",
-      credit: "Gaussian splat trained in LichtFeld Studio, rendered in Blender (Tanks and Temples dataset)",
-      width: 1600,
-      height: 900,
-    },
-  },
 ];
 
 export type Role = {
@@ -1372,6 +1351,22 @@ export const outside = {
     text: "Thermal imaging shows what the eye can't: leaks, failed insulation, trapped moisture and energy losses across roofs, buildings and plant equipment. One flight becomes a ranked list of fixes.",
     short: "Thermal flights find leaks, failed insulation and energy losses. One flight becomes a ranked list of fixes.",
     tags: ["Leak detection", "Heat loss", "Energy efficiency", "Building envelope"],
+  },
+  // Gaussian splatting: personal practice, toward a digital twin of the Lego lab
+  splat: {
+    title: "Rebuilding real rooms in 3D",
+    text: "A side project heading toward a digital twin of the Tiger Motors Lego lab. Overlapping photos, or frames from a video, go through structure from motion (COLMAP or RealityScan), which works out where every camera stood. I compiled the open-source LichtFeld Studio from its source code for my Apple Silicon Mac and train 3D Gaussian splats with it, so far on public datasets: the room here comes from 225 photos, and a 251-photo truck trained in under 3 minutes into 300,000 splats. Then I clean the floaters, export the model and bring it into Blender to add people and objects and render. The Lego lab is next, once I have enough overlapping photos of it.",
+    short: "Photos in, a 3D room out: camera poses from COLMAP, Gaussian splats trained in open-source LichtFeld Studio, cleaned and rendered in Blender. The Lego lab is next.",
+    steps: ["Capture overlapping photos or video", "Solve camera poses (COLMAP)", "Train splats (LichtFeld Studio)", "Clean floaters", "Render in Blender"],
+    tags: ["Gaussian splatting", "COLMAP", "LichtFeld Studio", "Blender", "Open source"],
+    photo: {
+      src: "/work/splat-room-1600.webp",
+      srcSet: "/work/splat-room-800.webp 800w, /work/splat-room-1600.webp 1600w",
+      alt: "A playroom reconstructed as a 3D Gaussian splat from photos: a rainbow rug, alphabet floor mats, a red beanbag and a small table with toys",
+      caption: "A room rebuilt from 225 photos, seen from a new angle (Deep Blending playroom dataset)",
+      width: 1600,
+      height: 900,
+    },
   },
   // 3D printing: the animated printer (components/printer) plus one real
   // project told in steps (a step without a photo shows as a drawn tile).

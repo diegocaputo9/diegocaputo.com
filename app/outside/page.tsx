@@ -9,7 +9,7 @@ import { Outside } from "@/components/Outside";
 import { site } from "@/content/site";
 
 const description =
-  "Outside the lab: Diego Caputo's drone photogrammetry, thermal inspection, 3D printing and cycling with the Auburn Flyers.";
+  "Outside the lab: Diego Caputo's drone photogrammetry, thermal inspection, Gaussian splat 3D capture, 3D printing and cycling with the Auburn Flyers.";
 
 export const metadata: Metadata = {
   title: `Outside the Lab, ${site.name}`,

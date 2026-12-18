@@ -17,6 +17,7 @@ export type Paper = {
   sections: { label: string; text: string }[];
   keywords: string[];
   link?: { label: string; href: string };
+  page: string; // the paper's full page on this site
 };
 
 export const researchIntro = {
@@ -31,6 +32,7 @@ export const researchIntro = {
 export const papers: Paper[] = [
   {
     slug: "ci-opex",
+    page: "/research/opex-framework/",
     title:
       "Building Blocks for a Continuous Improvement-Driven Operational Excellence Program: A Synthesis of Systematic Literature and Industry Expert Roundtable Insights",
     short: "Building blocks for a CI-driven OpEx program",
@@ -63,6 +65,7 @@ export const papers: Paper[] = [
   },
   {
     slug: "lean-training-review",
+    page: "/research/lean-training-review/",
     title:
       "Using Lean Thinking to Evaluate How Lean Manufacturing Is Taught: A Systematic Review and Waste-Based Taxonomy of Training Delivery Methods",
     short: "Using Lean thinking to evaluate how Lean is taught",
@@ -95,6 +98,7 @@ export const papers: Paper[] = [
   },
   {
     slug: "tiger-motors-platform",
+    page: "/research/tiger-motors-platform/",
     title:
       "Extending Experiential Lean Manufacturing Education Beyond the Laboratory: An Immersive Digital Platform for the Electronics Manufacturing Workforce",
     short: "An immersive digital platform for Lean education",
