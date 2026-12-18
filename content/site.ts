@@ -126,24 +126,28 @@ export const approach = {
   steps: [
     {
       title: "Observe",
+      short: "Walk the floor, map the flow, find where time goes.",
       text: "Start on the floor: walk the process with the people who run it, map the flow and find where time goes.",
       tools: ["Gemba walks", "Value stream maps", "Process flow"],
       proof: { value: "50", unit: "operators", label: "led on a plant floor, checking in with each one at the gemba", href: "/experience/#production-supervisor" },
     },
     {
       title: "Measure",
+      short: "Numbers people trust, where decisions get made.",
       text: "Turn the process into numbers people trust, then put them where decisions get made.",
       tools: ["OEE", "Power BI", "ETL pipelines"],
       proof: { value: "80-86%", unit: "quiz scores", label: "measured across 148 students, up from 50-56% (p < .001)", href: "/research/#tiger-motors-platform" },
     },
     {
       title: "Choose the model",
+      short: "Lean, Six Sigma, constraints or AI: whatever fits.",
       text: "Pick the method the problem needs: Lean, Six Sigma, theory of constraints, or AI where it helps.",
       tools: ["Lean", "DMAIC", "Theory of constraints", "Heijunka & Kanban", "AI"],
       proof: { value: "5", unit: "phases", label: "culture-first CI framework built from 22 systematic reviews and plant leaders", href: "/research/opex-framework/" },
     },
     {
       title: "People first",
+      short: "Train, standardize together, come back to sustain.",
       text: "Train the people who run it, write the standard with them, and come back to sustain it.",
       tools: ["5S", "Standard work", "Training", "Sustain audits"],
       proof: { value: "60-80", unit: "engineers", label: "trained in hands-on Lean labs every semester", href: "/experience/#graduate-teaching-assistant-lean-systems" },

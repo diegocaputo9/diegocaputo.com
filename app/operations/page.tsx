@@ -39,7 +39,7 @@ export default function OperationsPage() {
           </HomeLink>
         </div>
         <TrackHeader track="ops" />
-        <Approach />
+        <Approach withIndustries />
         <div className="mx-auto max-w-page px-5 md:px-8">
           <p className="font-mono text-[12px] uppercase tracking-[0.08em] text-ink-3">
             <span className="text-accent">03</span> / Operations projects

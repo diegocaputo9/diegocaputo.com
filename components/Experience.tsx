@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import DE from "country-flag-icons/react/3x2/DE";
 import ES from "country-flag-icons/react/3x2/ES";
 import US from "country-flag-icons/react/3x2/US";
@@ -13,7 +14,7 @@ import { RoleDetails } from "./RoleDetails";
 const flags = { DE, ES, US };
 
 // phoneLimit: on phones show only the first N roles and link to /experience/ for the rest.
-export function Experience({ phoneLimit, title = "Experience", asH1 }: { phoneLimit?: number; title?: string; asH1?: boolean }) {
+export function Experience({ phoneLimit, title = "Experience", asH1, intro }: { phoneLimit?: number; title?: string; asH1?: boolean; intro?: ReactNode }) {
   return (
     <section
       id="experience"
@@ -29,6 +30,7 @@ export function Experience({ phoneLimit, title = "Experience", asH1 }: { phoneLi
           <h2 className="text-4xl font-semibold tracking-[-0.03em] text-ink md:text-5xl">{title}</h2>
         )}
       </Reveal>
+      {intro}
 
       {/* Timeline: a drafting line with "+" nodes, period on the left */}
       <ol className="relative mt-14 md:ml-[150px]">

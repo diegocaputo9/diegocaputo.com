@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Backdrop } from "@/components/Backdrop";
 import { Experience } from "@/components/Experience";
 import { BackHome } from "@/components/BackHome";
+import { IndustriesGrid } from "@/components/Approach";
 import { Footer } from "@/components/Footer";
 import { Leadership } from "@/components/Leadership";
 import { Nav } from "@/components/Nav";
@@ -38,7 +39,7 @@ export default function ExperiencePage() {
             Home
           </Link>
         </div>
-        <Experience asH1 title="Work history" />
+        <Experience asH1 title="Work history" intro={<IndustriesGrid className="mt-10 md:mt-12" />} />
         <Leadership />
         <BackHome fallback="/" />
       </main>
