@@ -96,6 +96,12 @@ const csp = [
 // The first tap, scroll or key press skips it. Runs before paint, so nothing flashes.
 // html.intro-over marks the end (every one-off animation in the hero has finished);
 // the resize event makes the guide dot re-measure.
+// After a new deploy, GitHub Pages no longer has the previous build's CSS/JS
+// files. A tab opened before the deploy can then ask for a file that is gone
+// and paint the next page unstyled. If a site stylesheet or script fails to
+// load, reload once so the page comes back with the current files.
+const staleAssetScript = `(()=>{addEventListener("error",e=>{const t=e.target;const u=t&&(t.href||t.src)||"";if(!/\\/_next\\/static\\//.test(u))return;if((t.tagName!=="LINK"||t.rel!=="stylesheet")&&t.tagName!=="SCRIPT")return;try{const k="dc-asset-reload",n=Date.now(),l=+sessionStorage.getItem(k)||0;if(n-l<30000)return;sessionStorage.setItem(k,n)}catch(_){}location.reload()},true)})();`;
+
 const introScript = `(function(){try{var r=document.documentElement;if(location.pathname!=="/"||location.hash||matchMedia("(prefers-reduced-motion: reduce)").matches||sessionStorage.getItem("intro:seen"))return;sessionStorage.setItem("intro:seen","1");r.classList.add("intro");var ev=["pointerdown","wheel","keydown","touchstart"];var off=function(){ev.forEach(function(e){removeEventListener(e,done,true)})};var over=function(){if(r.classList.contains("intro-over"))return;r.classList.add("intro-over");dispatchEvent(new Event("resize"))};var done=function(){r.classList.add("intro-done");off();setTimeout(over,60)};ev.forEach(function(e){addEventListener(e,done,{capture:true,passive:true})});addEventListener("load",function(){var t=document.getElementById("top");if(!t||!t.getAnimations){setTimeout(over,4000);return}var a=t.getAnimations({subtree:true}).filter(function(x){return x.effect&&x.effect.getTiming().iterations!==Infinity});Promise.all(a.map(function(x){return x.finished.catch(function(){})})).then(function(){off();over()});setTimeout(over,8000)});}catch(e){}})();`;
 
 // Theme before paint: the saved choice, else the system setting (and follow the
@@ -115,6 +121,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <script dangerouslySetInnerHTML={{ __html: unitZoomScript }} />
         <script dangerouslySetInnerHTML={{ __html: introScript }} />
+        <script dangerouslySetInnerHTML={{ __html: staleAssetScript }} />
       </head>
       <body className="min-h-[calc(100*var(--dvh))]">
         {children}

@@ -53,3 +53,4 @@ glass-lab/
 # chatbot worker
 chatbot/worker/node_modules/
 .wrangler/
+.static-keep/
