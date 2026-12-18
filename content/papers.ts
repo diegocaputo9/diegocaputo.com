@@ -113,6 +113,7 @@ export const platform = {
     { id: "flow", label: "How a learner moves through it" },
     { id: "fives", label: "Example: the 5S module" },
     { id: "framework", label: "A reusable framework" },
+    { id: "results", label: "Early classroom results" },
     { id: "next", label: "Status and next" },
   ],
   facility: [
@@ -147,8 +148,13 @@ export const platform = {
     ["Keep the fidelity that creates value", "Capture the real system where the skill is used instead of replacing it with a synthetic one."],
     ["Build in check and act", "Measures inside the training, a feedback channel, and a formal evaluation of learning."],
   ] as [string, string][],
+  results: [
+    "Across 148 students in 2025-26, quiz scores rose from 50-56% to 80-86% in the 5S and value stream mapping modules (p < .001).",
+    "Graduate students who used video access scored about the same on the final exam as those in the physical lab: 80.6% vs. 83.4%.",
+    "Teams from more than 20 organizations have trained with it, including Honda, GE Aerospace and Brose.",
+  ],
   next: [
-    "This paper is about the design and the reasoning behind it. It does not claim the platform teaches as well as the lab: that is being tested in a separate evaluation.",
+    "The paper itself is about the design and the reasoning behind it; a full evaluation of learning on the platform is a separate study.",
     "Recorded access to a real place is not the same as running its equipment, so the platform complements the physical lab: before and after lab sessions on campus, and a real Lean system to study for remote learners.",
     "Next: measure knowledge gains, compare remote and physical lab learning, study platform use and feedback, and add a lab activity for the Jidoka module.",
   ],

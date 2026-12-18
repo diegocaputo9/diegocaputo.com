@@ -65,7 +65,11 @@ export default function PlatformPaperPage() {
         <Steps items={p.framework} />
       </Section>
 
-      <Section id="next" n={7} title="Status and next">
+      <Section id="results" n={7} title="Early classroom results">
+        <Bullets items={p.results} />
+      </Section>
+
+      <Section id="next" n={8} title="Status and next">
         <Bullets items={p.next} />
       </Section>
     </CaseShell>
