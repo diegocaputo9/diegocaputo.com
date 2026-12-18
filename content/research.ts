@@ -290,3 +290,11 @@ export const opexFramework = {
     },
   ],
 };
+
+// Headline results for the home page research section (figures from the papers above).
+export const researchProof = [
+  { value: "80-86%", unit: "quiz scores", label: "up from 50-56% in the 5S and value stream mapping modules, 148 students (p < .001)" },
+  { value: "20+", unit: "organizations", label: "have trained with the Tiger Motors platform, including Honda, GE Aerospace and Brose" },
+  { value: "22", unit: "reviews", label: "systematic reviews on CI and OpEx compared with what plant leaders prioritize" },
+  { value: "104", unit: "studies", label: "of Lean training analyzed for the seven wastes, from 9,048 records" },
+];

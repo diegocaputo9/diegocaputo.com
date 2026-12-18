@@ -1,5 +1,6 @@
 import { HomeScroll } from "@/components/HomeScroll";
 import { About } from "@/components/About";
+import { Approach } from "@/components/Approach";
 import { Backdrop } from "@/components/Backdrop";
 import { Contact } from "@/components/Contact";
 import { Experience } from "@/components/Experience";
@@ -92,6 +93,7 @@ export default function Home() {
           <About />
           <Stats />
         </div>
+        <Approach />
         <Speaking />
         <Featured phoneCompact />
         <Work phoneKeep={["International Lean Six Sigma Green Belt programs", "ChapterCore"]} />

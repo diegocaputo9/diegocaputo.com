@@ -9,7 +9,7 @@ import {
   UsersThree,
 } from "@phosphor-icons/react/dist/ssr";
 import Link from "next/link";
-import { projects, type Project } from "@/content/site";
+import { anchorId, projects, type Project } from "@/content/site";
 import { Gallery } from "./Gallery";
 import { GlassCard } from "./GlassCard";
 import { PhoneText } from "./PhoneText";
@@ -63,6 +63,8 @@ function Card({ p, dot, phoneKeep, compact }: { p: Project; dot: boolean; phoneK
       bare={compact} // no h-full wrapper: the two cards in a shared cell split its height
       className={`group flex flex-col rounded-card p-3 ${compact ? "relative md:min-h-0 md:flex-1 md:flex-row md:gap-1" : "h-full"} ${compact && phoneKeep && !phoneKeep.includes(p.title) ? "max-md:hidden" : ""}`}
     >
+      {/* link target for other sections (e.g. the industries grid): /work/#<title> */}
+      <span id={anchorId(p.title)} aria-hidden className="pointer-events-none absolute left-0 top-0 h-0 w-0 scroll-mt-28" />
       {dot && <span aria-hidden data-dot="spot" className="pointer-events-none absolute left-[21px] top-[21px] h-0.5 w-0.5" />}
       {p.image ? (
         <figure className="relative">

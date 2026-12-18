@@ -3,7 +3,7 @@ import ES from "country-flag-icons/react/3x2/ES";
 import US from "country-flag-icons/react/3x2/US";
 import { ArrowUpRight } from "@phosphor-icons/react/dist/ssr";
 import Link from "next/link";
-import { experience } from "@/content/site";
+import { anchorId, experience } from "@/content/site";
 import { Gears } from "./Blueprint";
 import { LogoTile } from "./LogoTile";
 import { CertLink } from "./CertLink";
@@ -40,8 +40,9 @@ export function Experience({ phoneLimit, title = "Experience", asH1 }: { phoneLi
           <Reveal
             as="li"
             key={r.role + r.org}
+            id={anchorId(r.role)}
             delay={Math.min(i, 4) * 0.04}
-            className={`group/role relative pb-10 pl-9 last:pb-0 ${phoneLimit !== undefined && i >= phoneLimit ? "max-md:hidden" : ""}`}
+            className={`group/role relative scroll-mt-28 pb-10 pl-9 last:pb-0 ${phoneLimit !== undefined && i >= phoneLimit ? "max-md:hidden" : ""}`}
           >
             <RoleDetails title={r.role} details={r.details} log={r.log} trained={r.trained} phonePoints={phoneLimit !== undefined && r.details?.length ? r.points : undefined} dotEnter={i === 0 ? "0.82" : undefined}>
               <p className="font-mono text-[12px] text-ink-3 md:absolute md:-left-[150px] md:top-[3px] md:w-[130px] md:text-right">

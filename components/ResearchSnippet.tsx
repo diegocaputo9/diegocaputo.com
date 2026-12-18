@@ -1,6 +1,6 @@
 import { ArrowRight, ArrowUpRight, FilePdf } from "@phosphor-icons/react/dist/ssr";
 import Link from "next/link";
-import { papers, researchIntro, researchMaterials } from "@/content/research";
+import { researchProof, papers, researchIntro, researchMaterials } from "@/content/research";
 import { ValueStream } from "./Blueprint";
 import { FrameworkButton } from "./FrameworkButton";
 import { PlatformGadget } from "./PlatformGadget";
@@ -61,6 +61,22 @@ export function ResearchSnippet() {
           </Reveal>
         ))}
       </ol>
+
+      {/* headline results as big numbers */}
+      <dl className="mt-10 grid grid-cols-2 border-l border-t border-line md:mt-12 lg:grid-cols-4">
+        {researchProof.map((r, i) => (
+          <Reveal key={r.unit} delay={i * 0.05} className="proof-bar border-b border-r border-line p-5 md:p-6">
+            <dt className="sr-only">{r.unit}</dt>
+            <dd>
+              <p className="flex flex-wrap items-baseline gap-x-2">
+                <span className="num text-[40px] text-ink md:text-[56px]">{r.value}</span>
+                <span className="font-mono text-[12px] uppercase tracking-[0.06em] text-accent">{r.unit}</span>
+              </p>
+              <p className="mt-2 text-[13px] leading-snug text-ink-3">{r.label}</p>
+            </dd>
+          </Reveal>
+        ))}
+      </dl>
 
       {/* Posters and reports: smaller than the papers; each opens its PDF in the in-page viewer */}
       <Reveal delay={0.06} className="mt-12 hidden sm:block">

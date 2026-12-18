@@ -25,7 +25,9 @@ export function Reveal({
   delay = 0,
   className,
   as = "div",
+  id,
 }: {
+  id?: string;
   children: ReactNode;
   delay?: number;
   className?: string;
@@ -35,6 +37,7 @@ export function Reveal({
   const Comp = motion[as];
   return (
     <Comp
+      id={id}
       className={className}
       variants={block}
       initial={reduce ? false : "hidden"}

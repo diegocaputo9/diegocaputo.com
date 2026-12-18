@@ -50,11 +50,11 @@ export function Featured({ title = "Selected work", phoneCompact, asH1, intro }:
                   <div key={st.label} className={`text-center ${i ? "border-l border-line" : ""}`}>
                     <dt className="sr-only">{st.label}</dt>
                     <dd>
-                      <p className="relative inline-flex items-center justify-center font-mono text-[26px] font-medium leading-none tracking-tight text-ink md:text-[32px]">
+                      <p className="num relative inline-flex items-center justify-center text-[40px] text-ink md:text-[52px]">
                         {st.live ? <LiveCount value={st.value} /> : st.value}
                         {st.live && <span aria-hidden className="live-dot absolute -right-3.5 top-1/2 -translate-y-1/2" />}
                       </p>
-                      <p className="mt-2 text-[13px] leading-snug text-ink-3">{st.label}</p>
+                      <p className="mt-2 font-mono text-[11px] uppercase leading-snug tracking-[0.06em] text-ink-3">{st.label}</p>
                     </dd>
                   </div>
                 ))}

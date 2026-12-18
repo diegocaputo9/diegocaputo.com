@@ -31,17 +31,17 @@ export function Leadership() {
             <p className="mt-3 text-[15px] leading-relaxed text-ink-2"><PhoneText short={lead.short}>{lead.text}</PhoneText></p>
             <dl className="mt-8 grid grid-cols-3 gap-4 border-t border-line pt-6">
               {[
-                ["230", "members"],
-                ["10", "officers"],
+                ["170→230", "members"],
+                ["5→10", "officers"],
                 ["$8k+", "raised"],
               ].map(([v, l]) => (
                 <div key={l}>
                   <dt className="sr-only">{l}</dt>
                   <dd>
-                    <p data-dot={l === "raised" ? "tint" : undefined} data-dot-enter={l === "raised" ? "0.84" : undefined} className="guide-tint font-mono text-2xl text-ink">
+                    <p data-dot={l === "raised" ? "tint" : undefined} data-dot-enter={l === "raised" ? "0.84" : undefined} className="guide-tint num text-[36px] text-ink md:text-[46px]">
                       <CountUp value={v} />
                     </p>
-                    <p className="text-[13px] text-ink-3">{l}</p>
+                    <p className="mt-1.5 font-mono text-[11px] uppercase tracking-[0.06em] text-accent">{l}</p>
                   </dd>
                 </div>
               ))}

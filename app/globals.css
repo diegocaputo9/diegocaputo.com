@@ -1255,6 +1255,27 @@ html.intro .t-caret:not([data-state="gone"]) {
   animation: box-fill var(--fill-ms, 2400ms) linear both;
 }
 
+/* Big numbers: results set in the tall display face (Big Shoulders) with a
+   small monospace unit, on a cell that carries a short accent bar on top. */
+.num {
+  font-family: var(--font-display), var(--font-geist-sans), sans-serif;
+  font-weight: 800;
+  font-variation-settings: "opsz" 72;
+  line-height: 0.88;
+  letter-spacing: 0;
+  font-variant-numeric: tabular-nums;
+}
+.proof-bar { position: relative; }
+.proof-bar::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 0;
+  width: 28px;
+  height: 2px;
+  background: var(--accent);
+}
+
 /* Page gutter: the space between the screen edge and the content. Grows with
    the screen so wide layouts never run into the edge (20px phones, 32px
    tablets, about 3.4% of the width on laptops, at most 56px). */

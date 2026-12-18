@@ -95,7 +95,7 @@ export function PressSlider({ image, articleHref }: { image: Img; articleHref?: 
         </div>
       </div>
       <p className="mt-2 grid px-1 pr-24 text-[12px] leading-snug text-ink-3">
-        {[image.credit, "Germany 2026: one week, five partner companies in Lower Franconia"].map((c, i) => (
+        {[image.credit, "Germany 2026: two weeks, five partner companies in Lower Franconia"].map((c, i) => (
           <span
             key={c}
             aria-hidden={slide !== i}

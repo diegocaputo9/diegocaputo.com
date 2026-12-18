@@ -53,6 +53,8 @@ Edit freely; the next site build picks it up.
 - Best team: a diverse one, with different backgrounds, trajectories and places of origin, which leads to richer solutions.
 - He believes in asking for and listening to feedback: there is no tool or solution he won't ask feedback on to improve it.
 - Where he works: a mix. Going to the floor is needed to understand the problem; the office is needed to develop the solution.
+- In his own words (Dec 2026): he is a prepared industrial engineer who brings the full IE toolkit, analyzes a company's process and system, and chooses the model that fits, with people first. His four steps: observe (gemba walks, value stream maps, process flow), measure (OEE, Power BI, ETL pipelines), choose the model (Lean, Six Sigma DMAIC, theory of constraints, Heijunka and Kanban, AI where it helps) and people first (5S, standard work, training, sustain audits).
+- Industries he has worked in: automotive (Honda Lean training, Tiger Motors lab), appliances (BSH Bosch vacuum line Six Sigma project), food and beverage (Pax Bräu brewery and other companies in Germany), forest products (sawmill process mapping for Auburn's Rural Partnership Institute), electrical manufacturing (IE Industrial Electric), telecom (Claro), banking and finance (bank regulator data pipelines) and engineering education.
 
 ## Tools he works with
 - Python, Power BI, 3DVista (360° virtual tours) and Fusion 360 (CAD).
@@ -62,6 +64,7 @@ Edit freely; the next site build picks it up.
 
 ## Industry projects
 - Lean and Six Sigma projects with Honda, GE Aerospace (formerly GE Aviation), Hartfell Aviation, Auburn University administrative groups and more. The result: engaged teams that speak the same language, with a deep understanding of how to identify and eliminate waste, and they come back every year with a new group.
+- The Germany 2026 Lean Six Sigma program ran two weeks; the cohort analyzed processes at five companies in Lower Franconia and closed by presenting results at the Pax Bräu brewery in Oberelsbach.
 - In Germany, projects with Siemens and BSH Bosch: the teams left each company with an action plan to implement, and the project sponsor (the plant manager) was very happy with the result.
 
 ## What teammates come to him for

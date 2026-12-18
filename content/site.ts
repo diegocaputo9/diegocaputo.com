@@ -102,6 +102,59 @@ export const manufacturingAcademy = [
   { title: "Preventive Maintenance", description: "Equipment warning signs, maintenance tasks and preventive plans.", image: "/certificates/msu-apple-preventive-maintenance.png" },
 ];
 
+// Anchor id for a role or project title, so other sections can link to it
+// ("Engineer III, Processes" -> "engineer-iii-processes").
+export const anchorId = (t: string) =>
+  t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9\s-]/g, "").trim().replace(/\s+/g, "-");
+
+// How he works: his own positioning (Dec 2026), four steps, each backed by one
+// result already on the site. Every figure links (quietly) to its source.
+export const approach = {
+  label: "How I work",
+  headline:
+    "A prepared industrial engineer: I bring the full IE toolkit, analyze your process and your system, and choose the model that fits, with people first.",
+  headlineShort: "I bring the full IE toolkit, analyze your process and choose the model that fits, with people first.",
+  steps: [
+    {
+      title: "Observe",
+      text: "Start on the floor: walk the process with the people who run it, map the flow and find where time goes.",
+      tools: ["Gemba walks", "Value stream maps", "Process flow"],
+      proof: { value: "50", unit: "operators", label: "led on a plant floor, checking in with each one at the gemba", href: "/experience/#production-supervisor" },
+    },
+    {
+      title: "Measure",
+      text: "Turn the process into numbers people trust, then put them where decisions get made.",
+      tools: ["OEE", "Power BI", "ETL pipelines"],
+      proof: { value: "80-86%", unit: "quiz scores", label: "measured across 148 students, up from 50-56% (p < .001)", href: "/research/#tiger-motors-platform" },
+    },
+    {
+      title: "Choose the model",
+      text: "Pick the method the problem needs: Lean, Six Sigma, theory of constraints, or AI where it helps.",
+      tools: ["Lean", "DMAIC", "Theory of constraints", "Heijunka & Kanban", "AI"],
+      proof: { value: "5", unit: "phases", label: "culture-first CI framework built from 22 systematic reviews and plant leaders", href: "/research/opex-framework/" },
+    },
+    {
+      title: "People first",
+      text: "Train the people who run it, write the standard with them, and come back to sustain it.",
+      tools: ["5S", "Standard work", "Training", "Sustain audits"],
+      proof: { value: "60-80", unit: "engineers", label: "trained in hands-on Lean labs every semester", href: "/experience/#graduate-teaching-assistant-lean-systems" },
+    },
+  ],
+};
+
+// Industries he has worked in, each with one result and a quiet link to where
+// it is documented (news article, role, project or research).
+export const industries = [
+  { name: "Automotive", value: "55+", unit: "trained", text: "Honda Alabama Auto Plant engineers and managers trained in Lean in the Tiger Motors lab (2024, 2025).", href: "https://eng.auburn.edu/news/2025/05/honda-returns-to-auburn-for-lean-manufacturing-training.html" },
+  { name: "Appliances", value: "DMAIC", unit: "", text: "Led a Six Sigma project on a BSH Bosch vacuum production line, Germany 2026.", href: "/work/#international-lean-six-sigma-green-belt-programs" },
+  { name: "Food & beverage", value: "5", unit: "companies", text: "analyzed in a two-week program with the Germany 2026 cohort, closing with results at the Pax Bräu brewery.", href: "https://www.mainpost.de/rhoengrabfeld/kreuzberg/oberelsbach-prozess-turbo-in-oberelsbach-us-team-nimmt-pax-braeu-unter-die-lupe-und-findet-schnelle-loesungen-2-114220703" },
+  { name: "Forest products", value: "VSM", unit: "", text: "Mapped a partner sawmill end to end, from log arrival to the planer mill, to find improvements for Auburn's Rural Partnership Institute.", href: "/work/#sawmill-process-diagnostics" },
+  { name: "Electrical manufacturing", value: "TOC", unit: "", text: "Found and relieved the production bottleneck with theory of constraints and value stream mapping, leading about 50 operators.", href: "/experience/#production-supervisor" },
+  { name: "Telecom", value: "1 yr", unit: "to promotion", text: "Promoted to Engineer III at Claro while automating service provisioning processes.", href: "/experience/#engineer-iii-processes" },
+  { name: "Banking & finance", value: "1", unit: "week", text: "cut from every reporting cycle with reusable ETL pipelines and Power BI dashboards for a bank regulator.", href: "/experience/#data-specialist" },
+  { name: "Engineering education", value: "20+", unit: "organizations", text: "trained with the Tiger Motors platform I built, including Honda, GE Aerospace and Brose.", href: "/work/tiger-motors/" },
+];
+
 // Real figures from resume, CV and notes.
 export const stats = [
   { value: "10+", unit: "years", label: "across engineering, data and instruction" },
@@ -889,7 +942,7 @@ export const news: {
     date: "Jun 2026",
     source: "Main-Post",
     href: "https://www.mainpost.de/rhoengrabfeld/kreuzberg/oberelsbach-prozess-turbo-in-oberelsbach-us-team-nimmt-pax-braeu-unter-die-lupe-und-findet-schnelle-loesungen-2-114220703",
-    note: "The Germany 2026 Lean Six Sigma cohort improved processes at five companies in one week, ending at the Pax Bräu brewery. In German.",
+    note: "The Germany 2026 Lean Six Sigma cohort analyzed processes at five companies during the two-week program, ending at the Pax Bräu brewery. In German.",
     image: "mainpost",
     imageAlt: "Auburn students and professors in front of the Pax Bräu brewery in Oberelsbach",
     lang: "de",
