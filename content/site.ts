@@ -756,7 +756,7 @@ export const projects: Project[] = [
     kind: "3D reconstruction · Open source",
     year: "2026",
     summary:
-      "Turning a real place into a 3D scene I can measure, edit and render. Overlapping photos (or frames from a video) go through structure from motion (COLMAP or RealityScan), which solves where every camera stood and a sparse point cloud. I built the open-source LichtFeld Studio from source on an Apple Silicon Mac to train 3D Gaussian splats from that: the 251-photo Tanks and Temples truck trained in 173 s to 300,000 splats. I clean the floaters, export PLY and bring it into Blender to add people and objects and render. iPhone LiDAR room scans give measured walls and openings for editable models.",
+      "Turning a real place into a 3D scene I can measure, edit and render. Overlapping photos (or frames from a video) go through structure from motion (COLMAP or RealityScan), which solves where every camera stood and a sparse point cloud. I compiled the open-source LichtFeld Studio from its source code for my Apple Silicon Mac and train 3D Gaussian splats with it: the 251-photo Tanks and Temples truck trained in 173 s to 300,000 splats. I clean the floaters, export PLY and bring it into Blender to add people and objects and render. iPhone LiDAR room scans give measured walls and openings for editable models.",
     short: "Photos and video to camera poses (COLMAP), Gaussian splats trained in open-source LichtFeld Studio, then cleaned and rendered in Blender.",
     size: "md",
     visual: "ai",
