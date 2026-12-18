@@ -108,7 +108,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     // the zoom script below sets --uz on <html> before React loads; that one
     // attribute is expected to differ from the server HTML
-    <html lang="en" className={`${geistSans.variable} ${geistMono.variable} ${display.variable} antialiased`} suppressHydrationWarning>
+    <html lang="en" data-scroll-behavior="smooth" className={`${geistSans.variable} ${geistMono.variable} ${display.variable} antialiased`} suppressHydrationWarning>
       <head>
         {process.env.NODE_ENV === "production" && <meta httpEquiv="Content-Security-Policy" content={csp} />}
         {/* large-monitor zoom: measure whether this browser scales vw by the page zoom (see globals.css) */}

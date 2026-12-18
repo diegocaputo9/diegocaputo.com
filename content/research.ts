@@ -18,6 +18,9 @@ export type Paper = {
   keywords: string[];
   link?: { label: string; href: string };
   page: string; // the paper's full page on this site
+  // the full paper as a PDF in public/research/, added once it's accepted or
+  // published (Diego, 2026-12-18); shows a button on the card and the paper page
+  pdf?: string;
 };
 
 export const researchIntro = {

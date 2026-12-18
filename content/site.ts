@@ -39,6 +39,8 @@ export const site = {
   ],
   // "Invite me to speak" / "Send me a message" forms: the chat Worker emails the
   // entries to Diego through Resend, Reply-To the visitor (chatbot/worker/src/invite.js)
+  // the line under the hero buttons and the headline of /contact/
+  lookingFor: "Looking for AI Engineering, Research, AI Product, Consulting and Lean Specialist roles",
   inviteEndpoint: "https://ask-diego.diegocaputo9.workers.dev/invite",
   // "Ask about Diego" chat (components/AskDiego.tsx, backend in chatbot/worker).
   // Empty string hides the chat.

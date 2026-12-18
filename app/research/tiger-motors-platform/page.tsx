@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { ArrowUpRight } from "@phosphor-icons/react/dist/ssr";
 import { Bullets, CaseShell, Fig, ResultTable, Section, Steps } from "@/components/case/CaseLayout";
 import { platform as p } from "@/content/papers";
+import { papers } from "@/content/research";
 import { site } from "@/content/site";
 
 const description =
@@ -22,7 +23,7 @@ export const metadata: Metadata = {
 
 export default function PlatformPaperPage() {
   return (
-    <CaseShell cs={p.header} sections={p.sections} back={{ href: "/research/", label: "Research" }}>
+    <CaseShell cs={{ ...p.header, pdf: papers.find((x) => x.slug === "tiger-motors-platform")?.pdf }} sections={p.sections} back={{ href: "/research/", label: "Research" }}>
       <Section id="problem" n={1} title="Problem">
         <p>
           The companion review found that the formats with the most hands-on fidelity carry the most access waste, and

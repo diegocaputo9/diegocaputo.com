@@ -52,6 +52,11 @@ export default function OpexFrameworkPage() {
             What 22 systematic reviews say about continuous improvement, what plant leaders actually prioritize, and the culture-first cycle that comes out of putting the two side by side. Scroll to walk through it.
           </p>
           <p className="mt-3 text-[14px] text-ink-3">{paper.authors}</p>
+          {paper.pdf && (
+            <a href={paper.pdf} data-pdf-title={paper.short} className="btn btn-sm btn-frame mt-6 inline-flex">
+              Read the full paper (PDF)
+            </a>
+          )}
         </header>
 
         <OpexWalkthrough />

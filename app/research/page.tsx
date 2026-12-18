@@ -112,6 +112,12 @@ export default function ResearchPage() {
                     {p.slug === "ci-opex" ? "Explore the paper and its framework" : "Explore the full paper"}
                     <ArrowRight size={14} />
                   </Link>
+                  {p.pdf && (
+                    <a href={p.pdf} data-pdf-title={p.short} className="btn btn-sm btn-line mt-6 ml-3 inline-flex">
+                      <FileText size={15} />
+                      Read the full paper (PDF)
+                    </a>
+                  )}
 
                   <div className="mt-8 grid gap-10 border-t border-line pt-8 lg:grid-cols-[1fr_220px]">
                     {/* Structured description: Purpose / Design / Findings / Implications */}

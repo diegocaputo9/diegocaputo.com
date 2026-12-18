@@ -19,6 +19,7 @@ export function ResumeBand() {
     { href: `mailto:${site.links.email}`, label: site.links.email },
     { href: site.links.linkedin, label: "linkedin.com/in/diegorcaputo" },
     { href: site.links.github, label: "github.com/diegocaputo9" },
+    { href: "/contact/", label: "/contact" },
   ];
   return (
     <section aria-labelledby="resume-band-h" className="mb-4 bg-ink px-5 pb-6 pt-8 text-bg md:px-8 md:pt-10">
@@ -52,7 +53,7 @@ export function ResumeBand() {
             <li key={c.href}>
               <a href={c.href} className="inline-flex items-center gap-1 underline underline-offset-4 opacity-85 transition-opacity hover:opacity-100">
                 {c.label}
-                {!c.href.startsWith("mailto") && <ArrowUpRight size={11} aria-hidden />}
+                {c.href.startsWith("http") && <ArrowUpRight size={11} aria-hidden />}
               </a>
             </li>
           ))}

@@ -18,6 +18,7 @@ export type CaseHeader = {
   headline: { value: string; label: string; sub: string };
   facts: [string, string][];
   tags: string[];
+  pdf?: string; // research papers: the full PDF once accepted or published
 };
 
 export function CaseShell({
@@ -65,6 +66,11 @@ export function CaseShell({
                 </div>
               ))}
             </dl>
+            {cs.pdf && (
+              <a href={cs.pdf} data-pdf-title={cs.subtitle} className="btn btn-sm btn-frame mt-5 inline-flex">
+                Read the full paper (PDF)
+              </a>
+            )}
             <ul className="mt-4 flex flex-wrap gap-1.5">
               {cs.tags.map((t) => (
                 <li key={t} className="border border-line px-2 py-0.5 font-mono text-[11px] text-ink-2">{t}</li>

@@ -14,6 +14,7 @@ import { HeroCrosshair } from "./HeroCrosshair";
 import { HeroTitle, typingTimes } from "./HeroTitle";
 import { Portrait } from "./Portrait";
 import { academicProfiles } from "./profiles";
+import { LookingFor } from "./LookingFor";
 
 const d = (ms: number) => ({ "--d": `${ms}ms` }) as CSSProperties;
 
@@ -88,6 +89,7 @@ export function Hero() {
                 </a>
               )}
             </div>
+            <LookingFor className="mt-5 sm:mt-6" />
           </div>
         </div>
 

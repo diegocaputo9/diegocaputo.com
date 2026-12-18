@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Bullets, CaseShell, Section, Steps } from "@/components/case/CaseLayout";
 import { review as r } from "@/content/papers";
+import { papers } from "@/content/research";
 import { site } from "@/content/site";
 
 const description =
@@ -22,7 +23,7 @@ export const metadata: Metadata = {
 
 export default function LeanTrainingReviewPage() {
   return (
-    <CaseShell cs={r.header} sections={r.sections} back={{ href: "/research/", label: "Research" }}>
+    <CaseShell cs={{ ...r.header, pdf: papers.find((x) => x.slug === "lean-training-review")?.pdf }} sections={r.sections} back={{ href: "/research/", label: "Research" }}>
       <Section id="question" n={1} title="Question">
         <p>
           Lean is taught through classes, hands-on games, learning factories, simulations, virtual reality, online
