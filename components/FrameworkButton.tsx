@@ -18,7 +18,7 @@ const node = (i: number) => {
 };
 const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
 
-export function FrameworkButton({ className = "" }: { className?: string }) {
+export function FrameworkButton({ className = "", window: win = false }: { className?: string; window?: boolean }) {
   const link = useRef<HTMLAnchorElement>(null);
   const glow = useRef<SVGEllipseElement>(null);
   const nodes = useRef<(SVGCircleElement | null)[]>([]);
@@ -87,8 +87,10 @@ export function FrameworkButton({ className = "" }: { className?: string }) {
       aria-label="Walk through the five-phase framework"
       className={`group/cycle relative z-10 flex flex-col items-center gap-1.5 rounded-panel px-2 py-1.5 text-ink-2 transition-[color,scale] duration-300 ease-glide hover:text-ink active:scale-[0.97] ${className}`}
     >
-      <span className="grid h-14 w-14 place-items-center rounded-full border border-line bg-bg/70 shadow-[0_1px_2px_rgb(0_0_0/0.06)] backdrop-blur-sm transition-[border-color,box-shadow,scale] duration-300 ease-glide group-hover/cycle:scale-105 group-hover/cycle:border-accent/50 group-hover/cycle:shadow-[0_0_0_4px_color-mix(in_oklab,var(--accent)_12%,transparent)] md:h-[72px] md:w-[72px]">
-        <svg aria-hidden viewBox="-12 -12 24 24" className="h-[38px] w-[38px] overflow-visible md:h-12 md:w-12">
+      <span
+        className={`grid place-items-center overflow-hidden border border-line bg-bg/70 shadow-[0_1px_2px_rgb(0_0_0/0.06)] backdrop-blur-sm transition-[border-color,box-shadow,scale] duration-300 ease-glide group-hover/cycle:border-accent/50 group-hover/cycle:shadow-[0_0_0_4px_color-mix(in_oklab,var(--accent)_12%,transparent)] ${win ? "h-[136px] w-[208px] rounded-panel" : "h-14 w-14 rounded-full group-hover/cycle:scale-105 md:h-[72px] md:w-[72px]"}`}
+      >
+        <svg aria-hidden viewBox="-12 -12 24 24" className={win ? "h-[96px] w-[96px] overflow-visible" : "h-[38px] w-[38px] overflow-visible md:h-12 md:w-12"}>
           <circle r={R} fill="none" stroke="currentColor" strokeWidth={1.1} opacity={0.4} />
           {[0, 1, 2, 3, 4].map((i) => (
             <circle
@@ -113,7 +115,7 @@ export function FrameworkButton({ className = "" }: { className?: string }) {
           />
         </svg>
       </span>
-      <span className="grid w-[124px] whitespace-nowrap font-mono text-[11px] text-ink-3 transition-colors group-hover/cycle:text-accent">
+      <span className={`grid whitespace-nowrap font-mono ${win ? "w-[208px] text-[12px]" : "w-[124px] text-[11px]"} text-ink-3 transition-colors group-hover/cycle:text-accent`}>
         {LABELS.map((l, i) => (
           <span
             key={l}

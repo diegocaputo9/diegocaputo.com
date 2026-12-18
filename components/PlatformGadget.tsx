@@ -127,7 +127,7 @@ const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2
 // a few points in the accent color, the rest in the text color
 const accent = (i: number) => i % 9 === 0;
 
-export function PlatformGadget({ className = "" }: { className?: string }) {
+export function PlatformGadget({ className = "", window: win = false }: { className?: string; window?: boolean }) {
   const link = useRef<HTMLAnchorElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const [name, setName] = useState(0);
@@ -197,7 +197,7 @@ export function PlatformGadget({ className = "" }: { className?: string }) {
         const depth = (1 - z2) / 2; // ~0 far .. 1 near
         ctx.globalAlpha = 0.25 + 0.6 * Math.max(0, Math.min(1, depth));
         ctx.fillStyle = accent(i) ? acc : ink;
-        const r = (accent(i) ? 1 : 0.68) * dpr * p;
+        const r = (accent(i) ? 1 : 0.68) * dpr * p * Math.max(1, size / 80);
         ctx.beginPath();
         ctx.arc(half + x1 * scale * p, half - y2 * scale * p, r, 0, Math.PI * 2);
         ctx.fill();
@@ -245,10 +245,12 @@ export function PlatformGadget({ className = "" }: { className?: string }) {
       aria-label="Visit the Tiger Motors Lean Education Center at tigermotorslean.com"
       className={`group/gadget relative z-10 flex flex-col items-center gap-1.5 rounded-panel px-2 py-1.5 text-ink-2 transition-[color,scale] duration-300 ease-glide hover:text-ink active:scale-[0.97] ${className}`}
     >
-      <span className="grid h-14 w-14 place-items-center overflow-hidden rounded-full border border-line bg-bg/70 shadow-[0_1px_2px_rgb(0_0_0/0.06)] backdrop-blur-sm transition-[border-color,box-shadow,scale] duration-300 ease-glide group-hover/gadget:scale-105 group-hover/gadget:border-accent/50 group-hover/gadget:shadow-[0_0_0_4px_color-mix(in_oklab,var(--accent)_12%,transparent)] md:h-[72px] md:w-[72px]">
-        <canvas ref={canvas} aria-hidden className="h-full w-full" />
+      <span
+        className={`grid place-items-center overflow-hidden border border-line bg-bg/70 shadow-[0_1px_2px_rgb(0_0_0/0.06)] backdrop-blur-sm transition-[border-color,box-shadow,scale] duration-300 ease-glide group-hover/gadget:border-accent/50 group-hover/gadget:shadow-[0_0_0_4px_color-mix(in_oklab,var(--accent)_12%,transparent)] ${win ? "h-[136px] w-[208px] rounded-panel" : "h-14 w-14 rounded-full group-hover/gadget:scale-105 md:h-[72px] md:w-[72px]"}`}
+      >
+        <canvas ref={canvas} aria-hidden className={win ? "h-[124px] w-[124px]" : "h-full w-full"} />
       </span>
-      <span className="grid w-[124px] whitespace-nowrap font-mono text-[11px] text-ink-3 transition-colors group-hover/gadget:text-accent">
+      <span className={`grid whitespace-nowrap font-mono ${win ? "w-[208px] text-[12px]" : "w-[124px] text-[11px]"} text-ink-3 transition-colors group-hover/gadget:text-accent`}>
         {NAMES.map((l, i) => (
           <span
             key={l}

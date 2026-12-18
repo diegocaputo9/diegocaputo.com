@@ -53,7 +53,7 @@ const W_GAP = 0.55;
 const W_X0 = -(WASTES.length * W_BAR + (WASTES.length - 1) * W_GAP) / 2;
 const W_MAX = 15.5; // height for all 104
 
-export function ReviewGadget({ className = "" }: { className?: string }) {
+export function ReviewGadget({ className = "", window: win = false }: { className?: string; window?: boolean }) {
   const link = useRef<HTMLAnchorElement>(null);
   const funnel = useRef<SVGGElement>(null);
   const dots = useRef<(SVGCircleElement | null)[]>([]);
@@ -175,12 +175,14 @@ export function ReviewGadget({ className = "" }: { className?: string }) {
   return (
     <Link
       ref={link}
-      href="/research/#lean-training-review"
+      href="/research/lean-training-review/"
       aria-label="Read the systematic review: 9,048 records screened down to 104 studies"
       className={`group/gadget relative z-10 flex flex-col items-center gap-1.5 rounded-panel px-2 py-1.5 text-ink-2 transition-[color,scale] duration-300 ease-glide hover:text-ink active:scale-[0.97] ${className}`}
     >
-      <span className="grid h-14 w-14 place-items-center overflow-hidden rounded-full border border-line bg-bg/70 shadow-[0_1px_2px_rgb(0_0_0/0.06)] backdrop-blur-sm transition-[border-color,box-shadow,scale] duration-300 ease-glide group-hover/gadget:scale-105 group-hover/gadget:border-accent/50 group-hover/gadget:shadow-[0_0_0_4px_color-mix(in_oklab,var(--accent)_12%,transparent)] md:h-[72px] md:w-[72px]">
-        <svg aria-hidden viewBox="-12 -12 24 24" className="h-[42px] w-[42px] md:h-[54px] md:w-[54px]">
+      <span
+        className={`grid place-items-center overflow-hidden border border-line bg-bg/70 shadow-[0_1px_2px_rgb(0_0_0/0.06)] backdrop-blur-sm transition-[border-color,box-shadow,scale] duration-300 ease-glide group-hover/gadget:border-accent/50 group-hover/gadget:shadow-[0_0_0_4px_color-mix(in_oklab,var(--accent)_12%,transparent)] ${win ? "h-[136px] w-[208px] rounded-panel" : "h-14 w-14 rounded-full group-hover/gadget:scale-105 md:h-[72px] md:w-[72px]"}`}
+      >
+        <svg aria-hidden viewBox="-12 -12 24 24" className={win ? "h-[118px] w-[118px]" : "h-[42px] w-[42px] md:h-[54px] md:w-[54px]"}>
           {/* scene 1: funnel */}
           <g ref={funnel}>
             <path
@@ -260,7 +262,7 @@ export function ReviewGadget({ className = "" }: { className?: string }) {
           </g>
         </svg>
       </span>
-      <span className="grid w-[124px] whitespace-nowrap font-mono text-[11px] text-ink-3 transition-colors group-hover/gadget:text-accent">
+      <span className={`grid whitespace-nowrap font-mono ${win ? "w-[208px] text-[12px]" : "w-[124px] text-[11px]"} text-ink-3 transition-colors group-hover/gadget:text-accent`}>
         {CAPTIONS.map((l, i) => (
           <span
             key={l}

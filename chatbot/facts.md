@@ -54,7 +54,7 @@ Edit freely; the next site build picks it up.
 - He believes in asking for and listening to feedback: there is no tool or solution he won't ask feedback on to improve it.
 - Where he works: a mix. Going to the floor is needed to understand the problem; the office is needed to develop the solution.
 - In his own words (Dec 2026): he is a prepared industrial engineer who brings the full IE toolkit, analyzes a company's process and system, and chooses the model that fits, with people first. His four steps: observe (gemba walks, value stream maps, process flow), measure (OEE, Power BI, ETL pipelines), choose the model (Lean, Six Sigma DMAIC, theory of constraints, Heijunka and Kanban, AI where it helps) and people first (5S, standard work, training, sustain audits).
-- Industries he has worked in: automotive (Honda Lean training, Tiger Motors lab), appliances (BSH Bosch vacuum line Six Sigma project), food and beverage (Pax Bräu brewery and other companies in Germany), forest products (sawmill process mapping for Auburn's Rural Partnership Institute), electrical manufacturing (IE Industrial Electric), telecom (Claro), banking and finance (bank regulator data pipelines) and engineering education.
+- Industries he has worked in: automotive (Honda Lean training, Tiger Motors lab), appliances (BSH Bosch vacuum line Six Sigma project), food and beverage (two food and beverage companies in Germany, including the Pax Bräu brewery), forest products (sawmill process mapping for Auburn's Rural Partnership Institute), electrical manufacturing (IE Industrial Electric), telecom (Claro), banking and finance (bank regulator data pipelines) and engineering education.
 
 ## Tools he works with
 - Python, Power BI, 3DVista (360° virtual tours) and Fusion 360 (CAD).

@@ -6,6 +6,9 @@ import { Gears } from "@/components/Blueprint";
 import { BackHome } from "@/components/BackHome";
 import { CycleIcon } from "@/components/CycleIcon";
 import { Footer } from "@/components/Footer";
+import { FrameworkButton } from "@/components/FrameworkButton";
+import { PlatformGadget } from "@/components/PlatformGadget";
+import { ReviewGadget } from "@/components/ReviewGadget";
 import { Gallery } from "@/components/Gallery";
 import { GlassCard } from "@/components/GlassCard";
 import { Nav } from "@/components/Nav";
@@ -13,6 +16,8 @@ import { academicProfiles } from "@/components/profiles";
 import { Reveal } from "@/components/Reveal";
 import { papers, presentations, reports, researchIntro } from "@/content/research";
 import { site } from "@/content/site";
+
+const GADGET = "!absolute right-6 top-6 hidden md:right-10 md:top-9 xl:flex";
 
 // Search result text: what the research is about, then why the page is worth a click.
 const researchDescription =
@@ -92,7 +97,15 @@ export default function ResearchPage() {
           {papers.map((p, i) => (
             <Reveal key={p.slug} delay={i === 0 ? 0.1 : 0}>
               <article id={p.slug} className="scroll-mt-28">
-                <GlassCard tilt={0} className="rounded-card p-6 md:p-10">
+                <GlassCard tilt={0} className="relative rounded-card p-6 md:p-10">
+                  {/* the same gadget as on the home page, in the card's empty top-right corner */}
+                  {p.slug === "ci-opex" ? (
+                    <FrameworkButton window className={GADGET} />
+                  ) : p.slug === "lean-training-review" ? (
+                    <ReviewGadget window className={GADGET} />
+                  ) : p.slug === "tiger-motors-platform" ? (
+                    <PlatformGadget window className={GADGET} />
+                  ) : null}
                   <div className="flex flex-wrap items-center gap-2">
                     <span className="rounded-ctl bg-ink px-3 py-1 text-[12px] font-medium text-bg">{p.venue}</span>
                     <span className="rounded-ctl bg-ink/[0.05] px-3 py-1 text-[12px] text-ink-2 dark:bg-white/[0.06]">
