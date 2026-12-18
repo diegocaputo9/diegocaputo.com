@@ -21,7 +21,7 @@ export function Approach() {
       </Reveal>
 
       {/* the four steps */}
-      <ol className="mt-10 grid border-l border-t border-line sm:grid-cols-2 md:mt-14 xl:grid-cols-4">
+      <ol data-dot="sweep" data-dot-sweep="underline" className="mt-10 grid border-l border-t border-line sm:grid-cols-2 md:mt-14 xl:grid-cols-4">
         {approach.steps.map((s, i) => (
           <Reveal
             as="li"
@@ -30,7 +30,7 @@ export function Approach() {
             className="flex flex-col border-b border-r border-line p-4 sm:p-5 md:p-6"
           >
             <h3 className="flex items-baseline gap-3 text-xl font-semibold tracking-tight text-ink">
-              <span className="num text-[34px] leading-none text-accent" aria-hidden>0{i + 1}</span>
+              <span data-dot-item className="num text-[34px] leading-none text-accent" aria-hidden>0{i + 1}</span>
               {s.title}
             </h3>
             <p className="mt-2 text-[15px] leading-relaxed text-ink-2">{s.text}</p>
@@ -59,18 +59,18 @@ export function Approach() {
 
       {/* industries */}
       <Reveal className="mt-16 md:mt-20">
-        <p className="font-mono text-[12px] uppercase tracking-[0.08em] text-ink-3">
+        <p data-dot="underline" className="font-mono text-[12px] uppercase tracking-[0.08em] text-ink-3">
           Industries I&apos;ve worked in
         </p>
       </Reveal>
-      <ul className="mt-5 grid grid-cols-2 border-l border-t border-line lg:grid-cols-4">
+      <ul data-dot="sweep" data-dot-sweep="underline" className="mt-5 grid grid-cols-2 border-l border-t border-line lg:grid-cols-4">
         {industries.map((ind, i) => (
           <Reveal as="li" key={ind.name} delay={(i % 4) * 0.05} className="proof-bar border-b border-r border-line">
             <a href={ind.href} {...ext(ind.href)} className="group/ind relative flex h-full flex-col p-3.5 transition-colors hover:bg-ink/[0.03] sm:p-5 md:p-6">
             <ArrowUpRight size={14} aria-hidden className="absolute right-3 top-3 text-ink-3 opacity-0 transition-opacity group-hover/ind:opacity-100 sm:right-4 sm:top-4" />
             <p className="font-mono text-[10px] uppercase tracking-[0.08em] text-ink-2 sm:text-[11px]">{ind.name}</p>
             <p className="mt-3 flex flex-wrap items-baseline gap-x-2 sm:mt-5">
-              <span className="num text-[34px] text-ink sm:text-[44px] md:text-[52px]">{ind.value}</span>
+              <span data-dot-item className="num text-[34px] text-ink sm:text-[44px] md:text-[52px]">{ind.value}</span>
               {ind.unit && <span className="font-mono text-[10px] sm:text-[12px] uppercase tracking-[0.06em] text-accent">{ind.unit}</span>}
             </p>
             <p className="mt-2 text-[12.5px] leading-snug text-ink-2 sm:mt-3 sm:text-[14px]">{ind.text}</p>
