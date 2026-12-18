@@ -484,6 +484,26 @@ export const projects: Project[] = [
     },
   },
   {
+    title: "Ask about Diego: the AI agent on this site",
+    track: "ai",
+    kind: "AI agent",
+    year: "2026",
+    summary:
+      "The assistant in the corner of every page, built and run end to end. It answers from a knowledge base rebuilt on every GitHub deploy (the site, résumé, my own notes and my public ORCID and GitHub profiles), runs as a Cloudflare Worker on Workers AI, and works as an agent: it decides which tools it needs, searches the site again in its own words, reads my live ORCID record and drafts an email to me for the visitor. Questions it can't answer go to a D1 database and a weekly email through Resend, scheduled rounds propose new questions, and my answers go back into what it knows.",
+    short: "The assistant on this site: a Cloudflare Worker agent with live ORCID, site search, a D1 log and weekly email review.",
+    size: "md",
+    visual: "ai",
+    photo: {
+      thumb: "/work/assistant-agent-900.webp",
+      src: "/work/assistant-agent.webp",
+      alt: "Two views of the Ask about Diego chat: a visitor asks what papers Diego has published, the assistant checks his ORCID record, then answers with his manuscripts and their venues",
+      caption: "Ask about Diego: it checks the live ORCID record, then answers",
+      credit: "Ask about Diego: a real answer, after checking the live ORCID record",
+      width: 1800,
+      height: 1200,
+    },
+  },
+  {
     title: "AI-assisted engineering tools",
     track: "ai",
     kind: "Software",
