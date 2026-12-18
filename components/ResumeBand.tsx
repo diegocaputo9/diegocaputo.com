@@ -15,6 +15,8 @@ const fits: [RegExp, string][] = [
 export function ResumeBand() {
   const path = usePathname() || "/";
   const pick = fits.find(([re]) => re.test(path))?.[1];
+  // the Let's talk page already lists the résumés and contacts
+  if (path.startsWith("/contact")) return null;
   const contacts = [
     { href: `mailto:${site.links.email}`, label: site.links.email },
     { href: site.links.linkedin, label: "linkedin.com/in/diegorcaputo" },

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { motion, useReducedMotion, useScroll, useSpring } from "motion/react";
 import { site } from "@/content/site";
@@ -10,8 +10,8 @@ import { ResumeMenu } from "./ResumeMenu";
 import { ThemeSwitch } from "./ThemeSwitch";
 import { zoomScale } from "./zoomScale";
 
-// Tabs are pages; Contact is a framed button that goes to the contact block on
-// the home page.
+// Tabs are pages; Contact is a framed button that opens the Let's talk page
+// (/contact/).
 const links = [
   { id: "ai", href: "/ai/", label: "AI" },
   { id: "operations", href: "/operations/", label: "Operations" },
@@ -37,48 +37,14 @@ export function Nav() {
   const router = useRouter();
   const pathname = usePathname();
   const onHome = pathname === "/";
-  const [scrollActive, setActive] = useState<string | null>(null);
   const [menuOpen, setMenuOpen] = useState(false);
   // "home" = the name in the top bar; on a page, its tab
-  const page = links.find((l) => pathname.startsWith(l.href.slice(0, -1)))?.id ?? null;
-  const active = onHome ? (scrollActive ?? "home") : page;
+  const page = pathname.startsWith("/contact") ? "contact" : (links.find((l) => pathname.startsWith(l.href.slice(0, -1)))?.id ?? null);
+  const active = onHome ? "home" : page;
   const [hovered, setHovered] = useState<string | null>(null);
   const reduce = useReducedMotion();
   const { scrollYProgress } = useScroll();
   const progress = useSpring(scrollYProgress, { stiffness: 220, damping: 40, mass: 0.4 });
-
-  // After a tab click the page scrolls past other sections; ignore the
-  // scroll-spy until it settles so the frame goes straight to the clicked tab.
-  const lockUntil = useRef(0);
-
-  // Scroll-spy on the home page: the name ("home") until the contact block
-  // passes 45% of the screen (or the page bottom), then Contact.
-  useEffect(() => {
-    if (!onHome) return;
-    let raf = 0;
-    const read = () => {
-      raf = 0;
-      if (Date.now() < lockUntil.current) return;
-      const line = window.innerHeight * 0.45;
-      let id = "home";
-      const el = document.getElementById("contact");
-      if (el && el.getBoundingClientRect().top <= line) id = "contact";
-      const doc = document.documentElement;
-      if (window.scrollY + window.innerHeight >= doc.scrollHeight - 4) id = "contact";
-      setActive(id);
-    };
-    const onScroll = () => {
-      if (!raf) raf = requestAnimationFrame(read);
-    };
-    read();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
-    return () => {
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
-      cancelAnimationFrame(raf);
-    };
-  }, [onHome]);
 
   // The frame previews the hovered tab, otherwise it sits on the current one.
   const lit = hovered ?? active;
@@ -151,8 +117,6 @@ export function Nav() {
               router.push("/", { scroll: false });
               return;
             }
-            lockUntil.current = Date.now() + 900;
-            setActive("home");
           }}
           aria-current={active === "home" ? "true" : undefined}
           className="group relative flex h-10 items-center gap-2.5 text-[15px] font-semibold tracking-tight text-ink"
@@ -192,15 +156,11 @@ export function Nav() {
             <li className="ml-1.5">
               <a
                 data-tab="contact"
-                href={onHome ? "#contact" : "/#contact"}
+                href="/contact/"
                 onMouseEnter={() => setHovered("contact")}
                 onFocus={() => setHovered("contact")}
                 onBlur={() => setHovered(null)}
-                onClick={() => {
-                  lockUntil.current = Date.now() + 900;
-                  setActive("contact");
-                  setMenuOpen(false);
-                }}
+                onClick={() => setMenuOpen(false)}
                 className="relative block border border-line px-3.5 py-[7px] text-[14px] text-ink transition-colors hover:border-ink-3"
               >
                 Contact
