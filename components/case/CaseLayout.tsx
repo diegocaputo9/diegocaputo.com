@@ -1,8 +1,6 @@
-import { ArrowLeft } from "@phosphor-icons/react/dist/ssr";
-import Link from "next/link";
 import type { ReactNode } from "react";
 import { Backdrop } from "@/components/Backdrop";
-import { BackHome } from "@/components/BackHome";
+import { BackButton, BackTo } from "@/components/BackTo";
 import { Footer } from "@/components/Footer";
 import { Nav } from "@/components/Nav";
 import { SectionIndex } from "./SectionIndex";
@@ -38,11 +36,8 @@ export function CaseShell({
       <Nav />
       <main id="main" tabIndex={-1} className="relative isolate pt-12 outline-none md:pt-16">
         <div className="mx-auto max-w-page px-5 pt-16 md:px-8">
-          {/* always back to the section page (AI or Research), not home */}
-          <Link href={back.href} className="inline-flex items-center gap-1.5 text-sm text-ink-3 transition-colors hover:text-ink">
-            <ArrowLeft size={14} />
-            {back.label}
-          </Link>
+          {/* back to the page the visitor came from; opened directly, the section page */}
+          <BackTo fallback={back} />
         </div>
 
         <div className="mx-auto max-w-page px-5 pb-10 pt-6 md:px-8 lg:grid lg:grid-cols-12 lg:gap-12">
@@ -83,7 +78,7 @@ export function CaseShell({
 
           <article className="mt-12 space-y-14 lg:col-span-7 lg:mt-0">{children}</article>
         </div>
-        <BackHome fallback={back.href} />
+        <BackButton fallback={back.href} />
       </main>
       <Footer />
     </>

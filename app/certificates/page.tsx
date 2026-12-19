@@ -1,8 +1,7 @@
-import { ArrowLeft, ArrowUpRight, Certificate, Seal } from "@phosphor-icons/react/dist/ssr";
+import { ArrowUpRight, Certificate, Seal } from "@phosphor-icons/react/dist/ssr";
 import type { Metadata } from "next";
-import Link from "next/link";
 import { Backdrop } from "@/components/Backdrop";
-import { BackHome } from "@/components/BackHome";
+import { BackButton, BackTo } from "@/components/BackTo";
 import { CertLink } from "@/components/CertLink";
 import { Footer } from "@/components/Footer";
 import { Nav } from "@/components/Nav";
@@ -34,10 +33,7 @@ export default function CertificatesPage() {
       <main id="main" tabIndex={-1} className="relative isolate outline-none">
         <header className="mx-auto max-w-page px-5 pb-6 pt-32 md:px-8 md:pt-40">
           <div className="rise">
-            <Link href="/" className="inline-flex items-center gap-1.5 text-sm text-ink-3 transition-colors hover:text-ink">
-              <ArrowLeft size={14} />
-              {site.name}
-            </Link>
+            <BackTo fallback={{ href: "/", label: "Home" }} />
             <h1 className="mt-6 text-5xl font-semibold tracking-[-0.035em] text-ink md:text-6xl">Certificates</h1>
             <p className="mt-6 max-w-[60ch] text-lg leading-relaxed text-ink-2">
               Credentials, courses and training, with certificates and course badges.
@@ -149,7 +145,7 @@ export default function CertificatesPage() {
             </Reveal>
           </section>
         ))}
-        <BackHome fallback="/" />
+        <BackButton fallback="/" />
       </main>
       <Footer />
     </>

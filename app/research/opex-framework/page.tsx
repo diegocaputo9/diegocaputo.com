@@ -1,8 +1,8 @@
-import { ArrowLeft, ArrowUpRight } from "@phosphor-icons/react/dist/ssr";
+import { ArrowUpRight } from "@phosphor-icons/react/dist/ssr";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Backdrop } from "@/components/Backdrop";
-import { BackHome } from "@/components/BackHome";
+import { BackButton, BackTo } from "@/components/BackTo";
 import { CycleIcon } from "@/components/CycleIcon";
 import { Footer } from "@/components/Footer";
 import { Nav } from "@/components/Nav";
@@ -34,13 +34,7 @@ export default function OpexFrameworkPage() {
       <Nav />
       <main id="main" tabIndex={-1} className="relative isolate outline-none">
         <header className="mx-auto max-w-page px-5 pb-6 pt-32 md:px-8 md:pt-40">
-          <Link
-            href="/research/#ci-opex"
-            className="inline-flex items-center gap-1.5 text-sm text-ink-3 transition-colors hover:text-ink"
-          >
-            <ArrowLeft size={14} />
-            Research
-          </Link>
+          <BackTo fallback={{ href: "/research/#ci-opex", label: "Research" }} />
           <p className="mt-8 flex items-center gap-2 font-mono text-[12px] uppercase tracking-[0.1em] text-ink-3">
             <CycleIcon size={18} className="text-ink-3" />
             {paper.venue} · {paper.status}
@@ -73,7 +67,7 @@ export default function OpexFrameworkPage() {
             <ArrowUpRight size={14} className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
           </Link>
         </section>
-        <BackHome fallback="/research/" />
+        <BackButton fallback="/research/" />
       </main>
       <Footer />
     </>

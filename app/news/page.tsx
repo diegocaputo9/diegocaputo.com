@@ -1,8 +1,6 @@
-import { ArrowLeft } from "@phosphor-icons/react/dist/ssr";
 import type { Metadata } from "next";
-import Link from "next/link";
 import { Backdrop } from "@/components/Backdrop";
-import { BackHome } from "@/components/BackHome";
+import { BackButton, BackTo } from "@/components/BackTo";
 import { Footer } from "@/components/Footer";
 import { Nav } from "@/components/Nav";
 import { NewsList } from "@/components/NewsList";
@@ -33,10 +31,7 @@ export default function NewsPage() {
       <Nav />
       <main id="main" tabIndex={-1} className="relative isolate pt-12 outline-none md:pt-16">
         <div className="mx-auto max-w-page px-5 pt-16 md:px-8">
-          <Link href="/" className="inline-flex items-center gap-1.5 text-sm text-ink-3 transition-colors hover:text-ink">
-            <ArrowLeft size={14} />
-            Home
-          </Link>
+          <BackTo fallback={{ href: "/", label: "Home" }} />
         </div>
         <section className="mx-auto max-w-page px-5 py-12 md:px-8 md:py-16">
           <Reveal>
@@ -46,7 +41,7 @@ export default function NewsPage() {
             </div>
           </Reveal>
         </section>
-        <BackHome fallback="/" />
+        <BackButton fallback="/" />
       </main>
       <Footer />
     </>

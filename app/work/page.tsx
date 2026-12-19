@@ -1,9 +1,7 @@
-import { ArrowLeft } from "@phosphor-icons/react/dist/ssr";
 import type { Metadata } from "next";
 import { Backdrop } from "@/components/Backdrop";
 import { Featured } from "@/components/Featured";
-import { BackHome } from "@/components/BackHome";
-import { HomeLink } from "@/components/HomeLink";
+import { BackButton, BackTo } from "@/components/BackTo";
 import { Footer } from "@/components/Footer";
 import { Nav } from "@/components/Nav";
 import { Work } from "@/components/Work";
@@ -33,10 +31,7 @@ export default function WorkPage() {
       <Nav />
       <main id="main" tabIndex={-1} className="relative isolate pt-12 outline-none md:pt-16">
         <div className="mx-auto max-w-page px-5 pt-16 md:px-8">
-          <HomeLink fallback="/#work" className="inline-flex items-center gap-1.5 text-sm text-ink-3 transition-colors hover:text-ink">
-            <ArrowLeft size={14} />
-            Home
-          </HomeLink>
+          <BackTo fallback={{ href: "/#work", label: "Home" }} />
         </div>
         <Featured
           asH1
@@ -44,7 +39,7 @@ export default function WorkPage() {
           intro="Projects from my work at Auburn University: a lean learning lab for manufacturing training, Lean Six Sigma Green Belt programs in the United States, Germany and Spain, process diagnostics for rural manufacturers, and software I build with AI-assisted development, from a digital Heijunka and Kanban system to student organization tools."
         />
         <Work phoneOrder={["International Lean Six Sigma Green Belt programs", "ChapterCore"]} />
-        <BackHome fallback="/#work" />
+        <BackButton fallback="/#work" />
       </main>
       <Footer />
     </>

@@ -5,6 +5,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { ArrowUpLeft } from "@phosphor-icons/react";
 import { site } from "@/content/site";
 import { markHomeReturn } from "./homeReturn";
+import { visit } from "./routeStack";
 
 const PREV = "route:prev";
 const CUR = "route:cur";
@@ -14,6 +15,7 @@ const CUR = "route:cur";
 export function RouteMemory() {
   const pathname = usePathname();
   useEffect(() => {
+    visit(pathname);
     try {
       const cur = sessionStorage.getItem(CUR);
       if (cur !== pathname) {
