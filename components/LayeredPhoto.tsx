@@ -1,7 +1,7 @@
 "use client";
 
-import { cubicBezier, motion, useReducedMotion, useScroll, useTransform, type MotionValue } from "motion/react";
-import { useRef } from "react";
+import { cubicBezier, motion, useMotionValue, useReducedMotion, useTransform, type MotionValue } from "motion/react";
+import { useEffect, useRef, useState } from "react";
 
 // A photo split into depth layers (public/speaking/layers, cut with Apple Vision
 // person masks plus hand-drawn seating outlines). While the photo scrolls up into
@@ -16,6 +16,12 @@ const settle = cubicBezier(0.4, 0, 0.3, 1);
 // smallest that is sharp on this screen (a phone rarely needs the 2000).
 const SIZES = "(min-width: 768px) 60vw, 100vw";
 const srcSet = (file: string) => `${file}-800.webp 800w, ${file}-1200.webp 1200w, ${file}.webp 2000w`;
+
+// On a tall screen the photo fills less of the window, so the same offsets
+// read as weaker. Scale them with the window height: 1 on a ~13" laptop
+// (about 800 px tall), up to 1.7 on a 27" display.
+const strength = (h: number) => Math.min(1.7, Math.max(1, h / 800));
+const amp = (m: Move, k: number): Move => ({ ...m, x: m.x * k, y: m.y * k, scale: 1 + (m.scale - 1) * k });
 
 // Starting offsets (percent of the photo) for each layer; all end at 0.
 const moves: Record<string, Record<"bg" | "me" | "left" | "right", Move>> = {
@@ -71,8 +77,45 @@ export function LayeredPhoto({
 }) {
   const ref = useRef<HTMLSpanElement>(null);
   const reduce = useReducedMotion();
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "start 0.25"] });
-  const m = moves[name];
+  // 0 when the photo's top edge enters at the bottom of the window, 1 when it
+  // reaches a quarter of the way down. Read from the live position on every
+  // scroll: images above it load in late and push it down, so a position
+  // measured once at load would finish the effect before the photo is in view.
+  const scrollYProgress = useMotionValue(0);
+  useEffect(() => {
+    let raf = 0;
+    const read = () => {
+      raf = 0;
+      const el = ref.current;
+      if (!el) return;
+      const h = window.innerHeight;
+      const top = el.getBoundingClientRect().top;
+      scrollYProgress.set(Math.min(1, Math.max(0, (h - top) / (h * 0.75))));
+    };
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(read);
+    };
+    read();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    const ro = new ResizeObserver(onScroll);
+    ro.observe(document.body);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      ro.disconnect();
+      cancelAnimationFrame(raf);
+    };
+  }, [scrollYProgress]);
+  const [k, setK] = useState(1);
+  useEffect(() => {
+    const read = () => setK(strength(window.innerHeight));
+    read();
+    window.addEventListener("resize", read);
+    return () => window.removeEventListener("resize", read);
+  }, []);
+  const raw = moves[name];
+  const m = raw && { bg: amp(raw.bg, k), me: amp(raw.me, k), left: amp(raw.left, k), right: amp(raw.right, k) };
   const base = `/speaking/layers/${name}`;
   const bgX = useTransform(scrollYProgress, [0, 1], [`${m.bg.x}%`, "0%"], { ease: settle });
   const bgY = useTransform(scrollYProgress, [0, 1], [`${m.bg.y}%`, "0%"], { ease: settle });
