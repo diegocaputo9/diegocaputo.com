@@ -14,22 +14,27 @@ import { RoleDetails } from "./RoleDetails";
 const flags = { DE, ES, US };
 
 // phoneLimit: on phones show only the first N roles and link to /experience/ for the rest.
-export function Experience({ phoneLimit, title = "Experience", asH1, intro }: { phoneLimit?: number; title?: string; asH1?: boolean; intro?: ReactNode }) {
+export function Experience({ phoneLimit, title = "Experience", asH1, intro, bare }: { phoneLimit?: number; title?: string; asH1?: boolean; intro?: ReactNode; bare?: boolean }) {
   return (
     <section
       id="experience"
-      className="relative isolate mx-auto max-w-page px-5 py-12 md:px-8 md:py-20"
+      className={`relative isolate mx-auto max-w-page px-5 md:px-8 ${bare ? "pb-12 md:pb-20" : "py-12 md:py-20"}`}
     >
-      {/* drafting rule: draws across as the section scrolls in */}
-      <div aria-hidden className="sheet-rule mb-8 md:mb-10" />
-      <Gears className="absolute right-[3%] top-16 -z-10 hidden w-[200px] xl:block" />
-      <Reveal>
-        {asH1 ? (
-          <h1 className="text-4xl font-semibold tracking-[-0.03em] text-ink md:text-5xl">{title}</h1>
-        ) : (
-          <h2 className="text-4xl font-semibold tracking-[-0.03em] text-ink md:text-5xl">{title}</h2>
-        )}
-      </Reveal>
+      {/* on its own page the shared PageHeader carries the title */}
+      {!bare && (
+        <>
+          {/* drafting rule: draws across as the section scrolls in */}
+          <div aria-hidden className="sheet-rule mb-8 md:mb-10" />
+          <Gears className="absolute right-[3%] top-16 -z-10 hidden w-[200px] xl:block" />
+          <Reveal>
+            {asH1 ? (
+              <h1 className="text-4xl font-semibold tracking-[-0.03em] text-ink md:text-5xl">{title}</h1>
+            ) : (
+              <h2 className="text-4xl font-semibold tracking-[-0.03em] text-ink md:text-5xl">{title}</h2>
+            )}
+          </Reveal>
+        </>
+      )}
       {intro}
 
       {/* Timeline: a drafting line with "+" nodes, period on the left */}

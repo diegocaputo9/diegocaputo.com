@@ -1,4 +1,4 @@
-import { ArrowLeft, ArrowRight, ArrowUpRight, FileText, Presentation } from "@phosphor-icons/react/dist/ssr";
+import { ArrowRight, ArrowUpRight, FileText, Presentation } from "@phosphor-icons/react/dist/ssr";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Backdrop } from "@/components/Backdrop";
@@ -12,6 +12,7 @@ import { ReviewGadget } from "@/components/ReviewGadget";
 import { Gallery } from "@/components/Gallery";
 import { GlassCard } from "@/components/GlassCard";
 import { Nav } from "@/components/Nav";
+import { PageHeader } from "@/components/PageHeader";
 import { academicProfiles } from "@/components/profiles";
 import { Reveal } from "@/components/Reveal";
 import { papers, presentations, reports, researchIntro } from "@/content/research";
@@ -59,20 +60,11 @@ export default function ResearchPage() {
       />
       <Backdrop />
       <Nav />
-      <main id="main" tabIndex={-1} className="relative isolate outline-none">
+      <main id="main" tabIndex={-1} className="relative isolate pt-12 outline-none md:pt-16">
         <Gears className="absolute right-[4%] top-28 -z-10 hidden w-[210px] lg:block" />
 
-        <header className="mx-auto max-w-page px-5 pb-10 pt-32 md:px-8 md:pt-40">
-          <div className="rise">
-            <Link
-              href="/"
-              className="inline-flex items-center gap-1.5 text-sm text-ink-3 transition-colors hover:text-ink"
-            >
-              <ArrowLeft size={14} />
-              {site.name}
-            </Link>
-            <h1 className="mt-6 text-4xl font-semibold tracking-[-0.035em] text-ink sm:text-5xl md:text-6xl">Lean manufacturing training research</h1>
-            <p className="mt-6 max-w-[60ch] text-lg leading-relaxed text-ink-2">{researchIntro.dissertation}</p>
+        <PageHeader word="RESEARCH" title="Lean manufacturing training research" intro={researchIntro.dissertation}>
+          <div className="pb-10">
             <p className="mt-4 max-w-[60ch] text-[15px] leading-relaxed text-ink-3">{researchIntro.thread}</p>
             <p className="mt-4 max-w-[60ch] text-[15px] leading-relaxed text-ink-3">{researchIntro.context}</p>
             <ul className="mt-8 flex flex-wrap gap-2">
@@ -91,7 +83,7 @@ export default function ResearchPage() {
               ))}
             </ul>
           </div>
-        </header>
+        </PageHeader>
 
         <div className="mx-auto flex max-w-page flex-col gap-6 px-5 md:px-8">
           {papers.map((p, i) => (

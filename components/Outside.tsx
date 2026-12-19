@@ -25,7 +25,7 @@ function Tags({ items }: { items: string[] }) {
 
 // Personal section: drone photogrammetry, thermal inspection, Auburn Flyers cycling,
 // Gaussian splatting and 3D printing.
-export function Outside() {
+export function Outside({ bare }: { bare?: boolean } = {}) {
   const p = outside.photogrammetry;
   const sp = outside.splat;
   const t = outside.thermal;
@@ -33,14 +33,18 @@ export function Outside() {
   const c = outside.cycling;
   const pr = outside.printing;
   return (
-    <section id="outside" className="relative isolate mx-auto max-w-page px-5 py-12 md:px-8 md:py-16">
-      {/* drafting rule: draws across as the section scrolls in */}
-      <div aria-hidden className="sheet-rule mb-8 md:mb-10" />
+    <section id="outside" className={`relative isolate mx-auto max-w-page px-5 md:px-8 ${bare ? "pb-12 pt-10 md:pb-16" : "py-12 md:py-16"}`}>
+      {/* on its own page the shared PageHeader carries the title and lede */}
+      {!bare && <div aria-hidden className="sheet-rule mb-8 md:mb-10" />}
       <Reveal className="grid items-end gap-8 lg:grid-cols-[1fr_auto] lg:gap-14">
-        <div>
-          <h2 className="text-4xl font-semibold tracking-[-0.03em] text-ink md:text-5xl">Outside the lab</h2>
-          <p className="mt-4 max-w-[60ch] text-lg leading-relaxed text-ink-2"><PhoneText short={outside.ledeShort}>{outside.lede}</PhoneText></p>
-        </div>
+        {bare ? (
+          <div className="max-lg:hidden" />
+        ) : (
+          <div>
+            <h2 className="text-4xl font-semibold tracking-[-0.03em] text-ink md:text-5xl">Outside the lab</h2>
+            <p className="mt-4 max-w-[60ch] text-lg leading-relaxed text-ink-2"><PhoneText short={outside.ledeShort}>{outside.lede}</PhoneText></p>
+          </div>
+        )}
         <div className="glass flex w-fit items-center gap-4 rounded-3xl p-3 pr-4 lg:w-[360px]">
           {/* eslint-disable-next-line @next/next/no-img-element -- static export, small pre-sized logo */}
           <img
