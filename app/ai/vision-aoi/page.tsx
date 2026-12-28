@@ -66,7 +66,7 @@ export default function VisionAoiCase() {
                 <div className="overflow-x-auto border border-line">
                   <table className="w-full min-w-[34rem] border-collapse text-[13px]">
                     <thead>
-                      <tr className="border-b border-line font-mono text-[10.5px] uppercase tracking-[0.05em] text-ink-3">
+                      <tr className="border-b border-line font-mono text-[12px] uppercase tracking-[0.05em] text-ink-3">
                         <th className="px-3 py-2 text-left font-normal">Part</th>
                         {limits.columns.map((c) => (
                           <th key={c} className="px-2 py-2 text-center font-normal">{c}</th>
@@ -78,7 +78,7 @@ export default function VisionAoiCase() {
                         <tr key={part} className="border-b border-line last:border-b-0">
                           <td className="px-3 py-1.5 text-ink-2">{part}</td>
                           {cells.map((c, i) => (
-                            <td key={i} className="px-2 py-1.5 text-center font-mono text-[11px]">
+                            <td key={i} className="px-2 py-1.5 text-center font-mono text-[12px]">
                               {c === "y" ? (
                                 <span className="text-[#30a46c]">caught</span>
                               ) : c === "n" ? (

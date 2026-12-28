@@ -46,7 +46,7 @@ export function PrintSteps({ steps, title }: { steps: { label: string; detail: s
                 </div>
               )}
               <p className="mt-2.5 flex items-baseline gap-2 px-0.5">
-                <span className="font-mono text-[11px] text-ink-3">{String(i + 1).padStart(2, "0")}</span>
+                <span className="font-mono text-[12px] text-ink-3">{String(i + 1).padStart(2, "0")}</span>
                 <span className="text-[14px] font-semibold tracking-tight text-ink">{s.label}</span>
               </p>
               <p className="px-0.5 text-[13px] leading-snug text-ink-3">{s.detail}</p>

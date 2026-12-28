@@ -89,7 +89,7 @@ export function RoleDetails({
             ))}
             {trained?.length ? (
               <div className="pt-2">
-                <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-ink-3">
+                <p className="font-mono text-[12px] uppercase tracking-[0.08em] text-ink-3">
                   Organizations trained in the lab ({trained.length})
                 </p>
                 <ul aria-label="Organizations trained in the lab" className="mt-3 grid grid-cols-3 gap-2">

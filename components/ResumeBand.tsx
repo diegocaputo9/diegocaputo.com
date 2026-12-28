@@ -61,7 +61,7 @@ export function ResumeBand() {
           ))}
         </ul>
       </div>
-      <p className="mt-8 border-t border-bg/20 pt-3 font-mono text-[11px] opacity-60">
+      <p className="mt-8 border-t border-bg/20 pt-3 font-mono text-[12px] opacity-60">
         Same facts in all three, ordered for the role. Résumés updated {site.resumesUpdated}.
       </p>
     </section>

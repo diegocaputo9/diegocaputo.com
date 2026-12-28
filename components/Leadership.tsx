@@ -41,7 +41,7 @@ export function Leadership() {
                     <p data-dot={l === "raised" ? "tint" : undefined} data-dot-enter={l === "raised" ? "0.84" : undefined} className="guide-tint num text-[36px] text-ink md:text-[46px]">
                       <CountUp value={v} />
                     </p>
-                    <p className="mt-1.5 font-mono text-[11px] uppercase tracking-[0.06em] text-accent">{l}</p>
+                    <p className="mt-1.5 font-mono text-[12px] uppercase tracking-[0.06em] text-accent">{l}</p>
                   </dd>
                 </div>
               ))}

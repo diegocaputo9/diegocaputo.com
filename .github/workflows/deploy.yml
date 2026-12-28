@@ -8,6 +8,8 @@ on:
   # and GitHub repositories without a code change
   schedule:
     - cron: "0 9 * * 1"
+    # New Year rebuild, so the footer's © year turns over on Jan 1
+    - cron: "15 5 1 1 *"
 
 permissions:
   contents: read

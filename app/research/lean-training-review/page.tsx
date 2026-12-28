@@ -65,7 +65,7 @@ export default function LeanTrainingReviewPage() {
         <div className="overflow-x-auto">
           <table className="w-full min-w-[36rem] border-collapse text-left text-[13.5px]">
             <thead>
-              <tr className="border-b border-ink font-mono text-[11px] uppercase tracking-[0.06em] text-ink-3">
+              <tr className="border-b border-ink font-mono text-[12px] uppercase tracking-[0.06em] text-ink-3">
                 {r.matrixHead.map((h) => (
                   <th key={h} className="py-2 pr-3 font-normal">{h}</th>
                 ))}

@@ -192,7 +192,7 @@ export function Nav() {
                   onClick={() => setMenuOpen(false)}
                   className={`flex items-baseline gap-3 py-3.5 text-[17px] ${active === l.id ? "text-ink" : "text-ink-2"}`}
                 >
-                  <span className="font-mono text-[11px] text-accent">0{i + 1}</span>
+                  <span className="font-mono text-[12px] text-accent">0{i + 1}</span>
                   {l.label}
                 </a>
               </li>
@@ -212,7 +212,7 @@ export function Nav() {
                       className="flex items-baseline justify-between gap-3 py-2 pl-6 text-[15px] text-ink-2"
                     >
                       {r.label}
-                      <span className="font-mono text-[10.5px] text-ink-3">{r.note}</span>
+                      <span className="font-mono text-[12px] text-ink-3">{r.note}</span>
                     </a>
                   </li>
                 ))}

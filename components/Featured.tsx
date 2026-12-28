@@ -54,7 +54,7 @@ export function Featured({ title = "Selected work", phoneCompact, asH1, intro }:
                         {st.live ? <LiveCount value={st.value} /> : st.value}
                         {st.live && <span aria-hidden className="live-dot absolute -right-3.5 top-1/2 -translate-y-1/2" />}
                       </p>
-                      <p className="mt-2 font-mono text-[11px] uppercase leading-snug tracking-[0.06em] text-ink-3">{st.label}</p>
+                      <p className="mt-2 font-mono text-[12px] uppercase leading-snug tracking-[0.06em] text-ink-3">{st.label}</p>
                     </dd>
                   </div>
                 ))}

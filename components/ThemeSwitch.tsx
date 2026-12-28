@@ -24,7 +24,7 @@ export function ThemeSwitch({ className = "" }: { className?: string }) {
     </button>
   );
   return (
-    <span role="group" aria-label="Color theme" className={`font-mono text-[11px] uppercase tracking-[0.06em] ${className}`}>
+    <span role="group" aria-label="Color theme" className={`font-mono text-[12px] uppercase tracking-[0.06em] ${className}`}>
       {item("light", "Light")}
       <span aria-hidden className="mx-1.5 text-ink-3">/</span>
       {item("dark", "Dark")}

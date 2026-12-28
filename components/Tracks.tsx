@@ -37,7 +37,7 @@ export function TrackDoors() {
                       <dt className="sr-only">{n.label}</dt>
                       <dd>
                         <span className="num block text-[30px] text-ink md:text-[40px]">{n.value}</span>
-                        <span className="mt-1 block font-mono text-[11px] uppercase tracking-[0.05em] text-accent">{n.unit}</span>
+                        <span className="mt-1 block font-mono text-[12px] uppercase tracking-[0.05em] text-accent">{n.unit}</span>
                       </dd>
                     </div>
                   ))}
@@ -112,7 +112,7 @@ export function LegoInspector() {
           alt="Vision AOI step editor: the start photo of a Lego Speed Champions chassis beside the golden photo with four gray wheel holders and two black wedge tiles added"
           className="block h-auto w-full"
         />
-        <p className="border-t border-line px-4 py-2.5 font-mono text-[11px] uppercase tracking-[0.05em] text-ink-3">
+        <p className="border-t border-line px-4 py-2.5 font-mono text-[12px] uppercase tracking-[0.05em] text-ink-3">
           Teaching a step: start photo, golden photo, then the app finds the new pieces
         </p>
       </Reveal>
@@ -141,7 +141,7 @@ export function LegoInspector() {
             alt="A real FAIL result: four gray parts boxed green, two black wedge tiles boxed red with the reason, looks like the build before this step, piece missing or moved"
             className="block h-auto w-full"
           />
-          <figcaption className="border-t border-line px-4 py-2.5 font-mono text-[11px] uppercase tracking-[0.05em] text-ink-3">
+          <figcaption className="border-t border-line px-4 py-2.5 font-mono text-[12px] uppercase tracking-[0.05em] text-ink-3">
             A real result: 4 of 6 pieces OK, and why the other 2 failed
           </figcaption>
         </figure>
@@ -156,7 +156,7 @@ export function LegoInspector() {
           <p className="font-mono text-[12px] uppercase tracking-[0.08em] text-ink-3">Built with</p>
           <ul className="mt-3 flex flex-wrap gap-2">
             {li.stack.map((s) => (
-              <li key={s} className="border border-line px-2 py-1 font-mono text-[11px] uppercase tracking-[0.04em] text-ink-2">{s}</li>
+              <li key={s} className="border border-line px-2 py-1 font-mono text-[12px] uppercase tracking-[0.04em] text-ink-2">{s}</li>
             ))}
           </ul>
         </div>

@@ -156,16 +156,16 @@ export function OpexWalkthrough() {
                   {step === 0 ? (
                     <>
                       <p className="text-[34px] font-semibold leading-none tracking-[-0.04em] text-ink md:text-[52px]">22 + 11</p>
-                      <p className="mt-2 font-mono text-[11px] uppercase tracking-[0.1em] text-ink-3 md:text-[12px]">reviews + voices</p>
+                      <p className="mt-2 font-mono text-[12px] uppercase tracking-[0.1em] text-ink-3">reviews + voices</p>
                     </>
                   ) : step === STEPS - 1 ? (
                     <>
                       <ArrowsClockwise size={44} className="mx-auto text-accent md:h-14 md:w-14" />
-                      <p className="mt-2 font-mono text-[11px] uppercase tracking-[0.1em] text-ink-3 md:text-[12px]">and again</p>
+                      <p className="mt-2 font-mono text-[12px] uppercase tracking-[0.1em] text-ink-3">and again</p>
                     </>
                   ) : (
                     <>
-                      <p className="font-mono text-[11px] uppercase tracking-[0.1em] text-ink-3 md:text-[12px]">Phase</p>
+                      <p className="font-mono text-[12px] uppercase tracking-[0.1em] text-ink-3">Phase</p>
                       <p className="text-[56px] font-semibold leading-none tracking-[-0.05em] text-ink md:text-[96px]">0{step}</p>
                     </>
                   )}

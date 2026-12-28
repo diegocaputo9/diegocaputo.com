@@ -38,7 +38,7 @@ export function Approach({ withIndustries = false }: { withIndustries?: boolean 
             <p className="mt-2 hidden text-[15px] leading-relaxed text-ink-2 sm:block">{s.text}</p>
             <ul className="mt-4 hidden flex-wrap gap-x-2 gap-y-2 sm:flex">
               {s.tools.map((t) => (
-                <li key={t} className="border border-line px-2 py-1 font-mono text-[11px] uppercase tracking-[0.04em] text-ink-2">
+                <li key={t} className="border border-line px-2 py-1 font-mono text-[12px] uppercase tracking-[0.04em] text-ink-2">
                   {t}
                 </li>
               ))}
@@ -80,10 +80,10 @@ export function IndustriesGrid({ className = "" }: { className?: string }) {
             <Reveal as="li" key={ind.name} delay={(i % 4) * 0.05} className="proof-bar border-b border-r border-line">
               <a href={ind.href} {...ext(ind.href)} className="group/ind relative flex h-full flex-col px-3.5 py-3 transition-colors hover:bg-ink/[0.03] sm:p-5 md:p-6">
               <ArrowUpRight size={14} aria-hidden className="absolute right-3 top-3 text-ink-3 opacity-0 transition-opacity group-hover/ind:opacity-100 sm:right-4 sm:top-4" />
-              <p className="font-mono text-[10px] uppercase tracking-[0.08em] text-ink-2 sm:text-[11px]">{ind.name}</p>
+              <p className="font-mono text-[12px] uppercase tracking-[0.08em] text-ink-2">{ind.name}</p>
               <p className="mt-2 flex flex-wrap items-baseline gap-x-2 sm:mt-5">
                 <span data-dot-item className="num text-[34px] text-ink sm:text-[44px] md:text-[52px]">{ind.value}</span>
-                {ind.unit && <span className="font-mono text-[10px] sm:text-[12px] uppercase tracking-[0.06em] text-accent">{ind.unit}</span>}
+                {ind.unit && <span className="font-mono text-[12px] uppercase tracking-[0.06em] text-accent">{ind.unit}</span>}
               </p>
               {/* phones: just the industry and its figure */}
               <p className="mt-3 hidden text-[14px] leading-snug text-ink-2 sm:block">{ind.text}</p>

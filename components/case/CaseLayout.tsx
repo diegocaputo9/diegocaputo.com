@@ -68,7 +68,7 @@ export function CaseShell({
             )}
             <ul className="mt-4 flex flex-wrap gap-1.5">
               {cs.tags.map((t) => (
-                <li key={t} className="border border-line px-2 py-0.5 font-mono text-[11px] text-ink-2">{t}</li>
+                <li key={t} className="border border-line px-2 py-0.5 font-mono text-[12px] text-ink-2">{t}</li>
               ))}
             </ul>
             <div className="mt-5 hidden border-t border-line pt-4 lg:block">
@@ -144,7 +144,7 @@ export function ResultTable({ rows, head = ["Test", "Outcome", "Detail"] }: { ro
     <div className="overflow-x-auto">
       <table className="w-full min-w-[28rem] border-collapse text-left text-[14px]">
         <thead>
-          <tr className="border-b border-ink font-mono text-[11px] uppercase tracking-[0.06em] text-ink-3">
+          <tr className="border-b border-ink font-mono text-[12px] uppercase tracking-[0.06em] text-ink-3">
             {head.map((h, i) => (
               <th key={h} className={`py-2 font-normal ${i < 2 ? "pr-3" : ""}`}>{h}</th>
             ))}

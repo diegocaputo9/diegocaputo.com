@@ -85,14 +85,14 @@ export function TerminalReplay({ chapters, note }: { chapters: Chapter[]; note: 
               role="tab"
               aria-selected={i === ch}
               onClick={() => go(i)}
-              className={`px-2 py-1 font-mono text-[11px] transition-colors ${i === ch ? "bg-ink text-bg" : "text-ink-3 hover:text-ink"}`}
+              className={`px-2 py-1 font-mono text-[12px] transition-colors ${i === ch ? "bg-ink text-bg" : "text-ink-3 hover:text-ink"}`}
             >
               {i + 1} · {c.title}
             </button>
           ))}
         </div>
         <div className="flex items-center gap-1">
-          <span className="hidden font-mono text-[11px] text-ink-3 sm:inline">{chapters[ch].tag}</span>
+          <span className="hidden font-mono text-[12px] text-ink-3 sm:inline">{chapters[ch].tag}</span>
           <button
             type="button"
             aria-label={done ? "Replay" : playing ? "Pause" : "Play"}
@@ -127,7 +127,7 @@ export function TerminalReplay({ chapters, note }: { chapters: Chapter[]; note: 
           </div>
         ))}
       </div>
-      <p className="border-t border-line px-3 py-2 font-mono text-[10.5px] text-ink-3">{note}</p>
+      <p className="border-t border-line px-3 py-2 font-mono text-[12px] text-ink-3">{note}</p>
     </div>
   );
 }

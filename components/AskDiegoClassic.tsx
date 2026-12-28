@@ -376,7 +376,7 @@ export function AskDiegoClassic() {
                     <ArrowUp size={16} weight="bold" />
                   </button>
                 </div>
-                <p className="mt-2 px-1 text-[11px] leading-snug text-[var(--ink-3)]">
+                <p className="mt-2 px-1 text-[12px] leading-snug text-[var(--ink-3)]">
                   AI can make mistakes.{" "}
                   <a href={MEET} className="underline underline-offset-2">
                     Set up a call or in-person meeting

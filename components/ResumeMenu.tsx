@@ -46,7 +46,7 @@ export function ResumeMenu() {
       </button>
       {open && (
         <div id="resume-menu" className="nav-bar absolute right-0 top-[calc(100%+8px)] z-50 w-[260px] border border-line p-1.5 shadow-[0_12px_32px_-12px_rgba(24,24,27,0.25)]">
-          <p className="px-2.5 pb-1.5 pt-1 font-mono text-[10.5px] uppercase tracking-[0.06em] text-ink-3">Same facts, three emphases</p>
+          <p className="px-2.5 pb-1.5 pt-1 font-mono text-[12px] uppercase tracking-[0.06em] text-ink-3">Same facts, three emphases</p>
           <ul>
             {site.resumes.map((r) => (
               <li key={r.id}>
@@ -57,7 +57,7 @@ export function ResumeMenu() {
                   className="group flex items-baseline justify-between gap-3 px-2.5 py-2 transition-colors hover:bg-[var(--grid)]"
                 >
                   <span className="text-[14px] text-ink">{r.label}</span>
-                  <span className="font-mono text-[10.5px] text-ink-3">{r.note}</span>
+                  <span className="font-mono text-[12px] text-ink-3">{r.note}</span>
                 </a>
               </li>
             ))}

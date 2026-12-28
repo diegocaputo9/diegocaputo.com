@@ -615,7 +615,7 @@ export function AskDiego() {
                     {busy ? <Stop size={14} weight="fill" /> : <ArrowUp size={16} weight="bold" />}
                   </button>
                 </div>
-                <p className="mt-1.5 text-center text-[11px] leading-snug text-[var(--ink-3)]">
+                <p className="mt-1.5 text-center text-[12px] leading-snug text-[var(--ink-3)]">
                   AI can make mistakes. Check the résumé, or email {site.links.email}.
                 </p>
               </form>

@@ -14,11 +14,11 @@
     "@phosphor-icons/react": "^2.1.10",
     "country-flag-icons": "1.6.20",
     "motion": "^14.10.1",
-    "next": "16.4.5",
+    "next": "16.5.3",
     "pdfjs-dist": "5.4.624",
-    "react": "19.3.0",
-    "react-dom": "19.3.0",
-    "simple-icons": "^16.36.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "simple-icons": "^16.42.0",
     "three": "^0.186.1"
   },
   "devDependencies": {
@@ -28,7 +28,7 @@
     "@types/react-dom": "^19",
     "@types/three": "^0.186.0",
     "eslint": "^9",
-    "eslint-config-next": "16.4.5",
+    "eslint-config-next": "16.5.3",
     "tailwindcss": "^4",
     "typescript": "^5"
   }
