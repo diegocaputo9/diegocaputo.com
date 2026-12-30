@@ -1,4 +1,16 @@
-import { ArrowUpRight } from "@phosphor-icons/react/dist/ssr";
+import {
+  ArrowRight,
+  ArrowUpRight,
+  Bank,
+  Car,
+  CellTower,
+  ForkKnife,
+  GraduationCap,
+  Lightning,
+  TreeEvergreen,
+  WashingMachine,
+} from "@phosphor-icons/react/dist/ssr";
+import type { Icon } from "@phosphor-icons/react";
 import { approach, industries } from "@/content/site";
 import { PhoneText } from "./PhoneText";
 import { Reveal } from "./Reveal";
@@ -36,7 +48,7 @@ export function Approach({ withIndustries = false }: { withIndustries?: boolean 
             {/* phones: one line under the title; wider screens: the full text, tools and proof */}
             <p className="ml-12 mt-0.5 text-[14px] leading-snug text-ink-2 sm:hidden">{s.short}</p>
             <p className="mt-2 hidden text-[15px] leading-relaxed text-ink-2 sm:block">
-              <StepText s={s} />
+              <StepText text={s.text} phrase={s.link?.text} href={s.link?.href} />
             </p>
             <ul className="mt-4 hidden flex-wrap gap-x-2 gap-y-2 sm:flex">
               {s.tools.map((t) => (
@@ -67,6 +79,18 @@ export function Approach({ withIndustries = false }: { withIndustries?: boolean 
 }
 
 
+// One thin line icon per industry (Phosphor, light weight), keyed by `icon` in content/site.ts.
+const INDUSTRY_ICONS: Record<string, Icon> = {
+  car: Car,
+  appliance: WashingMachine,
+  food: ForkKnife,
+  forest: TreeEvergreen,
+  electrical: Lightning,
+  telecom: CellTower,
+  bank: Bank,
+  education: GraduationCap,
+};
+
 // The industries he has worked in, one figure each: under How I work on
 // /operations, and at the top of the Experience page as a map of the roles.
 export function IndustriesGrid({ className = "" }: { className?: string }) {
@@ -82,6 +106,10 @@ export function IndustriesGrid({ className = "" }: { className?: string }) {
             <Reveal as="li" key={ind.name} delay={(i % 4) * 0.05} className="proof-bar border-b border-r border-line">
               <a href={ind.href} {...ext(ind.href)} className="group/ind relative flex h-full flex-col px-3.5 py-3 transition-colors hover:bg-ink/[0.03] sm:p-5 md:p-6">
               <ArrowUpRight size={14} aria-hidden className="absolute right-3 top-3 text-ink-3 opacity-0 transition-opacity group-hover/ind:opacity-100 sm:right-4 sm:top-4" />
+              {(() => {
+                const I = INDUSTRY_ICONS[ind.icon];
+                return I ? <I size={26} weight="light" aria-hidden className="mb-2.5 text-ink-2 transition-colors group-hover/ind:text-accent sm:mb-3.5 sm:size-8" /> : null;
+              })()}
               <p className="font-mono text-[12px] uppercase tracking-[0.08em] text-ink-2">{ind.name}</p>
               <p className="mt-2 flex flex-wrap items-baseline gap-x-2 sm:mt-5">
                 <span data-dot-item className="num text-[34px] text-ink sm:text-[44px] md:text-[52px]">{ind.value}</span>
@@ -97,17 +125,54 @@ export function IndustriesGrid({ className = "" }: { className?: string }) {
   );
 }
 
-// A step's text, with its `link` phrase (if any) linked to the example it names.
-function StepText({ s }: { s: { text: string; link?: { text: string; href: string } } }) {
-  const at = s.link ? s.text.indexOf(s.link.text) : -1;
-  if (!s.link || at < 0) return <>{s.text}</>;
+// A step's text, with one phrase (if any) linked to the example it names.
+function StepText({ text, phrase, href }: { text: string; phrase?: string; href?: string }) {
+  const at = phrase ? text.indexOf(phrase) : -1;
+  if (!phrase || !href || at < 0) return <>{text}</>;
   return (
     <>
-      {s.text.slice(0, at)}
-      <a href={s.link.href} className="text-ink underline decoration-line underline-offset-4 transition-colors hover:decoration-accent">
-        {s.link.text}
+      {text.slice(0, at)}
+      <a href={href} className="text-ink underline decoration-line underline-offset-4 transition-colors hover:decoration-accent">
+        {phrase}
       </a>
-      {s.text.slice(at + s.link.text.length)}
+      {text.slice(at + phrase.length)}
     </>
+  );
+}
+
+// Home page: How I work as one ruled strip under the work doors. Each step is its
+// number, title and one line; the full section (tools, proof figures, industries)
+// lives on /operations, linked from the strip.
+export function ApproachStrip() {
+  return (
+    <section id="approach" aria-labelledby="approach-title" className="mx-auto max-w-page px-5 pb-4 pt-10 md:px-8 md:pt-12">
+      <Reveal className="border-l border-t border-line">
+        <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 border-b border-r border-line px-5 py-3.5 md:px-8">
+          <h2 id="approach-title" className="font-mono text-[12px] uppercase tracking-[0.08em] text-ink-3">
+            {approach.label}
+          </h2>
+          <a href="/operations/#approach" className="group inline-flex items-center gap-1.5 text-[14px] font-medium text-ink">
+            <span className="underline decoration-line underline-offset-4 transition-colors group-hover:decoration-accent">See the method</span>
+            <ArrowRight size={14} aria-hidden className="transition-transform group-hover:translate-x-0.5" />
+          </a>
+        </div>
+        <ol data-dot="sweep" data-dot-sweep="underline" className="grid sm:grid-cols-2 xl:grid-cols-4">
+          {approach.steps.map((s, i) => (
+            <li key={s.title} className="border-b border-r border-line px-5 py-4 md:px-8 md:py-5">
+              <p className="flex items-baseline gap-3">
+                <span data-dot-item className="num text-[28px] leading-none text-accent">0{i + 1}</span>
+                <span className="text-[17px] font-semibold tracking-tight text-ink">{s.title}</span>
+                {i < approach.steps.length - 1 && (
+                  <ArrowRight size={14} aria-hidden className="ml-auto hidden self-center text-ink-3 xl:block" />
+                )}
+              </p>
+              <p className="mt-1.5 text-[14px] leading-snug text-ink-2">
+                <StepText text={s.short} phrase={s.link?.short} href={s.link?.href} />
+              </p>
+            </li>
+          ))}
+        </ol>
+      </Reveal>
+    </section>
   );
 }

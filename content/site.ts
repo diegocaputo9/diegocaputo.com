@@ -132,8 +132,8 @@ export const approach = {
       title: "Observe",
       short: "Walk the floor or a patient's path, map the flow, find where time goes.",
       text: "Start where the work happens, on a plant floor or along a clinic's patient path: walk the process with the people who run it, map the flow and find where time goes.",
-      // the phrase in `text` that links to its example
-      link: { text: "a clinic's patient path", href: "/ai/hts-audiology/" },
+      // the phrase in `text` (and in `short`, on the home strip) that links to its example
+      link: { text: "a clinic's patient path", short: "a patient's path", href: "/ai/hts-audiology/" },
       tools: ["Gemba walks", "Value stream maps", "Process flow"],
       proof: { value: "50", unit: "operators", label: "led on a plant floor, checking in with each one at the gemba", href: "/experience/#production-supervisor" },
     },
@@ -162,16 +162,17 @@ export const approach = {
 };
 
 // Industries he has worked in, each with one result and a quiet link to where
-// it is documented (news article, role, project or research).
+// it is documented (news article, role, project or research). `icon` picks its
+// line icon in components/Approach.tsx (INDUSTRY_ICONS).
 export const industries = [
-  { name: "Automotive", value: "55+", unit: "trained", text: "Honda Alabama Auto Plant engineers and managers trained in Lean in the Tiger Motors lab (2024, 2025).", href: "https://eng.auburn.edu/news/2025/05/honda-returns-to-auburn-for-lean-manufacturing-training.html" },
-  { name: "Appliances", value: "+65%", unit: "defect detection", text: "Improved the defect identification rate on a BSH Bosch vacuum production line with a Six Sigma DMAIC project, Germany 2026.", href: "/work/#international-lean-six-sigma-green-belt-programs" },
-  { name: "Food & beverage", value: "2", unit: "companies", text: "analyzed in a two-week program with the Germany 2026 cohort, closing with results at the Pax Bräu brewery.", href: "https://www.mainpost.de/rhoengrabfeld/kreuzberg/oberelsbach-prozess-turbo-in-oberelsbach-us-team-nimmt-pax-braeu-unter-die-lupe-und-findet-schnelle-loesungen-2-114220703" },
-  { name: "Forest products", value: "Kilns", unit: "bottleneck found", text: "Value stream mapped a partner sawmill from log arrival to the planer mill and found the dry kilns set the pace, for Auburn's Rural Partnership Institute.", href: "/work/#sawmill-process-diagnostics" },
-  { name: "Electrical manufacturing", value: "+14%", unit: "production flow", text: "Found and relieved the bottleneck with theory of constraints and value stream mapping, leading about 50 operators.", href: "/experience/#production-supervisor" },
-  { name: "Telecom", value: "12+→1", unit: "systems", text: "Helped design a new operational system on Netcracker at Claro for provisioning and maintaining B2C and B2B services, replacing 12+ separate systems.", href: "/experience/#engineer-iii-processes" },
-  { name: "Banking & finance", value: "1", unit: "week", text: "cut from every reporting cycle with reusable ETL pipelines and Power BI dashboards for a bank regulator.", href: "/experience/#data-specialist" },
-  { name: "Engineering education", value: "20+", unit: "organizations", text: "trained with the Tiger Motors platform I built, including Honda, GE Aerospace and Brose.", href: "/work/tiger-motors/" },
+  { name: "Automotive", icon: "car", value: "55+", unit: "trained", text: "Honda Alabama Auto Plant engineers and managers trained in Lean in the Tiger Motors lab (2024, 2025).", href: "https://eng.auburn.edu/news/2025/05/honda-returns-to-auburn-for-lean-manufacturing-training.html" },
+  { name: "Appliances", icon: "appliance", value: "+65%", unit: "defect detection", text: "Improved the defect identification rate on a BSH Bosch vacuum production line with a Six Sigma DMAIC project, Germany 2026.", href: "/work/#international-lean-six-sigma-green-belt-programs" },
+  { name: "Food & beverage", icon: "food", value: "2", unit: "companies", text: "analyzed in a two-week program with the Germany 2026 cohort, closing with results at the Pax Bräu brewery.", href: "https://www.mainpost.de/rhoengrabfeld/kreuzberg/oberelsbach-prozess-turbo-in-oberelsbach-us-team-nimmt-pax-braeu-unter-die-lupe-und-findet-schnelle-loesungen-2-114220703" },
+  { name: "Forest products", icon: "forest", value: "Kilns", unit: "bottleneck found", text: "Value stream mapped a partner sawmill from log arrival to the planer mill and found the dry kilns set the pace, for Auburn's Rural Partnership Institute.", href: "/work/#sawmill-process-diagnostics" },
+  { name: "Electrical manufacturing", icon: "electrical", value: "+14%", unit: "production flow", text: "Found and relieved the bottleneck with theory of constraints and value stream mapping, leading about 50 operators.", href: "/experience/#production-supervisor" },
+  { name: "Telecom", icon: "telecom", value: "12+→1", unit: "systems", text: "Helped design a new operational system on Netcracker at Claro for provisioning and maintaining B2C and B2B services, replacing 12+ separate systems.", href: "/experience/#engineer-iii-processes" },
+  { name: "Banking & finance", icon: "bank", value: "1", unit: "week", text: "cut from every reporting cycle with reusable ETL pipelines and Power BI dashboards for a bank regulator.", href: "/experience/#data-specialist" },
+  { name: "Engineering education", icon: "education", value: "20+", unit: "organizations", text: "trained with the Tiger Motors platform I built, including Honda, GE Aerospace and Brose.", href: "/work/tiger-motors/" },
 ];
 
 // The two tracks shown as "doors" on the home page and as page headers.

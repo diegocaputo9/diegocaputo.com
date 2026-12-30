@@ -27,7 +27,7 @@ const SKIP = new Set([
   "thumb", "thumbSet", "src", "srcSet", "imageSet", "mark", "logo", "position", "poster", "preview",
   "width", "height", "size", "visual", "level", "lang", "alt", "imageAlt", "credit", "short", "shortTitle",
   "bodyShort", "aiShort", "ledeShort", "cfAnalyticsToken", "inviteEndpoint", "portrait", "chatEndpoint",
-  "photo", "image", "video", "photos", "collage", "photoMore", "badge", "cta", "kind_",
+  "photo", "image", "video", "photos", "collage", "photoMore", "badge", "cta", "kind_", "icon",
 ]);
 const LINK_KEYS = new Set(["href", "url", "resume", "doi", "link", "pdf"]);
 

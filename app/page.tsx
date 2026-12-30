@@ -1,6 +1,6 @@
 import { HomeScroll } from "@/components/HomeScroll";
 import { About } from "@/components/About";
-import { Approach } from "@/components/Approach";
+import { ApproachStrip } from "@/components/Approach";
 import { Backdrop } from "@/components/Backdrop";
 import { Contact } from "@/components/Contact";
 import { Featured } from "@/components/Featured";
@@ -104,8 +104,9 @@ export default function Home() {
           <About />
           <Stats />
         </div>
-        <Approach />
         <TrackDoors />
+        {/* How I work, compact: the full section is on /operations */}
+        <ApproachStrip />
         <Speaking />
         <Featured phoneCompact />
         <ResearchSnippet />
