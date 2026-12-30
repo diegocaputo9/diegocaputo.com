@@ -88,7 +88,8 @@ add("About", `${SITE}/#about`, "About Diego", site.about);
 add("Numbers", `${SITE}/`, "Key numbers", site.stats.map((s) => `${s.value} ${s.unit} ${s.label}`));
 add("Teaching and speaking", `${SITE}/#speaking`, site.speaking.title, site.speaking);
 add("Featured", `${SITE}/#work`, "Featured work", site.featured);
-each("Projects", `${SITE}/#work`, site.projects);
+// a project with its own page links there; the rest go to the work grid
+site.projects.forEach((p) => add("Projects", p.caseStudy ? `${SITE}${p.caseStudy}` : `${SITE}/#work`, titleOf(p), p));
 each("Experience", `${SITE}/experience/`, site.experience);
 each("Leadership", `${SITE}/#leadership`, site.leadership);
 each("News coverage", `${SITE}/news/`, site.news);
