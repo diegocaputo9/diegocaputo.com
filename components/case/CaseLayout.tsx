@@ -6,7 +6,10 @@ import { Nav } from "@/components/Nav";
 import { SectionIndex } from "./SectionIndex";
 
 // Shared shell of the /ai project pages and /research paper pages: a pinned column (title, the result,
-// facts, section list) beside a scrolling column of numbered sections.
+// facts, section list) beside a scrolling column of numbered sections. On computers the pinned column
+// fits one screen (13-inch laptop included): the lede moves to the top of the reading column and the
+// section list runs in two columns. Windows under 800 px tall drop the tags and shrink the
+// title; if a window is shorter still, the column scrolls on its own.
 
 export type CaseHeader = {
   path: string;
@@ -44,16 +47,16 @@ export function CaseShell({
           <aside className="lg:sticky lg:top-[84px] lg:col-span-5 lg:max-h-[calc(100dvh-100px)] lg:self-start lg:overflow-y-auto">
             <p className="font-mono text-[12px] text-ink-3">{cs.path}</p>
             <span aria-hidden className="mt-3 block h-1.5 w-20 bg-accent" />
-            <h1 className="num mt-4 text-[56px] uppercase text-ink md:text-[72px]">{cs.title}</h1>
+            <h1 className="num mt-4 text-[56px] uppercase text-ink md:text-[72px] lg:text-[60px] lg:[@media(max-height:800px)]:text-[50px]">{cs.title}</h1>
             <p className="mt-3 text-[17px] font-medium leading-snug text-ink">{cs.subtitle}</p>
-            <p className="mt-3 text-[15px] leading-relaxed text-ink-2">{cs.lede}</p>
-            <span aria-hidden className="mt-6 block h-1 w-full bg-accent" />
-            <p className="mt-4 flex items-baseline gap-3">
-              <span className="num text-[64px] text-ink">{cs.headline.value}</span>
+            <p className="mt-3 text-[15px] leading-relaxed text-ink-2 lg:hidden">{cs.lede}</p>
+            <span aria-hidden className="mt-6 block h-1 w-full bg-accent lg:mt-5" />
+            <p className="mt-4 flex items-baseline gap-3 lg:mt-3">
+              <span className="num text-[64px] text-ink lg:text-[56px]">{cs.headline.value}</span>
               <span className="font-mono text-[12px] uppercase tracking-[0.06em] text-accent">{cs.headline.label}</span>
             </p>
-            <p className="mt-3 font-mono text-[12px] text-ink-3">{cs.headline.sub}</p>
-            <dl className="mt-5 grid grid-cols-[6.5rem_1fr] gap-x-3 gap-y-1.5 border-t border-line pt-4 font-mono text-[12px]">
+            <p className="mt-3 font-mono text-[12px] text-ink-3 lg:mt-2">{cs.headline.sub}</p>
+            <dl className="mt-5 lg:mt-4 grid grid-cols-[6.5rem_1fr] gap-x-3 gap-y-1.5 lg:[@media(max-height:800px)]:gap-y-1 border-t border-line pt-4 font-mono text-[12px]">
               {cs.facts.map(([k, v]) => (
                 <div key={k} className="contents">
                   <dt className="text-ink-3">{k}</dt>
@@ -66,17 +69,21 @@ export function CaseShell({
                 Read the full paper (PDF)
               </a>
             )}
-            <ul className="mt-4 flex flex-wrap gap-1.5">
+            <ul className="mt-4 flex flex-wrap gap-1.5 lg:[@media(max-height:800px)]:hidden">
               {cs.tags.map((t) => (
                 <li key={t} className="border border-line px-2 py-0.5 font-mono text-[12px] text-ink-2">{t}</li>
               ))}
             </ul>
-            <div className="mt-5 hidden border-t border-line pt-4 lg:block">
+            <div className="mt-4 hidden border-t border-line pt-3 lg:block">
               <SectionIndex sections={sections} />
             </div>
           </aside>
 
-          <article className="mt-12 space-y-14 lg:col-span-7 lg:mt-0">{children}</article>
+          <article className="mt-12 space-y-14 lg:col-span-7 lg:mt-0">
+            {/* computers: the lede opens the reading column, so the pinned column fits one screen */}
+            <p data-lede className="hidden text-[18px] leading-relaxed text-ink lg:block">{cs.lede}</p>
+            {children}
+          </article>
         </div>
         <BackButton fallback={back.href} />
       </main>

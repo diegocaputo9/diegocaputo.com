@@ -7,6 +7,7 @@
     "dev": "next dev",
     "prebuild": "node scripts/copy-pdfjs.mjs && node chatbot/build-knowledge.mjs",
     "build": "next build",
+    "postbuild": "node chatbot/build-knowledge.mjs",
     "start": "next start",
     "lint": "eslint"
   },

@@ -29,7 +29,8 @@ export function SectionIndex({ sections }: { sections: { id: string; label: stri
   }, [sections]);
   return (
     <nav aria-label="On this page">
-      <ol className="space-y-1">
+      {/* two columns, read down: 01-04 left, 05-08 right */}
+      <ol className="grid grid-flow-col grid-cols-2 gap-x-4 gap-y-1" style={{ gridTemplateRows: `repeat(${Math.ceil(sections.length / 2)}, auto)` }}>
         {sections.map((s, i) => (
           <li key={s.id}>
             <a
