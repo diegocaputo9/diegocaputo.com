@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ArrowRight, CheckCircle } from "@phosphor-icons/react";
 import { site } from "@/content/site";
 
@@ -12,6 +12,7 @@ export const REASONS = [
   "AI product role",
   "Consulting or Lean project",
   "Speaking or teaching",
+  "Website project",
   "Something else",
 ];
 
@@ -23,6 +24,11 @@ const label = "mb-2 block font-mono text-[12px] uppercase tracking-[0.08em] text
 // (chat Worker /invite, which emails Diego through Resend, Reply-To the visitor).
 export function ContactForm() {
   const [status, setStatus] = useState<Status>("idle");
+  // /contact/?reason=website (the hero's website line) opens with "Website project" chosen
+  const reasonRef = useRef<HTMLSelectElement>(null);
+  useEffect(() => {
+    if (new URLSearchParams(location.search).get("reason") === "website" && reasonRef.current) reasonRef.current.value = "Website project";
+  }, []);
   const [sentTo, setSentTo] = useState("");
 
   async function submit(e: React.FormEvent<HTMLFormElement>) {
@@ -83,7 +89,7 @@ export function ContactForm() {
       </div>
       <div className="mt-5">
         <label htmlFor="ct-reason" className={label}>Role or reason</label>
-        <select id="ct-reason" name="reason" required defaultValue="" className={`${field} h-12`}>
+        <select ref={reasonRef} id="ct-reason" name="reason" required defaultValue="" className={`${field} h-12`}>
           <option value="" disabled>Choose one</option>
           {REASONS.map((r) => (
             <option key={r}>{r}</option>

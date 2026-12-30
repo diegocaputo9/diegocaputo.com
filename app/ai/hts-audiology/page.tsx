@@ -75,7 +75,11 @@ export default function HtsAudiologyCase() {
             "Google Search Console, set up before launch so search clicks and position have a starting point.",
           ]}
         />
-        <p>The figures go here with the results, once the new site has been live long enough to compare.</p>
+        <p>
+          First comparison, before launch: Google Lighthouse on a phone scores the old home page 86 for accessibility
+          and the rebuilt one 100. The rest of the figures go here with the results, once the new site has been live long
+          enough to compare.
+        </p>
       </Section>
 
       <Section id="analyze" n={3} title="Analyze">

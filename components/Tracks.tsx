@@ -47,7 +47,36 @@ export function TrackDoors() {
           );
         })}
       </ul>
+      <Reveal>
+        <LiveSites className="border-b border-l border-r border-line px-5 py-3.5 md:px-8" />
+      </Reveal>
     </section>
+  );
+}
+
+// "Live sites I built": one ruled row of working sites, under the doors on home and the /ai header.
+export function LiveSites({ className = "" }: { className?: string }) {
+  return (
+    <p className={`flex flex-wrap items-baseline gap-x-5 gap-y-2 text-[14px] ${className}`}>
+      <span className="font-mono text-[12px] uppercase tracking-[0.08em] text-ink-3">Live sites I built</span>
+      {tracks.ai.sites.map((s) => (
+        <span key={s.label} className="inline-flex items-baseline gap-1.5">
+          {"href" in s && s.href ? (
+            <a
+              href={s.href}
+              {...ext(s.href)}
+              className="font-medium text-ink underline decoration-line underline-offset-4 transition-colors hover:decoration-accent"
+            >
+              {s.label}
+              {s.href.startsWith("http") && <ArrowUpRight size={12} aria-hidden className="ml-0.5 inline align-[-1px] text-ink-3" />}
+            </a>
+          ) : (
+            <span className="font-medium text-ink">{s.label}</span>
+          )}
+          <span className="text-[13px] text-ink-3">{s.note}</span>
+        </span>
+      ))}
+    </p>
   );
 }
 
@@ -78,6 +107,11 @@ export function TrackHeader({ track }: { track: Key }) {
           </Reveal>
         ))}
       </ul>
+      {track === "ai" && (
+        <Reveal>
+          <LiveSites className="border-b border-l border-r border-line px-5 py-3.5 md:px-6" />
+        </Reveal>
+      )}
     </header>
   );
 }

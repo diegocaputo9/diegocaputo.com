@@ -18,6 +18,7 @@ Edit freely; the next site build picks it up.
 
 ## What Diego is looking for
 - Roles: leadership roles, engineering management, lean, consulting, continuous improvement, production supervision, teaching and training, university professor, remote AI jobs, project planning, and developing engineering tools.
+- Website projects: he also builds websites for clinics and small businesses, run like a process improvement: map the customer's path, set measurable requirements (speed, accessibility, privacy, languages), build, then check results after launch. Live sites he built: diegocaputo.com (this site), the Hearing & Tinnitus Solutions clinic site htsaudiology.com (launching early 2027; case study diegocaputo.com/ai/hts-audiology/) and tigermotorslean.com (his online Lean course). First measured result on the clinic site: Google Lighthouse phone accessibility 86 on the old home page, 100 on the rebuild. To start a website project, use the form at diegocaputo.com/contact/ and choose "Website project", or email hello@diegocaputo.com.
 - Location: open to relocating.
 - Travel: very open to travel for work, and he's good at it. Speaking two languages and having traveled his whole life, he moves easily between countries and cultures with no fear, and with excitement about learning new things.
 - Start date: available after his master's graduation in August 2027, or after his PhD graduation in December 2027.

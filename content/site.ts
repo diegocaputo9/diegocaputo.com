@@ -14,7 +14,7 @@ export const site = {
   // about 900 x 1125) in /public, e.g. "/portrait.webp". Empty = placeholder.
   portrait: "",
   intro:
-    "PhD student at Auburn University. I teach lean manufacturing, lead improvement projects, and build AI-assisted tools for industrial engineering.",
+    "PhD student at Auburn University. I teach lean manufacturing, lead improvement projects, and build AI-assisted tools for industrial engineering and process-first websites.",
   focus: ["Lean manufacturing", "Six Sigma / DMAIC", "AI in industrial engineering", "Engineering education"],
   // Cloudflare Web Analytics site tag (public, it ships in the page HTML)
   cfAnalyticsToken: "65d6b6c92bab4c4ea35b1b1d99d177dc",
@@ -41,6 +41,8 @@ export const site = {
   // entries to Diego through Resend, Reply-To the visitor (chatbot/worker/src/invite.js)
   // the line under the hero buttons and the headline of /contact/
   lookingFor: "Looking for AI Engineering, Research, AI Product, Consulting and Lean Specialist roles",
+  // the quieter line under it: website work, opens /contact/ with "Website project" chosen
+  alsoOffer: "Also: websites for clinics and small businesses, built like a process improvement. Let's talk",
   inviteEndpoint: "https://ask-diego.diegocaputo9.workers.dev/invite",
   // "Ask about Diego" chat (components/AskDiego.tsx, backend in chatbot/worker).
   // Empty string hides the chat.
@@ -183,7 +185,15 @@ export const tracks = {
     numbers: [
       { value: "29/29", unit: "defects caught", label: "by the vision AOI in simulated tests, 0 false alarms", href: "#vision-aoi" },
       { value: "1st", unit: "place, INCOSE", label: "INCOSE Systems Showdown 2026 with ChapterCore", href: "https://eng.auburn.edu/news/2026/04/ise-grad-student-wins-systems-showdown-competition" },
-      { value: "112+", unit: "online learners", label: "in Tiger Motors, the online Lean course I built, and growing", href: "/work/tiger-motors/" },
+      { value: "86→100", unit: "accessibility", label: "clinic website rebuild, Google Lighthouse on phones: old home page 86, new 100", href: "/ai/hts-audiology/#measure" },
+    ],
+    // "Live sites I built", under the doors on home and the /ai header. No href = this site.
+    // TODO after the clinic launch: point htsaudiology.com at https://htsaudiology.com
+    // (it links to the case study while the domain still serves the old WordPress site).
+    sites: [
+      { label: "diegocaputo.com", note: "this site" },
+      { label: "htsaudiology.com", note: "clinic, launching 2027", href: "/ai/hts-audiology/" },
+      { label: "tigermotorslean.com", note: "online Lean course", href: "https://tigermotorslean.com" },
     ],
   },
   ops: {
