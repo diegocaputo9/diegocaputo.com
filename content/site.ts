@@ -42,7 +42,7 @@ export const site = {
   // the line under the hero buttons and the headline of /contact/
   lookingFor: "Looking for AI Engineering, Research, AI Product, Consulting and Lean Specialist roles",
   // the quieter line under it: website work, opens /contact/ with "Website project" chosen
-  alsoOffer: "Also: websites for clinics and small businesses, built like a process improvement. Let's talk",
+  alsoOffer: "Also: websites for businesses and organizations, built like a process improvement. Let's talk",
   inviteEndpoint: "https://ask-diego.diegocaputo9.workers.dev/invite",
   // "Ask about Diego" chat (components/AskDiego.tsx, backend in chatbot/worker).
   // Empty string hides the chat.
