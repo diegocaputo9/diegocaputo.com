@@ -128,8 +128,10 @@ export const approach = {
   steps: [
     {
       title: "Observe",
-      short: "Walk the floor, map the flow, find where time goes.",
-      text: "Start on the floor: walk the process with the people who run it, map the flow and find where time goes.",
+      short: "Walk the floor or a patient's path, map the flow, find where time goes.",
+      text: "Start where the work happens, on a plant floor or along a clinic's patient path: walk the process with the people who run it, map the flow and find where time goes.",
+      // the phrase in `text` that links to its example
+      link: { text: "a clinic's patient path", href: "/ai/hts-audiology/" },
       tools: ["Gemba walks", "Value stream maps", "Process flow"],
       proof: { value: "50", unit: "operators", label: "led on a plant floor, checking in with each one at the gemba", href: "/experience/#production-supervisor" },
     },
@@ -524,6 +526,28 @@ export const projects: Project[] = [
       poster: "/work/kanban/heijunka-kanban-poster.webp",
       label: "Screen recording of the Tiger Motors Digital Heijunka and Kanban system: the instructor starts a run, the heijunka board releases a batch, station screens show which model to build against takt, and the live OEE board fills in",
       credit: "Digital Heijunka & Kanban for the Tiger Motors lab: heijunka release, station screens, live OEE",
+    },
+  },
+  {
+    title: "Clinic value stream: Hearing & Tinnitus Solutions",
+    track: "ai",
+    kind: "Web platform · healthcare",
+    caseStudy: "/ai/hts-audiology/",
+    year: "2026",
+    summary:
+      "A DMAIC project for Dr. Robert Melton's audiology practice in Pagosa Springs, Colorado: I mapped a new patient's path from a Google search to a booked visit, measured the old website, and rebuilt it to remove the waste at each step. Fast pages on a phone signal, Call and Book always in thumb reach, readable text for older patients, full English and Spanish, and no patient data stored. At htsaudiology.com, with a control plan checked 30 and 90 days after launch.",
+    short: "Value stream mapped a clinic's path from search to booked visit and rebuilt its website around it: fast, bilingual, accessible, no patient data stored.",
+    size: "md",
+    visual: "ai",
+    photo: {
+      thumb: "/work/hts/hts-site-1200.webp",
+      thumbSet: "/work/hts/hts-site-1200.webp 1200w, /work/hts/hts-site-2400.webp 2400w",
+      src: "/work/hts/hts-site-2400.webp",
+      alt: "The Hearing & Tinnitus Solutions website on a computer, with the headline Life sounds better connected, and on a phone, with Dr. Robert Melton's portrait and the Call us and Book a visit bar",
+      caption: "Hearing & Tinnitus Solutions: the rebuilt clinic website on a computer and a phone",
+      credit: "Hearing & Tinnitus Solutions, htsaudiology.com: computer and phone",
+      width: 2400,
+      height: 1600,
     },
   },
   {

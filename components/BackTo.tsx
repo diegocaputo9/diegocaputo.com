@@ -31,6 +31,7 @@ const NAMES: Record<string, string> = {
   "/ai/digital-kanban/": "Digital Kanban",
   "/ai/chaptercore/": "ChapterCore",
   "/ai/ai-agent/": "AI agent",
+  "/ai/hts-audiology/": "Clinic value stream",
   "/research/opex-framework/": "OpEx framework",
   "/research/lean-training-review/": "Lean training review",
   "/research/tiger-motors-platform/": "Platform paper",

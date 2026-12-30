@@ -35,7 +35,9 @@ export function Approach({ withIndustries = false }: { withIndustries?: boolean 
             </h3>
             {/* phones: one line under the title; wider screens: the full text, tools and proof */}
             <p className="ml-12 mt-0.5 text-[14px] leading-snug text-ink-2 sm:hidden">{s.short}</p>
-            <p className="mt-2 hidden text-[15px] leading-relaxed text-ink-2 sm:block">{s.text}</p>
+            <p className="mt-2 hidden text-[15px] leading-relaxed text-ink-2 sm:block">
+              <StepText s={s} />
+            </p>
             <ul className="mt-4 hidden flex-wrap gap-x-2 gap-y-2 sm:flex">
               {s.tools.map((t) => (
                 <li key={t} className="border border-line px-2 py-1 font-mono text-[12px] uppercase tracking-[0.04em] text-ink-2">
@@ -92,5 +94,20 @@ export function IndustriesGrid({ className = "" }: { className?: string }) {
           ))}
         </ul>
     </div>
+  );
+}
+
+// A step's text, with its `link` phrase (if any) linked to the example it names.
+function StepText({ s }: { s: { text: string; link?: { text: string; href: string } } }) {
+  const at = s.link ? s.text.indexOf(s.link.text) : -1;
+  if (!s.link || at < 0) return <>{s.text}</>;
+  return (
+    <>
+      {s.text.slice(0, at)}
+      <a href={s.link.href} className="text-ink underline decoration-line underline-offset-4 transition-colors hover:decoration-accent">
+        {s.link.text}
+      </a>
+      {s.text.slice(at + s.link.text.length)}
+    </>
   );
 }
