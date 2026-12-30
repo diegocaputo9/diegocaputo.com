@@ -126,7 +126,7 @@ const decode = (t) =>
     .replace(/&#(\d+);/g, (_, d) => String.fromCodePoint(+d));
 const htmlText = (h) =>
   decode(
-    h.replace(/<\/span>\s*<span/gi, "</span> <span").replace(/<(script|style|svg|noscript)[\s\S]*?<\/\1>/gi, "").replace(/<!--[\s\S]*?-->/g, "")
+    h.replace(/<(span|p)[^>]*aria-hidden="true"[^>]*>[^<]*<\/\1>/gi, "").replace(/<\/span>\s*<span/gi, "</span> <span").replace(/<(script|style|svg|noscript)[\s\S]*?<\/\1>/gi, "").replace(/<!--[\s\S]*?-->/g, "")
       .replace(/<li[^>]*>/gi, "\n- ").replace(/<\/dt>/gi, ": ").replace(/<\/t[dh]>/gi, " | ")
       .replace(/<(br|\/p|\/div|\/h\d|\/dd|\/tr|\/ul|\/ol|\/figcaption|\/dl)[^>]*>/gi, "\n")
       .replace(/<[^>]+>/g, ""),

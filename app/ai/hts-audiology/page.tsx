@@ -94,11 +94,11 @@ export default function HtsAudiologyCase() {
                 </p>
                 <p className="flex gap-2 px-3 pt-2.5 text-[13px] leading-snug text-ink-2">
                   <span aria-hidden className="mt-[0.45em] h-1.5 w-1.5 shrink-0 bg-[#e5484d]" />
-                  {s.waste}
+                  <span><span className="sr-only">Waste at {s.step}: </span>{s.waste}</span>
                 </p>
                 <p className="mt-auto flex gap-2 px-3 pb-3 pt-2.5 text-[13px] leading-snug text-ink">
                   <span aria-hidden className="mt-[0.45em] h-1.5 w-1.5 shrink-0 bg-accent" />
-                  {s.fix}
+                  <span><span className="sr-only">Countermeasure at {s.step}: </span>{s.fix}</span>
                 </p>
               </li>
             ))}
