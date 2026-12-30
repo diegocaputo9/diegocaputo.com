@@ -8,8 +8,8 @@ import { SectionIndex } from "./SectionIndex";
 // Shared shell of the /ai project pages and /research paper pages: a pinned column (title, the result,
 // facts, section list) beside a scrolling column of numbered sections. On computers the pinned column
 // fits one screen (13-inch laptop included): the lede moves to the top of the reading column and the
-// section list runs in two columns. Windows under 800 px tall drop the tags and shrink the
-// title; if a window is shorter still, the column scrolls on its own.
+// section list runs in two columns. Windows under 860 px tall drop the tags and shrink the
+// title, under 720 px the result's note and under 700 px the section list too; if a window is shorter still, the column scrolls on its own.
 
 export type CaseHeader = {
   path: string;
@@ -38,16 +38,22 @@ export function CaseShell({
       <Backdrop />
       <Nav />
       <main id="main" tabIndex={-1} className="relative isolate pt-12 outline-none md:pt-16">
-        <div className="mx-auto max-w-page px-5 pt-16 md:px-8">
+        {/* phones and tablets: the back link above the page */}
+        <div className="mx-auto max-w-page px-5 pt-16 md:px-8 lg:hidden">
           {/* back to the page the visitor came from; opened directly, the section page */}
           <BackTo fallback={back} />
         </div>
 
-        <div className="mx-auto max-w-page px-5 pb-10 pt-6 md:px-8 lg:grid lg:grid-cols-12 lg:gap-12">
-          <aside className="lg:sticky lg:top-[84px] lg:col-span-5 lg:max-h-[calc(100dvh-100px)] lg:self-start lg:overflow-y-auto">
+        {/* computers: the pinned column starts where it pins (top 96 px), so it never moves until the
+            reading column ends; then it rides up into the footer with the rest of the page */}
+        <div className="mx-auto max-w-page px-5 pb-10 pt-6 md:px-8 lg:grid lg:grid-cols-12 lg:gap-12 lg:pt-8">
+          <aside className="lg:sticky lg:top-[96px] lg:col-span-5 lg:max-h-[calc(100dvh-112px)] lg:self-start lg:overflow-y-auto">
+            <div className="mb-5 hidden lg:block">
+              <BackTo fallback={back} />
+            </div>
             <p className="font-mono text-[12px] text-ink-3">{cs.path}</p>
             <span aria-hidden className="mt-3 block h-1.5 w-20 bg-accent" />
-            <h1 className="num mt-4 text-[56px] uppercase text-ink md:text-[72px] lg:text-[60px] lg:[@media(max-height:800px)]:text-[50px]">{cs.title}</h1>
+            <h1 className="num mt-4 text-[56px] uppercase text-ink md:text-[72px] lg:text-[60px] lg:[@media(max-height:860px)]:text-[50px]">{cs.title}</h1>
             <p className="mt-3 text-[17px] font-medium leading-snug text-ink">{cs.subtitle}</p>
             <p className="mt-3 text-[15px] leading-relaxed text-ink-2 lg:hidden">{cs.lede}</p>
             <span aria-hidden className="mt-6 block h-1 w-full bg-accent lg:mt-5" />
@@ -55,8 +61,8 @@ export function CaseShell({
               <span className="num text-[64px] text-ink lg:text-[56px]">{cs.headline.value}</span>
               <span className="font-mono text-[12px] uppercase tracking-[0.06em] text-accent">{cs.headline.label}</span>
             </p>
-            <p className="mt-3 font-mono text-[12px] text-ink-3 lg:mt-2">{cs.headline.sub}</p>
-            <dl className="mt-5 lg:mt-4 grid grid-cols-[6.5rem_1fr] gap-x-3 gap-y-1.5 lg:[@media(max-height:800px)]:gap-y-1 border-t border-line pt-4 font-mono text-[12px]">
+            <p className="mt-3 font-mono text-[12px] text-ink-3 lg:mt-2 lg:[@media(max-height:720px)]:hidden">{cs.headline.sub}</p>
+            <dl className="mt-5 lg:mt-4 grid grid-cols-[6.5rem_1fr] gap-x-3 gap-y-1.5 lg:[@media(max-height:860px)]:gap-y-1 border-t border-line pt-4 font-mono text-[12px]">
               {cs.facts.map(([k, v]) => (
                 <div key={k} className="contents">
                   <dt className="text-ink-3">{k}</dt>
@@ -69,17 +75,17 @@ export function CaseShell({
                 Read the full paper (PDF)
               </a>
             )}
-            <ul className="mt-4 flex flex-wrap gap-1.5 lg:[@media(max-height:800px)]:hidden">
+            <ul className="mt-4 flex flex-wrap gap-1.5 lg:[@media(max-height:860px)]:hidden">
               {cs.tags.map((t) => (
                 <li key={t} className="border border-line px-2 py-0.5 font-mono text-[12px] text-ink-2">{t}</li>
               ))}
             </ul>
-            <div className="mt-4 hidden border-t border-line pt-3 lg:block">
+            <div className="mt-4 hidden border-t border-line pt-3 lg:block lg:[@media(max-height:700px)]:hidden">
               <SectionIndex sections={sections} />
             </div>
           </aside>
 
-          <article className="mt-12 space-y-14 lg:col-span-7 lg:mt-0">
+          <article className="mt-12 space-y-14 lg:col-span-7 lg:mt-0 lg:pt-10">
             {/* computers: the lede opens the reading column, so the pinned column fits one screen */}
             <p data-lede className="hidden text-[18px] leading-relaxed text-ink lg:block">{cs.lede}</p>
             {children}
