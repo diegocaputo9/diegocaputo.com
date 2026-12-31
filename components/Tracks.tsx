@@ -2,6 +2,7 @@ import { ArrowRight, ArrowUpRight } from "@phosphor-icons/react/dist/ssr";
 import Link from "next/link";
 import { legoInspector, tracks } from "@/content/site";
 import { Reveal } from "./Reveal";
+import { VisionFeed } from "./VisionFeed";
 
 type Key = keyof typeof tracks;
 const ext = (href: string) => (href.startsWith("http") ? { target: "_blank", rel: "noreferrer" } : {});
@@ -165,18 +166,10 @@ export function LegoInspector() {
         ))}
       </dl>
       <div className="mt-8 grid gap-8 md:grid-cols-2">
-        <figure className="border border-line">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/work/lego-inspector/result-fail.webp"
-            width={726}
-            height={672}
-            loading="lazy"
-            alt="A real FAIL result: four gray parts boxed green, two black wedge tiles boxed red with the reason, looks like the build before this step, piece missing or moved"
-            className="block h-auto w-full"
-          />
+        <figure className="self-start border border-line">
+          <VisionFeed />
           <figcaption className="border-t border-line px-4 py-2.5 font-mono text-[12px] uppercase tracking-[0.05em] text-ink-3">
-            A real result: 4 of 6 pieces OK, and why the other 2 failed
+            Six real inspections replayed: 3 pass, 3 fail, each piece OK or NG
           </figcaption>
         </figure>
         <ul className="divide-y divide-line self-start border-y border-line">

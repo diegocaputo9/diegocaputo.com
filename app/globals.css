@@ -1555,3 +1555,18 @@ html.intro .t-caret:not([data-state="gone"]) {
 @media (prefers-reduced-motion: reduce) {
   .now-dot::after { animation: none; }
 }
+
+/* Vision AOI live feed (components/VisionFeed): handheld drift, capture flash,
+   scan line, box lock-on and verdict pop. */
+@keyframes vf-drift { 0% { transform: scale(1.04) translate(0.4%, 0.2%); } 50% { transform: scale(1.055) translate(-0.5%, 0.4%); } 100% { transform: scale(1.04) translate(0.2%, -0.4%); } }
+@keyframes vf-flash { from { opacity: 0.55; } to { opacity: 0; } }
+@keyframes vf-scan { from { top: 0; opacity: 1; } to { top: 100%; opacity: 0.2; } }
+@keyframes vf-lock { from { transform: scale(1.6); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes vf-pop { from { transform: scale(0.92); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes vf-blink { 50% { opacity: 0.2; } }
+.vf-drift { animation: vf-drift 9s ease-in-out infinite alternate; }
+.vf-flash { animation: vf-flash 260ms ease-out both; pointer-events: none; }
+.vf-scan { animation: vf-scan 520ms linear both; box-shadow: 0 0 12px 2px rgb(56 189 248 / 0.6); }
+.vf-lock { animation: vf-lock 240ms var(--glide) both; }
+.vf-pop { animation: vf-pop 200ms var(--glide) both; }
+.vf-blink { animation: vf-blink 1.2s steps(1) infinite; }

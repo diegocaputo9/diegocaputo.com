@@ -4,6 +4,7 @@ import { anchorId, projects, type Project } from "@/content/site";
 import { caseStudy as visionAoi } from "@/content/cases/legoInspector";
 import { GlassCard } from "./GlassCard";
 import { Reveal } from "./Reveal";
+import { VisionFeed } from "./VisionFeed";
 
 // /work/: every project after the Tiger Motors card, one wide card each, in the
 // same glass style. The whole card opens the project's own page: its case study
@@ -15,7 +16,7 @@ const trackPage: Record<Project["track"], { href: string; label: string }> = {
   teach: { href: "/teaching/", label: "Teaching" },
 };
 
-type Item = { title: string; kind: string; year: string; text: string; href: string; where: string; img?: string; alt?: string };
+type Item = { title: string; kind: string; year: string; text: string; href: string; where: string; img?: string; alt?: string; feed?: boolean };
 
 const pic = (p: Project) =>
   p.photo ? { img: p.photo.thumb, alt: p.photo.alt }
@@ -42,8 +43,7 @@ export const workItems: Item[] = [
     text: visionAoi.lede,
     href: "/ai/vision-aoi/",
     where: "Case study",
-    img: "/work/lego-inspector/teach-step.webp",
-    alt: "Vision AOI teaching a build step from one golden photo",
+    feed: true, // the live inspection replay instead of a photo
   },
 ];
 
@@ -58,7 +58,9 @@ export function WorkList() {
                 <div
                   className={`relative aspect-[16/9] overflow-hidden rounded-panel border border-line bg-[var(--grid)] md:rounded-2xl ${i % 2 ? "lg:order-2" : ""}`}
                 >
-                  {w.img ? (
+                  {w.feed ? (
+                    <VisionFeed className="h-full w-full" />
+                  ) : w.img ? (
                     // eslint-disable-next-line @next/next/no-img-element -- static export, pre-sized WebP thumbs
                     <img
                       src={w.img}
