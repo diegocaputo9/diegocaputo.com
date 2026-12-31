@@ -1508,3 +1508,50 @@ html.intro .t-caret:not([data-state="gone"]) {
   animation-play-state: paused !important;
 }
 
+
+/* Places I've been (components/Places.tsx): each name is underlined in a quiet
+   line that takes on the place's own color (--here) when pointed at or chosen. */
+.place-name {
+  color: var(--ink);
+  font: inherit;
+  line-height: 1.25;
+  border-bottom: 2px solid var(--line);
+  border-bottom-color: color-mix(in oklab, var(--ink) 14%, transparent);
+  transition: border-color 180ms var(--glide), color 180ms var(--glide);
+  cursor: pointer;
+}
+.place-name:hover,
+.place-name[aria-pressed="true"],
+.place-name:focus-visible {
+  border-bottom-color: var(--here);
+}
+.place-name:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* the live dot on the "right now" chip */
+.now-dot {
+  position: relative;
+  width: 9px;
+  height: 9px;
+  flex: none;
+  border-radius: 50%;
+  background: #22a06b;
+}
+.now-dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: #22a06b;
+  animation: now-pulse 2.2s var(--glide) infinite;
+}
+@keyframes now-pulse {
+  from { transform: scale(1); opacity: 0.55; }
+  to { transform: scale(3.2); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .now-dot::after { animation: none; }
+}

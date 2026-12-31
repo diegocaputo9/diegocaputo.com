@@ -104,6 +104,19 @@ for (const [k, v] of Object.entries(site.outside)) {
 add("Outside the lab", `${SITE}/#outside`, "Outside the lab", {
   title: site.outside.title, lede: site.outside.lede, brand: site.outside.brand,
 });
+// places he has been (the globe on /outside/) and his AI coding token count (the hero card)
+{
+  const places = JSON.parse(readFileSync(join(root, "content/places.json"), "utf8"));
+  const tokens = JSON.parse(readFileSync(join(root, "content/tokens.json"), "utf8"));
+  const states = places.states.list.map((x) => x.name);
+  add("Outside the lab", `${SITE}/outside/#places`, "Places I've been", {
+    text: `So far Diego has been to ${places.countries.map((c) => c.name).join(", ")} and the United States, where he has been to ${states.length} state${states.length === 1 ? "" : "s"}: ${states.join(", ")}. The Outside the lab page shows them on an interactive globe.`,
+    rightNow: `Right now he is in ${places.now.city}, ${places.now.country}. He is based in ${site.site.location} for his PhD at Auburn University.`,
+  });
+  add("AI engineering", `${SITE}/`, "Claude Code and Codex tokens", {
+    text: `Diego has used about ${(tokens.total / 1e9).toFixed(1)} billion tokens with AI coding agents (Claude Code and OpenAI Codex) as of ${tokens.date}, counted from his local session logs (input, output and cached tokens). Claude Code: about ${(tokens.claude / 1e9).toFixed(1)} billion. Codex: about ${(tokens.codex / 1e6).toFixed(1)} million. The count is shown on the home page.`,
+  });
+}
 add("Research", `${SITE}/research/`, "Research focus", research.researchIntro);
 each("Publications", `${SITE}/research/`, research.papers);
 add("Reports", `${SITE}/research/`, "Technical reports", research.reports);

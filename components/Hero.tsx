@@ -15,6 +15,7 @@ import { HeroTitle, typingTimes } from "./HeroTitle";
 import { Portrait } from "./Portrait";
 import { academicProfiles } from "./profiles";
 import { LookingFor } from "./LookingFor";
+import { TokenCount } from "./TokenCount";
 import Link from "next/link";
 
 const d = (ms: number) => ({ "--d": `${ms}ms` }) as CSSProperties;
@@ -129,6 +130,7 @@ export function Hero() {
                     <MapPin size={16} className="text-ink-3" />
                     {site.location}
                   </p>
+                  <TokenCount className="intro-in mt-2" style={d(1450)} />
                   {/* phones: the résumé link lives in the card, under the location */}
                   {site.links.resume && (
                     <a

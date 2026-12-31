@@ -3,6 +3,7 @@ import { outside } from "@/content/site";
 import { ControlChart } from "./Blueprint";
 import { Gallery } from "./Gallery";
 import { PhoneText } from "./PhoneText";
+import { Places } from "./Places";
 import { PrinterViewer } from "./PrinterViewer";
 import { PrintSteps } from "./PrintSteps";
 import { Reveal } from "./Reveal";
@@ -223,6 +224,11 @@ export function Outside({ bare }: { bare?: boolean } = {}) {
           <p className="mb-4 text-[12px] font-medium uppercase tracking-[0.08em] text-ink-3">{pr.project}</p>
           <PrintSteps steps={pr.steps} title={pr.project} />
         </Reveal>
+      </div>
+
+      {/* a fun fact to close on: every place so far, on a globe */}
+      <div id="places" className="mt-16 scroll-mt-24 md:mt-24">
+        <Places />
       </div>
     </section>
   );

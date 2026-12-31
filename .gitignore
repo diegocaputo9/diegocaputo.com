@@ -54,3 +54,4 @@ glass-lab/
 chatbot/worker/node_modules/
 .wrangler/
 .static-keep/
+/public/outside/globe.json

@@ -3,17 +3,19 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "predev": "node scripts/copy-pdfjs.mjs",
+    "predev": "node scripts/copy-pdfjs.mjs && node scripts/build-globe.mjs",
     "dev": "next dev",
-    "prebuild": "node scripts/copy-pdfjs.mjs && node chatbot/build-knowledge.mjs",
+    "prebuild": "node scripts/copy-pdfjs.mjs && node scripts/build-globe.mjs && node chatbot/build-knowledge.mjs",
     "build": "next build",
     "postbuild": "node chatbot/build-knowledge.mjs",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "tokens": "node scripts/count-tokens.mjs"
   },
   "dependencies": {
     "@phosphor-icons/react": "^2.1.10",
     "country-flag-icons": "1.6.20",
+    "d3-geo": "^3.1.2",
     "motion": "^14.10.1",
     "next": "16.5.3",
     "pdfjs-dist": "5.4.624",
@@ -24,13 +26,18 @@
   },
   "devDependencies": {
     "@tailwindcss/turbopack": "^4",
+    "@types/d3-geo": "^3.1.1",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "@types/three": "^0.186.0",
+    "@types/topojson-client": "^3.1.5",
     "eslint": "^9",
     "eslint-config-next": "16.5.3",
     "tailwindcss": "^4",
-    "typescript": "^5"
+    "topojson-client": "^3.1.0",
+    "typescript": "^5",
+    "us-atlas": "^3.0.1",
+    "world-atlas": "^2.0.2"
   }
 }
