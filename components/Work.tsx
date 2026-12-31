@@ -151,13 +151,22 @@ function Card({ p, dot, phoneKeep, compact }: { p: Project; dot: boolean; phoneK
           {p.caseStudy ? p.short ?? p.summary : <PhoneText short={p.short} off={!phoneKeep}>{p.summary}</PhoneText>}
         </p>
         {p.caseStudy && (
-          <Link
-            href={p.caseStudy}
-            className="group/case mt-4 inline-flex items-center gap-2 self-start border border-ink px-3.5 py-1.5 text-[14px] font-medium text-ink transition-colors hover:bg-ink hover:text-bg"
-          >
-            See the project
-            <ArrowRight size={15} aria-hidden className="transition-transform group-hover/case:translate-x-0.5" />
-          </Link>
+          // the button, and the project's headline figure in the free space to its right
+          <div className="mt-4 flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
+            <Link
+              href={p.caseStudy}
+              className="group/case inline-flex items-center gap-2 border border-ink px-3.5 py-1.5 text-[14px] font-medium text-ink transition-colors hover:bg-ink hover:text-bg"
+            >
+              See the project
+              <ArrowRight size={15} aria-hidden className="transition-transform group-hover/case:translate-x-0.5" />
+            </Link>
+            {p.kpi && (
+              <p className="flex items-baseline gap-2">
+                <span className="num text-[40px] leading-none text-accent md:text-[52px]">{p.kpi.value}</span>
+                <span className="max-w-[14ch] font-mono text-[12px] uppercase leading-tight tracking-[0.06em] text-accent">{p.kpi.unit}</span>
+              </p>
+            )}
+          </div>
         )}
         {p.report && (
           <a

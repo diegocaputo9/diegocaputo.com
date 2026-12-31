@@ -12,6 +12,7 @@
     { "name": "Peru", "short": "Peru", "id": "604", "color": "#c0563a" },
     { "name": "Chile", "short": "Chile", "id": "152", "color": "#7c5cc4" },
     { "name": "Argentina", "short": "Argentina", "id": "032", "color": "#5a9fd6" },
+    { "name": "Brazil", "short": "Brazil", "id": "076", "color": "#6aa832" },
     { "name": "Spain", "short": "Spain", "id": "724", "color": "#e0742b" },
     { "name": "France", "short": "France", "id": "250", "color": "#4b63c9" },
     { "name": "Belgium", "short": "Belgium", "id": "056", "color": "#c2414e" },
@@ -19,6 +20,8 @@
     { "name": "the Netherlands", "short": "Netherlands", "id": "528", "color": "#ef7d22" },
     { "name": "Germany", "short": "Germany", "id": "276", "color": "#c99a2e" },
     { "name": "Austria", "short": "Austria", "id": "040", "color": "#d8436b" },
+    { "name": "Switzerland", "short": "Switzerland", "id": "756", "color": "#e04a3a" },
+    { "name": "the Czech Republic", "short": "Czech Republic", "id": "203", "color": "#3d7cc9" },
     { "name": "Italy", "short": "Italy", "id": "380", "color": "#4f9a58" },
     { "name": "Vatican City", "short": "Vatican City", "id": "336", "color": "#e9b824" }
   ],
