@@ -168,16 +168,33 @@ function Card({ p, dot, phoneKeep, compact }: { p: Project; dot: boolean; phoneK
           // has (beside the text on wide cards, below it otherwise). Figures size to
           // that space and drop out when it's too small (globals.css: .kpi-zone).
           <div className="relative min-h-0 min-w-0 flex-1">
-            <dl className="kpi-zone absolute inset-0 flex items-center justify-evenly">
-              {p.kpis.map((k) => (
-                <div key={k.unit} className="kpi-item">
+            <dl
+              className="kpi-zone absolute inset-0 flex items-center justify-evenly"
+              style={{ "--count": p.kpis.length } as React.CSSProperties}
+            >
+              {p.kpis.map((k) => {
+                // ordinals ("1st") set the number big and the suffix small, like print
+                const ord = k.value.match(/^(\d+)(st|nd|rd|th)$/);
+                const len = ord ? ord[1].length + 0.8 : k.value.length;
+                return (
+                <div key={k.unit} className="kpi-item" style={{ "--len": len } as React.CSSProperties}>
                   <dt className="sr-only">{k.unit}</dt>
                   <dd>
-                    <p className="kpi-num num text-accent">{k.value}</p>
+                    <p className="kpi-num num text-accent">
+                      {ord ? (
+                        <>
+                          {ord[1]}
+                          <span className="kpi-ord">{ord[2]}</span>
+                        </>
+                      ) : (
+                        k.value
+                      )}
+                    </p>
                     <p className="mx-auto mt-2 max-w-[16ch] font-mono text-[12px] uppercase leading-tight tracking-[0.06em] text-accent">{k.unit}</p>
                   </dd>
                 </div>
-              ))}
+                );
+              })}
             </dl>
           </div>
         )}
