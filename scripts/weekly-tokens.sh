@@ -2,6 +2,12 @@
 # Weekly token refresh for the hero card. Runs on Diego's Mac (the logs only exist
 # here), started by launchd: ~/Library/LaunchAgents/com.diegocaputo.tokens.plist
 # (Mondays 9:00; a run missed while the Mac slept happens on wake).
+#
+# launchd runs the copy of this script inside a separate clone of the repo,
+# ~/.local/share/diegocaputo.com, because macOS won't let background jobs open the
+# Desktop. The clone is never edited by hand, so the job can't get in the way of
+# work in progress here; pull before publishing from the Desktop copy.
+#
 # Recounts with scripts/count-tokens.mjs, then commits and pushes content/tokens.json
 # only; the push redeploys the site, and the build refreshes the assistant's copy.
 # Log: ~/Library/Logs/diegocaputo-tokens.log

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { ArrowCounterClockwise, Minus, Plus } from "@phosphor-icons/react";
 import type { GeoGeometryObjects, GeoProjection } from "d3-geo";
 import places from "@/content/places.json";
 import { isDark } from "./theme";
@@ -97,6 +98,19 @@ export function Places() {
     setPick(next);
     st.current.pick = next;
     flyTo(next === -1 ? HOME : viewOf(next));
+  };
+
+  // the + and − buttons: zoom about the point at the center, from wherever the
+  // globe is heading if it's still moving, so quick taps add up
+  const zoomBy = (f: number) => {
+    const s = st.current;
+    const base = s.fly ? s.fly.to : s.view;
+    flyTo({ ...base, k: Math.min(12, Math.max(1, base.k * f)) });
+  };
+  const reset = () => {
+    setPick(-1);
+    st.current.pick = -1;
+    flyTo(HOME);
   };
 
   // hovering a name turns the globe to it; leaving goes back to the chosen place
@@ -290,7 +304,7 @@ export function Places() {
           s.idleAt = now;
         }
         s.dirty = true;
-      } else if (!s.drag && !s.reduce && s.active === -1 && s.pick === -1 && now - s.idleAt > 2500) {
+      } else if (!s.drag && !s.reduce && s.active === -1 && s.pick === -1 && s.view.k < 1.05 && now - s.idleAt > 2500) {
         // idle: a slow spin
         s.view.lon += 0.06;
         s.dirty = true;
@@ -480,12 +494,38 @@ export function Places() {
 
       <Reveal delay={0.08}>
         <figure className="relative mx-auto w-full max-w-[560px]">
+          <div className="relative">
           <canvas
             ref={canvas}
             role="img"
             aria-label={`A globe with the places Diego has been colored in: ${C.map((c) => c.short).join(", ")} and ${S.list.map((s) => s.name).join(", ")} in the United States. A green pin marks ${places.now.city}, where he is right now.`}
             className={`aspect-square w-full cursor-grab touch-pan-y transition-opacity duration-700 ${ready ? "opacity-100" : "opacity-0"}`}
           />
+          {/* map controls, in the corner the round globe leaves empty */}
+          {/* .glass sets position: relative, so an outer box does the placing */}
+          <div className={`absolute bottom-1 right-1 transition-opacity duration-700 ${ready ? "opacity-100" : "pointer-events-none opacity-0"}`}>
+          <div className="glass flex flex-col gap-0.5 rounded-[14px] p-1">
+            {(
+              [
+                ["Zoom in", Plus, 1.6],
+                ["Zoom out", Minus, 1 / 1.6],
+                ["Reset the globe", ArrowCounterClockwise, 0],
+              ] as const
+            ).map(([label, Icon, f]) => (
+              <button
+                key={label}
+                type="button"
+                aria-label={label}
+                title={label}
+                onClick={() => (f ? zoomBy(f) : reset())}
+                className="grid h-9 w-9 place-items-center rounded-[10px] text-ink-2 transition-[color,background-color,scale] hover:bg-ink/[0.06] hover:text-ink active:scale-[0.94] dark:hover:bg-white/[0.08]"
+              >
+                <Icon size={16} weight="bold" />
+              </button>
+            ))}
+          </div>
+          </div>
+          </div>
           <figcaption aria-live="polite" className="mx-auto mt-2 max-w-[52ch] text-center font-mono text-[12px] leading-relaxed text-ink-3 [text-wrap:balance]">
             {captionOf(active)}
           </figcaption>

@@ -4,7 +4,7 @@
 // 0.01° (about 1 km), which is plenty for a globe a few hundred pixels wide.
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { feature, mesh } from "topojson-client";
-import { geoArea, geoBounds, geoCentroid } from "d3-geo";
+import { geoArea, geoBounds, geoCentroid, geoDistance } from "d3-geo";
 
 const read = (p) => JSON.parse(readFileSync(new URL(p, import.meta.url), "utf8"));
 const places = read("../content/places.json");
@@ -45,6 +45,15 @@ const main = (g) => {
   return polys.reduce((a, b) => (geoArea(b) > geoArea(a) ? b : a));
 };
 
+// only the parts of a country within ~15° of its largest piece: France without
+// French Guiana, Chile without Easter Island (being in Paris isn't being in Cayenne)
+const near = (g) => {
+  if (g.type !== "MultiPolygon") return g;
+  const c = geoCentroid(main(g));
+  const keep = g.coordinates.filter((p) => geoDistance(geoCentroid({ type: "Polygon", coordinates: p }), c) < 0.26);
+  return { type: "MultiPolygon", coordinates: keep };
+};
+
 const out = {
   land: geom(feature(land110, land110.objects.land).features[0].geometry),
   borders: geom(mesh(world110, world110.objects.countries, (a, b) => a !== b)),
@@ -56,7 +65,7 @@ const out = {
       // from, so the edges agree); small ones keep 50m detail
       const [[x0, y0], [x1, y1]] = geoBounds(main(f.geometry));
       const coarse = Math.max(x1 - x0, y1 - y0) > 7 && countries110.find((x) => x.id === c.id);
-      const x = geom((coarse || f).geometry);
+      const x = geom(near((coarse || f).geometry));
       return [c.id, x.coordinates.length ? x : null]; // too small to outline: its dot stands in
     }),
   ),
