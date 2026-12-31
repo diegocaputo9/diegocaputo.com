@@ -1570,3 +1570,13 @@ html.intro .t-caret:not([data-state="gone"]) {
 .vf-lock { animation: vf-lock 240ms var(--glide) both; }
 .vf-pop { animation: vf-pop 200ms var(--glide) both; }
 .vf-blink { animation: vf-blink 1.2s steps(1) infinite; }
+
+/* Project card figures (components/Work.tsx): the zone is absolutely placed in
+   the card's leftover space, so it never makes a card taller. Each figure shows
+   only if that space can hold it, and the numbers scale to fill it. */
+.kpi-zone { container: kpi / size; gap: 1.25rem; }
+.kpi-item { display: none; text-align: center; }
+.kpi-num { font-size: clamp(34px, min(44cqh, 11cqw), 96px); line-height: 1; }
+@container kpi (min-height: 104px) and (min-width: 150px) { .kpi-item:nth-child(1) { display: block; } }
+@container kpi (min-height: 104px) and (min-width: 26rem) { .kpi-item:nth-child(2) { display: block; } }
+@container kpi (min-height: 104px) and (min-width: 40rem) { .kpi-item:nth-child(3) { display: block; } }

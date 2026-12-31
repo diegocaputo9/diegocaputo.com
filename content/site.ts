@@ -459,6 +459,7 @@ export const projects: Project[] = [
   },
   {
     title: "Sawmill process diagnostics",
+    kpis: [{ value: "Kilns", unit: "bottleneck found" }, { value: "8", unit: "process steps mapped" }, { value: "23.4 s", unit: "merchandizer cycle time" }],
     track: "ops",
     kind: "AURPI research",
     year: "Ongoing",
@@ -622,6 +623,7 @@ export const projects: Project[] = [
   },
   {
     title: "Lab standard work system",
+    kpis: [{ value: "60-80", unit: "engineers a semester run the labs" }],
     track: "ops",
     kind: "Lean lab operations",
     year: "Ongoing",
