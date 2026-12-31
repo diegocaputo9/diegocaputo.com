@@ -6,10 +6,12 @@ import { LiveCount } from "./LiveCount";
 import { LoopVideo } from "./LoopVideo";
 import { PhoneText } from "./PhoneText";
 import { Reveal } from "./Reveal";
+import { workItems } from "./WorkList";
 
 // phoneCompact: hide the bullet list on phones (home page).
 // asH1: on /work/ the section title is the page heading; intro adds a short paragraph under it
-export function Featured({ title = "Selected work", phoneCompact, asH1, intro }: { title?: string; phoneCompact?: boolean; asH1?: boolean; intro?: string }) {
+// allLink: a quiet link under the card to /work/, every project one after another
+export function Featured({ title = "Selected work", phoneCompact, asH1, intro, allLink }: { title?: string; phoneCompact?: boolean; asH1?: boolean; intro?: string; allLink?: boolean }) {
   const H = asH1 ? "h1" : "h2";
   return (
     <section id="work" className="relative mx-auto max-w-page px-5 pt-14 md:px-8 md:pt-16">
@@ -111,6 +113,17 @@ export function Featured({ title = "Selected work", phoneCompact, asH1, intro }:
           </div>
         </GlassCard>
       </Reveal>
+      {allLink && (
+        <Link
+          href="/work/"
+          className="group mt-5 inline-flex items-center gap-1.5 px-1 text-[14px] font-medium text-ink-3 transition-colors hover:text-ink"
+        >
+          <span className="underline decoration-ink-3/40 decoration-1 underline-offset-[5px] transition-colors group-hover:decoration-accent">
+            All selected work ({workItems.length + 1})
+          </span>
+          <ArrowRight size={14} aria-hidden className="transition-transform group-hover:translate-x-0.5" />
+        </Link>
+      )}
     </section>
   );
 }

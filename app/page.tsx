@@ -108,7 +108,7 @@ export default function Home() {
         {/* How I work, compact: the full section is on /operations */}
         <ApproachStrip />
         <Speaking />
-        <Featured phoneCompact />
+        <Featured phoneCompact allLink />
         <ResearchSnippet />
         <Contact />
       </main>

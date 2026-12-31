@@ -4,7 +4,7 @@ import { Featured } from "@/components/Featured";
 import { BackButton, BackTo } from "@/components/BackTo";
 import { Footer } from "@/components/Footer";
 import { Nav } from "@/components/Nav";
-import { Work } from "@/components/Work";
+import { WorkList } from "@/components/WorkList";
 import { site } from "@/content/site";
 
 const description =
@@ -23,7 +23,8 @@ export const metadata: Metadata = {
   },
 };
 
-// All projects. The home page shows only the first two on phones and links here.
+// All selected work: the Tiger Motors card, then every project as a wide card
+// that opens its own page. Linked quietly under the card on the home page.
 export default function WorkPage() {
   return (
     <>
@@ -35,10 +36,10 @@ export default function WorkPage() {
         </div>
         <Featured
           asH1
-          title="Lean manufacturing and AI engineering projects"
-          intro="Projects from my work at Auburn University: a lean learning lab for manufacturing training, Lean Six Sigma Green Belt programs in the United States, Germany and Spain, process diagnostics for rural manufacturers, and software I build with AI-assisted development, from a digital Heijunka and Kanban system to student organization tools."
+          title="Selected work"
+          intro="Everything in one place: a lean learning lab for manufacturing training, Lean Six Sigma Green Belt programs in the United States, Germany and Spain, process diagnostics for rural manufacturers, and software I build with AI-assisted development, from a digital Heijunka and Kanban system to a clinic website and computer vision inspection. Open any card for the full project."
         />
-        <Work phoneOrder={["International Lean Six Sigma Green Belt programs", "ChapterCore"]} />
+        <WorkList />
         <BackButton fallback="/#work" />
       </main>
       <Footer />
