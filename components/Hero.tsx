@@ -1,6 +1,5 @@
 import {
   ArrowDown,
-  FileText,
   GithubLogo,
   LinkedinLogo,
   MapPin,
@@ -15,6 +14,7 @@ import { HeroTitle, typingTimes } from "./HeroTitle";
 import { Portrait } from "./Portrait";
 import { academicProfiles } from "./profiles";
 import { LookingFor } from "./LookingFor";
+import { ResumeMenu } from "./ResumeMenu";
 import { TokenCount } from "./TokenCount";
 import Link from "next/link";
 
@@ -74,22 +74,9 @@ export function Hero() {
               <Link href="/contact/" className="btn btn-frame">
                 Get in touch
               </Link>
-              {/* quiet text link: opens in the in-page PDF viewer, so visitors stay on the site */}
-              {site.links.resume && (
-                <a
-                  href={site.links.resume}
-                  data-pdf-title="Diego Caputo, Résumé"
-                  className="group hidden h-12 items-center gap-1.5 px-2 text-[15px] sm:inline-flex font-medium text-ink-2 transition-colors hover:text-ink"
-                >
-                  <FileText
-                    size={17}
-                    className="text-ink-3 transition-colors group-hover:text-accent"
-                  />
-                  <span data-dot="underline" data-dot-gate="0.3" data-dot-dwell="1150" className="underline decoration-ink-3/40 decoration-1 underline-offset-[5px] transition-colors group-hover:decoration-accent">
-                    Résumé
-                  </span>
-                </a>
-              )}
+              {/* quiet text link that opens the three-version chooser (the same menu as the top bar);
+                  each version opens in the in-page PDF viewer, so visitors stay on the site */}
+              {site.links.resume && <ResumeMenu variant="hero" className="hidden sm:inline-block" />}
             </div>
             <LookingFor className="mt-5 sm:mt-6" />
           </div>
@@ -131,18 +118,8 @@ export function Hero() {
                     {site.location}
                   </p>
                   <TokenCount className="intro-in mt-2" style={d(1450)} />
-                  {/* phones: the résumé link lives in the card, under the location */}
-                  {site.links.resume && (
-                    <a
-                      href={site.links.resume}
-                      data-pdf-title="Diego Caputo, Résumé"
-                      className="intro-in group mt-2.5 inline-flex items-center gap-1.5 text-sm font-medium text-ink-2 transition-colors hover:text-ink sm:hidden"
-                      style={d(1490)}
-                    >
-                      <FileText size={16} className="text-ink-3 transition-colors group-hover:text-accent" />
-                      <span className="underline decoration-ink-3/40 decoration-1 underline-offset-[5px]">Résumé</span>
-                    </a>
-                  )}
+                  {/* phones: the résumé chooser lives in the card, under the location */}
+                  {site.links.resume && <ResumeMenu variant="card" className="intro-in mt-2.5 inline-block sm:hidden" style={d(1490)} />}
                 </div>
               </div>
 
