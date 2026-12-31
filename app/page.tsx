@@ -1,3 +1,4 @@
+import { OutsideStrip } from "@/components/OutsideStrip";
 import { HomeScroll } from "@/components/HomeScroll";
 import { About } from "@/components/About";
 import { ApproachStrip } from "@/components/Approach";
@@ -110,6 +111,7 @@ export default function Home() {
         <Speaking />
         <Featured phoneCompact allLink />
         <ResearchSnippet />
+        <OutsideStrip />
         <Contact />
       </main>
       <Footer />

@@ -3,6 +3,7 @@ import { Backdrop } from "@/components/Backdrop";
 import { BackButton, BackTo } from "@/components/BackTo";
 import { Footer } from "@/components/Footer";
 import { Nav } from "@/components/Nav";
+import { site } from "@/content/site";
 import { SectionIndex } from "./SectionIndex";
 
 // Shared shell of the /ai project pages and /research paper pages: a pinned column (title, the result,
@@ -33,8 +34,23 @@ export function CaseShell({
   children: ReactNode;
   back?: { href: string; label: string };
 }) {
+  // schema.org: tells search engines this page is a project write-up by Diego
+  const url = `${site.url}${cs.path}/`;
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "CreativeWork",
+    "@id": `${url}#project`,
+    name: cs.title,
+    headline: cs.subtitle,
+    description: cs.lede,
+    url,
+    inLanguage: "en",
+    author: { "@type": "Person", name: site.name, url: `${site.url}/` },
+    isPartOf: { "@id": `${site.url}/#website` },
+  };
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
       <Backdrop />
       <Nav />
       <main id="main" tabIndex={-1} className="relative isolate pt-12 outline-none md:pt-16">

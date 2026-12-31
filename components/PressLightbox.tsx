@@ -128,15 +128,17 @@ export function PressLightbox({ image, articleHref }: { image: Img; articleHref?
               style={zoom ? undefined : { aspectRatio: `${full.width} / ${full.height}` }}
               onClick={toggleZoom}
             >
-              {/* eslint-disable-next-line @next/next/no-img-element -- preview */}
-              <img
-                src={armed ? full.preview : undefined}
-                alt=""
-                aria-hidden
-                width={full.width}
-                height={full.height}
-                className="h-full w-full rounded-lg object-contain"
-              />
+              {armed && (
+                // eslint-disable-next-line @next/next/no-img-element -- preview
+                <img
+                  src={full.preview}
+                  alt=""
+                  aria-hidden
+                  width={full.width}
+                  height={full.height}
+                  className="h-full w-full rounded-lg object-contain"
+                />
+              )}
               {armed && (
                 // eslint-disable-next-line @next/next/no-img-element -- full-resolution page, fetched on demand
                 <img
