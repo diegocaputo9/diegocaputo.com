@@ -1,3 +1,4 @@
+import { BreadcrumbLd } from "@/components/BreadcrumbLd";
 import { ArrowRight, ArrowUpRight, FileText, Presentation } from "@phosphor-icons/react/dist/ssr";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -54,6 +55,7 @@ const jsonLd = {
 export default function ResearchPage() {
   return (
     <>
+      <BreadcrumbLd items={[["Research", "/research/"]]} />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}

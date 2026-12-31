@@ -9,7 +9,7 @@ const description =
   "A PRISMA 2020 systematic review of 104 studies that treats Lean manufacturing training as a production process and maps the waste each delivery method carries.";
 
 export const metadata: Metadata = {
-  title: `Lean Training Review: A Waste-Based Look at How Lean Is Taught, ${site.name}`,
+  title: `Lean Training Review: How Lean Is Taught, ${site.name}`,
   description,
   alternates: { canonical: "/research/lean-training-review/" },
   openGraph: {

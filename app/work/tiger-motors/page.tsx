@@ -1,3 +1,4 @@
+import { BreadcrumbLd } from "@/components/BreadcrumbLd";
 import { ArrowRight, ArrowUpRight, Check } from "@phosphor-icons/react/dist/ssr";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -31,6 +32,7 @@ export const metadata: Metadata = {
 export default function TigerMotorsPage() {
   return (
     <>
+      <BreadcrumbLd items={[["Selected work", "/work/"], ["Tiger Motors Lean Education Center", "/work/tiger-motors/"]]} />
       <Backdrop />
       <Nav />
       <main id="main" tabIndex={-1} className="relative isolate outline-none">

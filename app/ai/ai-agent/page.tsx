@@ -4,7 +4,7 @@ import { caseStudy as cs, flow, limits, loop, sections, terms } from "@/content/
 import { site } from "@/content/site";
 
 const description =
-  "How the assistant on diegocaputo.com works: retrieval-augmented generation with BM25, tool calling on an open Gemma model, streaming on Cloudflare Workers, and a feedback loop that fills its gaps.";
+  "How the assistant on diegocaputo.com works: BM25 retrieval-augmented generation, tool calling on an open Gemma model and Cloudflare Workers.";
 
 export const metadata: Metadata = {
   title: `AI Agent: RAG, Tool Calling and Serverless LLM, ${site.name}`,

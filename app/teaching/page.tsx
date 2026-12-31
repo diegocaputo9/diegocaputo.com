@@ -1,3 +1,4 @@
+import { BreadcrumbLd } from "@/components/BreadcrumbLd";
 import { ArrowLeft } from "@phosphor-icons/react/dist/ssr";
 import type { Metadata } from "next";
 import { Backdrop } from "@/components/Backdrop";
@@ -12,7 +13,7 @@ import { Work } from "@/components/Work";
 import { site } from "@/content/site";
 
 const description =
-  "Diego Caputo teaches Lean: hands-on labs for 60-80 engineers a semester, Lean Six Sigma Green Belt programs in the USA, Germany and Spain, Honda training and senior design advising.";
+  "Diego Caputo teaches Lean: hands-on labs for 60-80 engineers a semester, Green Belt programs in the USA, Germany and Spain, Honda training and senior design.";
 
 export const metadata: Metadata = {
   title: `Teaching Lean & Six Sigma, ${site.name}`,
@@ -30,6 +31,7 @@ export const metadata: Metadata = {
 export default function TeachingPage() {
   return (
     <>
+      <BreadcrumbLd items={[["Teaching", "/teaching/"]]} />
       <Backdrop />
       <Nav />
       <main id="main" tabIndex={-1} className="relative isolate pt-12 outline-none md:pt-16">

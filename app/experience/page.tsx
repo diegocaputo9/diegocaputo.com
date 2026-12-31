@@ -1,3 +1,4 @@
+import { BreadcrumbLd } from "@/components/BreadcrumbLd";
 import type { Metadata } from "next";
 import { Backdrop } from "@/components/Backdrop";
 import { Experience } from "@/components/Experience";
@@ -29,6 +30,7 @@ export const metadata: Metadata = {
 export default function ExperiencePage() {
   return (
     <>
+      <BreadcrumbLd items={[["Experience", "/experience/"]]} />
       <Backdrop />
       <Nav />
       <main id="main" tabIndex={-1} className="relative isolate pt-12 outline-none md:pt-16">

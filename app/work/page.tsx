@@ -1,3 +1,4 @@
+import { BreadcrumbLd } from "@/components/BreadcrumbLd";
 import type { Metadata } from "next";
 import { Backdrop } from "@/components/Backdrop";
 import { Featured } from "@/components/Featured";
@@ -28,6 +29,7 @@ export const metadata: Metadata = {
 export default function WorkPage() {
   return (
     <>
+      <BreadcrumbLd items={[["Selected work", "/work/"]]} />
       <Backdrop />
       <Nav />
       <main id="main" tabIndex={-1} className="relative isolate pt-12 outline-none md:pt-16">

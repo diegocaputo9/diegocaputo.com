@@ -1,3 +1,4 @@
+import { BreadcrumbLd } from "@/components/BreadcrumbLd";
 import { ArrowLeft } from "@phosphor-icons/react/dist/ssr";
 import type { Metadata } from "next";
 import { Backdrop } from "@/components/Backdrop";
@@ -11,7 +12,7 @@ import { Work } from "@/components/Work";
 import { site } from "@/content/site";
 
 const description =
-  "Diego Caputo's operations work: Lean Six Sigma programs in the USA, Germany and Spain, a +65% defect detection gain at BSH Bosch, sawmill diagnostics and Lean lab operations.";
+  "Diego Caputo's operations work: Lean Six Sigma programs in three countries, a +65% defect detection gain at BSH Bosch, sawmill diagnostics and Lean labs.";
 
 export const metadata: Metadata = {
   title: `Operations, Lean & Six Sigma, ${site.name}`,
@@ -29,6 +30,7 @@ export const metadata: Metadata = {
 export default function OperationsPage() {
   return (
     <>
+      <BreadcrumbLd items={[["Operations", "/operations/"]]} />
       <Backdrop />
       <Nav />
       <main id="main" tabIndex={-1} className="relative isolate pt-12 outline-none md:pt-16">

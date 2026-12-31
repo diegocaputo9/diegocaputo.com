@@ -4,7 +4,7 @@ import { caseStudy as cs, chain, disruptions, limits, ocap, results, sections } 
 import { site } from "@/content/site";
 
 const description =
-  "Digital Heijunka and Kanban for a mixed-model learning factory: leveled releases, pull signals between stations, live OEE and a paper-kanban OCAP for when the system goes down. 47 of 47 demand mixes verified.";
+  "Digital Heijunka and Kanban for a mixed-model learning factory: leveled releases, pull signals, live OEE and a paper OCAP. 47 of 47 demand mixes verified.";
 
 export const metadata: Metadata = {
   title: `Digital Kanban: Heijunka, Pull and Live OEE, ${site.name}`,

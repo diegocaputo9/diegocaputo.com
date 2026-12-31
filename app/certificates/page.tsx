@@ -1,3 +1,4 @@
+import { BreadcrumbLd } from "@/components/BreadcrumbLd";
 import { ArrowUpRight, Certificate, Seal } from "@phosphor-icons/react/dist/ssr";
 import type { Metadata } from "next";
 import { Backdrop } from "@/components/Backdrop";
@@ -28,6 +29,7 @@ const groups = ["Leadership, data and research", "Other training"] as const;
 export default function CertificatesPage() {
   return (
     <>
+      <BreadcrumbLd items={[["Certificates", "/certificates/"]]} />
       <Backdrop />
       <Nav />
       <main id="main" tabIndex={-1} className="relative isolate outline-none">

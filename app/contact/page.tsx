@@ -1,3 +1,4 @@
+import { BreadcrumbLd } from "@/components/BreadcrumbLd";
 import { ArrowDown, ArrowUpRight } from "@phosphor-icons/react/dist/ssr";
 import type { Metadata } from "next";
 import { Backdrop } from "@/components/Backdrop";
@@ -11,7 +12,7 @@ import { site } from "@/content/site";
 const description = `${site.lookingFor}. Email, résumés and a message form for ${site.name}.`;
 
 export const metadata: Metadata = {
-  title: `Let's Talk, ${site.name}`,
+  title: `Let's Talk: Contact ${site.name}`,
   description,
   alternates: { canonical: "/contact/" },
   openGraph: {
@@ -31,6 +32,7 @@ export default function ContactPage() {
   ];
   return (
     <>
+      <BreadcrumbLd items={[["Let's talk", "/contact/"]]} />
       <Backdrop />
       <Nav />
       <main id="main" tabIndex={-1} className="relative isolate pt-12 outline-none md:pt-16">

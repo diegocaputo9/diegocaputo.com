@@ -4,7 +4,7 @@ import { caseStudy as cs, layers, limits, method, sections, targets } from "@/co
 import { site } from "@/content/site";
 
 const description =
-  "ChapterCore: a systems-engineered operations platform for student organizations, from stakeholder analysis and an OV-1 to a working prototype and a V-model validation plan. First place, INCOSE Systems Showdown 2026.";
+  "A systems-engineered platform for student organizations: stakeholder analysis, OV-1, prototype and V-model plan. First place, INCOSE Systems Showdown 2026.";
 
 export const metadata: Metadata = {
   title: `ChapterCore: Systems Engineering Project, ${site.name}`,

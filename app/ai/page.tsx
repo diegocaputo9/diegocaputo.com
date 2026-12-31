@@ -1,3 +1,4 @@
+import { BreadcrumbLd } from "@/components/BreadcrumbLd";
 import { ArrowLeft } from "@phosphor-icons/react/dist/ssr";
 import type { Metadata } from "next";
 import { Backdrop } from "@/components/Backdrop";
@@ -10,7 +11,7 @@ import { Work } from "@/components/Work";
 import { site } from "@/content/site";
 
 const description =
-  "AI and software Diego Caputo builds for industrial engineering: vision AOI (automated optical inspection), digital Heijunka and Kanban, ChapterCore and the Tiger Motors platform.";
+  "AI and software Diego Caputo builds for industrial engineering: Vision AOI inspection, digital Heijunka and Kanban, an AI agent and ChapterCore.";
 
 export const metadata: Metadata = {
   title: `AI & Software for Industrial Engineering, ${site.name}`,
@@ -28,6 +29,7 @@ export const metadata: Metadata = {
 export default function AiPage() {
   return (
     <>
+      <BreadcrumbLd items={[["AI", "/ai/"]]} />
       <Backdrop />
       <Nav />
       <main id="main" tabIndex={-1} className="relative isolate pt-12 outline-none md:pt-16">

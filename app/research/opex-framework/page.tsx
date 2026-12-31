@@ -1,3 +1,4 @@
+import { BreadcrumbLd } from "@/components/BreadcrumbLd";
 import { ArrowUpRight } from "@phosphor-icons/react/dist/ssr";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -30,6 +31,7 @@ export const metadata: Metadata = {
 export default function OpexFrameworkPage() {
   return (
     <>
+      <BreadcrumbLd items={[["Research", "/research/"], ["CI-driven OpEx framework", "/research/opex-framework/"]]} />
       <Backdrop />
       <Nav />
       <main id="main" tabIndex={-1} className="relative isolate outline-none">

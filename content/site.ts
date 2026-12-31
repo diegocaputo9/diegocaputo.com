@@ -16,7 +16,7 @@ export const site = {
   // about 900 x 1125) in /public, e.g. "/portrait.webp". Empty = placeholder.
   portrait: "",
   intro:
-    "PhD student at Auburn University. I teach lean manufacturing, lead improvement projects, and build AI-assisted tools for industrial engineering and process-first websites.",
+    "PhD student at Auburn University. I teach lean manufacturing, lead improvement projects and build AI tools for industrial engineering and websites.",
   focus: ["Lean manufacturing", "Six Sigma / DMAIC", "AI in industrial engineering", "Engineering education"],
   // Cloudflare Web Analytics site tag (public, it ships in the page HTML)
   cfAnalyticsToken: "65d6b6c92bab4c4ea35b1b1d99d177dc",

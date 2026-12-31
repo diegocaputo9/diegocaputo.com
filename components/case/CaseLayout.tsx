@@ -4,6 +4,7 @@ import { BackButton, BackTo } from "@/components/BackTo";
 import { Footer } from "@/components/Footer";
 import { Nav } from "@/components/Nav";
 import { site } from "@/content/site";
+import { BreadcrumbLd } from "@/components/BreadcrumbLd";
 import { SectionIndex } from "./SectionIndex";
 
 // Shared shell of the /ai project pages and /research paper pages: a pinned column (title, the result,
@@ -50,6 +51,7 @@ export function CaseShell({
   };
   return (
     <>
+      <BreadcrumbLd items={[[back.label, back.href], [cs.title, `${cs.path}/`]]} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
       <Backdrop />
       <Nav />

@@ -6,14 +6,14 @@ import { caseStudy as cs, cases, failures, limits, next, pipeline, replay, resul
 import { site } from "@/content/site";
 
 const description =
-  "Vision AOI: open-source automated optical inspection for manual assembly with an iPhone and OpenCV. 29 of 29 defects caught in the detection-limits test, 18 of 18 step checks correct.";
+  "Open-source automated optical inspection for manual assembly with an iPhone and OpenCV: 29 of 29 planted defects caught, 18 of 18 step checks correct.";
 
 export const metadata: Metadata = {
-  title: `Vision AOI: Automated Optical Inspection for Manual Assembly, ${site.name}`,
+  title: `Vision AOI: Optical Inspection for Assembly, ${site.name}`,
   description,
   alternates: { canonical: "/ai/vision-aoi/" },
   openGraph: {
-    title: `Vision AOI: Automated Optical Inspection for Manual Assembly, ${site.name}`,
+    title: `Vision AOI: Optical Inspection for Assembly, ${site.name}`,
     description,
     url: `${site.url}/ai/vision-aoi/`,
     type: "article",

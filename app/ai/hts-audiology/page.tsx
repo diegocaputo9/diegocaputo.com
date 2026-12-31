@@ -15,7 +15,7 @@ import {
 import { site } from "@/content/site";
 
 const description =
-  "A hearing clinic's path to care, run as a DMAIC project: value stream mapped from a Google search to a booked visit, rebuilt as a fast, accessible, bilingual website that stores no patient data, with a control plan for after launch.";
+  "A hearing clinic's path to care as a DMAIC project: value stream mapped from search to booked visit, rebuilt as a fast, accessible, bilingual site.";
 
 export const metadata: Metadata = {
   title: `Clinic Value Stream: DMAIC Website Rebuild, ${site.name}`,

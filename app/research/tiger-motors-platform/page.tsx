@@ -6,10 +6,10 @@ import { papers } from "@/content/research";
 import { site } from "@/content/site";
 
 const description =
-  "How the Tiger Motors Lean Education Center was designed with Lean: each training waste mapped to a platform feature, the learner flow, the 5S module and a reusable five-step framework.";
+  "How the Tiger Motors Lean Education Center was designed with Lean: each training waste mapped to a feature, the learner flow and a five-step framework.";
 
 export const metadata: Metadata = {
-  title: `Lean Training Platform: Designing Training with Lean, ${site.name}`,
+  title: `Lean Training Platform: Built with Lean, ${site.name}`,
   description,
   alternates: { canonical: "/research/tiger-motors-platform/" },
   openGraph: {
