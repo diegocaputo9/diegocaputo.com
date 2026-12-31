@@ -10,6 +10,8 @@ export const site = {
   url: "https://diegocaputo.com",
   // Shown as the big quote in the hero. Replace with Diego's own words any time.
   headline: "Lean systems, taught on the floor and built with AI.",
+  // one line under the name: what the AI half of the headline means in practice
+  builds: "I build AI agents, computer-vision inspection and production software for real operations.",
   // Hero portrait: a cut-out headshot (transparent background, WebP or PNG,
   // about 900 x 1125) in /public, e.g. "/portrait.webp". Empty = placeholder.
   portrait: "",

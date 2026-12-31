@@ -63,7 +63,7 @@ export function HeroTitle({ text, className = "" }: { text: string; className?: 
         {mark >= 0 ? (
           <>
             {chars(0, mark)}
-            <span className="whitespace-nowrap">{chars(mark, mark + 2)}</span>
+            <span className="whitespace-nowrap text-accent">{chars(mark, mark + 2)}</span>
             {chars(mark + 2, text.length)}
           </>
         ) : (

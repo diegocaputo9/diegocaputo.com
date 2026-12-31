@@ -58,6 +58,7 @@ export function Hero() {
                 </span>
               </span>
             </p>
+            <p className="intro-name mt-2 max-w-[52ch] text-[15px] leading-snug text-ink-2 ml-[50px]">{site.builds}</p>
           </div>
           <div className="rise" style={d(260)}>
             <div className="intro-cta mt-5 flex flex-wrap items-center gap-x-3 gap-y-3 sm:mt-10">
