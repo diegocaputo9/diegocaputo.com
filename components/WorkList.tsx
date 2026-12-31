@@ -9,6 +9,7 @@ import { VisionFeed } from "./VisionFeed";
 // /work/: every project after the Tiger Motors card, one wide card each, in the
 // same glass style. The whole card opens the project's own page: its case study
 // when it has one, otherwise its section on /ai, /operations or /teaching.
+// Vision AOI leads the list (its card plays the live inspection feed).
 
 const trackPage: Record<Project["track"], { href: string; label: string }> = {
   ai: { href: "/ai/", label: "AI" },
@@ -27,15 +28,6 @@ const pic = (p: Project) =>
   : {};
 
 export const workItems: Item[] = [
-  ...projects.map((p) => ({
-    title: p.title,
-    kind: p.kind,
-    year: p.year,
-    text: p.caseStudy ? (p.short ?? p.summary) : p.summary,
-    href: p.caseStudy ?? `${trackPage[p.track].href}#${anchorId(p.title)}`,
-    where: p.caseStudy ? "Case study" : trackPage[p.track].label,
-    ...pic(p),
-  })),
   {
     title: `${visionAoi.title}: ${visionAoi.subtitle.charAt(0).toLowerCase()}${visionAoi.subtitle.slice(1)}`,
     kind: "Computer vision",
@@ -45,6 +37,15 @@ export const workItems: Item[] = [
     where: "Case study",
     feed: true, // the live inspection replay instead of a photo
   },
+  ...projects.map((p) => ({
+    title: p.title,
+    kind: p.kind,
+    year: p.year,
+    text: p.caseStudy ? (p.short ?? p.summary) : p.summary,
+    href: p.caseStudy ?? `${trackPage[p.track].href}#${anchorId(p.title)}`,
+    where: p.caseStudy ? "Case study" : trackPage[p.track].label,
+    ...pic(p),
+  })),
 ];
 
 export function WorkList() {

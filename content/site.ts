@@ -195,6 +195,7 @@ export const tracks = {
       { label: "diegocaputo.com", note: "this site" },
       { label: "htsaudiology.com", note: "clinic, launching 2027", href: "/ai/hts-audiology/" },
       { label: "tigermotorslean.com", note: "online Lean course", href: "https://tigermotorslean.com" },
+      { label: "Centro Dermatológico", note: "clinic, Santo Domingo", href: "https://diegocaputo9.github.io/DermaWebsite/" },
     ],
   },
   ops: {
