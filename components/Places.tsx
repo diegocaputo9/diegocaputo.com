@@ -28,6 +28,9 @@ type Geo = {
 type View = { lon: number; lat: number; k: number };
 
 const C = places.countries;
+// globe.json keeps one address and browsers cache it for 10 minutes, so its URL
+// carries a fingerprint of places.json: new places fetch a fresh copy at once.
+const GLOBE_URL = `/outside/globe.json?v=${[...JSON.stringify(places)].reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) >>> 0, 7).toString(36)}`;
 const S = places.states;
 const US = C.length; // index of the "US states" group
 const NOW = -2; // index used while showing the right-now location
@@ -324,7 +327,7 @@ export function Places() {
       if (loading) return;
       loading = true;
       try {
-        const [mod, data] = await Promise.all([import("d3-geo"), fetch("/outside/globe.json").then((r) => r.json())]);
+        const [mod, data] = await Promise.all([import("d3-geo"), fetch(GLOBE_URL).then((r) => r.json())]);
         if (gone) return;
         d3 = mod;
         geo = data;

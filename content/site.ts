@@ -372,7 +372,9 @@ export type Project = {
   report?: { href: string; label: string; meta: string }; // a same-origin PDF (opens in the site's PDF viewer)
   press?: { outlet: string; title: string; date: string; href: string };
   caseStudy?: string; // its /ai project page: the card shows the short text and a link
-  kpi?: { value: string; unit: string }; // big accent figure beside "See the project" (measured or factual only)
+  // big accent figures centered in the card's free space; the first always shows,
+  // the others only where the space is wide enough. Measured or factual only (no targets).
+  kpis?: { value: string; unit: string }[];
 };
 
 export const projects: Project[] = [
@@ -506,7 +508,7 @@ export const projects: Project[] = [
     track: "ai",
     kind: "AI agent",
     caseStudy: "/ai/ai-agent/",
-    kpi: { value: "LLM", unit: "retrieval-augmented" },
+    kpis: [{ value: "LLM", unit: "retrieval-augmented" }, { value: "61", unit: "knowledge chunks" }, { value: "47", unit: "gaps filled" }],
     year: "2026",
     summary:
       "The assistant in the corner of every page, built and run end to end: a Cloudflare Worker on Workers AI that answers from a knowledge base rebuilt on every GitHub deploy, and works as an agent with tools (site search, my live ORCID record, an email draft to me). Unanswered questions go to a D1 database and a weekly Resend email, and my answers go back into what it knows.",
@@ -529,7 +531,7 @@ export const projects: Project[] = [
     track: "ai",
     kind: "Production control software",
     caseStudy: "/ai/digital-kanban/",
-    kpi: { value: "47/47", unit: "demand mixes verified" },
+    kpis: [{ value: "47/47", unit: "demand mixes verified" }, { value: "19", unit: "test suites" }, { value: "8", unit: "station and instructor views" }],
     year: "Ongoing",
     summary:
       "A digital Heijunka and Kanban system for the Tiger Motors lab: the heijunka box releases the build mix from customer demand, station tablets show what to build against takt, and a live OEE board tracks the run. Plus websites, data utilities and Lean templates in Python and R, built with AI-assisted development.",
@@ -548,7 +550,7 @@ export const projects: Project[] = [
     track: "ai",
     kind: "Web platform · healthcare",
     caseStudy: "/ai/hts-audiology/",
-    kpi: { value: "86→100", unit: "accessibility" },
+    kpis: [{ value: "86→100", unit: "accessibility" }, { value: "0", unit: "patient data stored" }, { value: "2", unit: "languages" }],
     year: "2026",
     summary:
       "A DMAIC project for Dr. Robert Melton's audiology practice in Pagosa Springs, Colorado: I mapped a new patient's path from a Google search to a booked visit, measured the old website, and rebuilt it to remove the waste at each step. Fast pages on a phone signal, Call and Book always in thumb reach, readable text for older patients, full English and Spanish, and no patient data stored. At htsaudiology.com, with a control plan checked 30 and 90 days after launch.",
@@ -728,7 +730,7 @@ export const projects: Project[] = [
     track: "ai",
     kind: "Systems engineering · INCOSE Systems Showdown, 1st place",
     caseStudy: "/ai/chaptercore/",
-    kpi: { value: "1st", unit: "place, INCOSE" },
+    kpis: [{ value: "1st", unit: "place, INCOSE" }, { value: "$1K", unit: "prize" }],
     year: "2026",
     summary:
       "A centralized management platform for student organizations: communication, records and leadership handovers in one app, with attendance-based points that reward engagement. First place out of Auburn's student teams.",

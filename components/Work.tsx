@@ -143,7 +143,10 @@ function Card({ p, dot, phoneKeep, compact }: { p: Project; dot: boolean; phoneK
           <span className={`absolute z-10 font-mono text-[12px] ${p.collage ? "right-3 top-2.5 rounded-md bg-black/45 px-1.5 py-0.5 text-white backdrop-blur-sm" : "right-4 top-3 text-ink-3"}`}>{p.year}</span>
         </div>
       )}
-      <div className={`px-3 pb-3 pt-5 ${compact ? "md:flex md:flex-col md:justify-center md:pl-4 md:pt-3" : ""}`}>
+      <div className={`px-3 pb-3 pt-5 ${compact ? "md:flex md:flex-col md:justify-center md:pl-4 md:pt-3" : p.kpis ? "@container/text flex flex-1 flex-col" : ""}`}>
+        {/* with figures: text on the left, figures in the free space (beside it on wide cards, below otherwise) */}
+        <div className={p.kpis ? "flex flex-1 flex-col gap-6 @[60rem]/text:flex-row @[60rem]/text:items-stretch" : "contents"}>
+        <div className={p.kpis ? "@[60rem]/text:max-w-[52ch] @[60rem]/text:shrink-0" : "contents"}>
         <p className="text-[14px] font-semibold tracking-tight text-ink-2">{p.kind}</p>
         <h3 className="mt-1 text-xl font-semibold tracking-tight text-ink">{p.title}</h3>
         <p className={`mt-2 max-w-[52ch] text-[15px] leading-relaxed text-ink-2 ${compact ? "md:text-[14px] md:leading-snug" : ""}`}>
@@ -151,23 +154,33 @@ function Card({ p, dot, phoneKeep, compact }: { p: Project; dot: boolean; phoneK
           {p.caseStudy ? p.short ?? p.summary : <PhoneText short={p.short} off={!phoneKeep}>{p.summary}</PhoneText>}
         </p>
         {p.caseStudy && (
-          // the button, and the project's headline figure in the free space to its right
-          <div className="mt-4 flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
-            <Link
-              href={p.caseStudy}
-              className="group/case inline-flex items-center gap-2 border border-ink px-3.5 py-1.5 text-[14px] font-medium text-ink transition-colors hover:bg-ink hover:text-bg"
-            >
-              See the project
-              <ArrowRight size={15} aria-hidden className="transition-transform group-hover/case:translate-x-0.5" />
-            </Link>
-            {p.kpi && (
-              <p className="flex items-baseline gap-2">
-                <span className="num text-[40px] leading-none text-accent md:text-[52px]">{p.kpi.value}</span>
-                <span className="max-w-[14ch] font-mono text-[12px] uppercase leading-tight tracking-[0.06em] text-accent">{p.kpi.unit}</span>
-              </p>
-            )}
-          </div>
+          <Link
+            href={p.caseStudy}
+            className="group/case mt-4 inline-flex items-center gap-2 self-start border border-ink px-3.5 py-1.5 text-[14px] font-medium text-ink transition-colors hover:bg-ink hover:text-bg"
+          >
+            See the project
+            <ArrowRight size={15} aria-hidden className="transition-transform group-hover/case:translate-x-0.5" />
+          </Link>
         )}
+        </div>
+        {p.kpis && (
+          // fills what's left of the card and centers the figures in it; the 2nd and
+          // 3rd appear only when the space is wide enough to hold them in one row
+          <dl className="@container/kpi flex flex-1 items-center justify-center py-2">
+            <div className="flex w-full justify-evenly gap-6">
+              {p.kpis.map((k, i) => (
+                <div key={k.unit} className={`text-center ${i === 1 ? "hidden @[24rem]/kpi:block" : i === 2 ? "hidden @[36rem]/kpi:block" : ""}`}>
+                  <dt className="sr-only">{k.unit}</dt>
+                  <dd>
+                    <p className="num text-[44px] leading-none text-accent md:text-[60px]">{k.value}</p>
+                    <p className="mx-auto mt-2 max-w-[16ch] font-mono text-[12px] uppercase leading-tight tracking-[0.06em] text-accent">{k.unit}</p>
+                  </dd>
+                </div>
+              ))}
+            </div>
+          </dl>
+        )}
+        </div>
         {p.report && (
           <a
             href={p.report.href}
