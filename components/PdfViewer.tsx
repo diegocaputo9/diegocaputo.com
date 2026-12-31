@@ -10,7 +10,7 @@ import {
   Printer,
   X,
 } from "@phosphor-icons/react";
-import type { PDFDocumentProxy, RenderTask } from "pdfjs-dist";
+import type { PDFDocumentProxy, PDFPageProxy, PageViewport, RenderTask } from "pdfjs-dist";
 import { setDialogOrigin } from "./dialogOrigin";
 
 // One viewer for every PDF link on the site. A click on any same-origin link to
@@ -19,7 +19,56 @@ import { setDialogOrigin } from "./dialogOrigin";
 
 type Doc = { url: string; title: string; file: string };
 
+type Sized = { canvas: HTMLCanvasElement; page: PDFPageProxy; vp: PageViewport; z: number };
 const MAX_CANVAS_PX = 16_000_000; // stay under Safari's canvas size limit
+
+// Size every page before drawing. The site zooms the whole page on wide screens
+// (html { zoom } at 1680px and up), so measure how big a CSS pixel really is on
+// screen and render at that many device pixels: a bitmap drawn at the unzoomed
+// size gets stretched and looks soft. Returns null if a newer render started.
+async function sizePages(
+  p: PDFDocumentProxy,
+  jobs: { canvas: HTMLCanvasElement; n: number }[],
+  scale: number,
+  gen: { current: number },
+  g: number,
+): Promise<Sized[] | null> {
+  const dpr = window.devicePixelRatio || 1;
+  const out: Sized[] = [];
+  for (const { canvas, n } of jobs) {
+    const page = await p.getPage(n);
+    if (g !== gen.current) return null;
+    const css = page.getViewport({ scale });
+    canvas.style.width = `${css.width}px`;
+    canvas.style.height = `${css.height}px`;
+    // read from CSS, not measured: the dialog is still scaling in while this runs
+    const z = parseFloat(getComputedStyle(document.documentElement).zoom) || 1;
+    let ratio = dpr * z;
+    if (css.width * css.height * ratio * ratio > MAX_CANVAS_PX) {
+      ratio = Math.sqrt(MAX_CANVAS_PX / (css.width * css.height));
+    }
+    const vp = page.getViewport({ scale: scale * ratio });
+    // whole device pixels, and a CSS size that maps onto them exactly (1:1)
+    canvas.width = Math.round(vp.width);
+    canvas.height = Math.round(vp.height);
+    canvas.style.width = `${canvas.width / ratio}px`;
+    canvas.style.height = `${canvas.height / ratio}px`;
+    out.push({ canvas, page, vp, z });
+  }
+  return out;
+}
+
+// Centering can leave a page half a pixel off the screen's pixel grid, which
+// blurs every letter; nudge each page onto whole device pixels.
+function snapToPixels(sized: Sized[]) {
+  const dpr = window.devicePixelRatio || 1;
+  for (const { canvas, z } of sized) {
+    canvas.style.translate = "";
+    const left = canvas.getBoundingClientRect().left * dpr;
+    const off = left - Math.round(left);
+    if (Math.abs(off) > 0.01) canvas.style.translate = `${-off / (dpr * z)}px 0`;
+  }
+}
 const ZOOM_MIN = 0.5;
 const ZOOM_MAX = 4;
 
@@ -114,7 +163,6 @@ export function PdfViewer() {
     if (g !== gen.current) return;
     setPercent(Math.round(scale * 100));
 
-    const dpr = window.devicePixelRatio || 1;
     const frag = document.createDocumentFragment();
     const jobs: { canvas: HTMLCanvasElement; n: number }[] = [];
     for (let n = 1; n <= p.numPages; n++) {
@@ -127,19 +175,15 @@ export function PdfViewer() {
     }
     host.replaceChildren(frag);
 
-    for (const { canvas, n } of jobs) {
+    const sized = await sizePages(p, jobs, scale, gen, g);
+    if (!sized) return;
+    snapToPixels(sized);
+    // again once the dialog's open animation (scale 0.95 to 1) has finished
+    setTimeout(() => g === gen.current && snapToPixels(sized), 450);
+
+    // Draw.
+    for (const { canvas, page, vp } of sized) {
       if (g !== gen.current) return;
-      const page = await p.getPage(n);
-      const css = page.getViewport({ scale });
-      let ratio = dpr;
-      if (css.width * css.height * ratio * ratio > MAX_CANVAS_PX) {
-        ratio = Math.sqrt(MAX_CANVAS_PX / (css.width * css.height));
-      }
-      const vp = page.getViewport({ scale: scale * ratio });
-      canvas.width = Math.floor(vp.width);
-      canvas.height = Math.floor(vp.height);
-      canvas.style.width = `${Math.floor(css.width)}px`;
-      canvas.style.height = `${Math.floor(css.height)}px`;
       const ctx = canvas.getContext("2d");
       if (!ctx) continue;
       const task = page.render({ canvas, canvasContext: ctx, viewport: vp } as Parameters<typeof page.render>[0]);
