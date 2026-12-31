@@ -40,6 +40,7 @@
       { "name": "Massachusetts", "fips": "25" },
       { "name": "Mississippi", "fips": "28" },
       { "name": "Montana", "fips": "30" },
+      { "name": "Nevada", "fips": "32" },
       { "name": "New Hampshire", "fips": "33" },
       { "name": "New Jersey", "fips": "34" },
       { "name": "New Mexico", "fips": "35" },
@@ -50,6 +51,7 @@
       { "name": "Texas", "fips": "48" },
       { "name": "Utah", "fips": "49" },
       { "name": "Vermont", "fips": "50" },
+      { "name": "Virginia", "fips": "51" },
       { "name": "Washington", "fips": "53" },
       { "name": "Washington, D.C.", "fips": "11" },
       { "name": "Wyoming", "fips": "56" }
