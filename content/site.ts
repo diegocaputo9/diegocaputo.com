@@ -415,20 +415,32 @@ export const projects: Project[] = [
       date: "June 2026",
       href: "https://www.mainpost.de/rhoengrabfeld/kreuzberg/oberelsbach-prozess-turbo-in-oberelsbach-us-team-nimmt-pax-braeu-unter-die-lupe-und-findet-schnelle-loesungen-2-114220703",
     },
+  },
+  {
+    title: "BSH Bosch vacuum line: Six Sigma project",
+    kpis: [{ value: "+65%", unit: "defect identification rate" }],
+    track: "ops",
+    kind: "Six Sigma project, Germany",
+    year: "Summer 2026",
+    summary:
+      "Supervised a Green Belt team's DMAIC project on a BSH Bosch vacuum production line: mapped the injection molding process, measured the baseline and ran a Pareto of defect categories. The defect identification rate improved by 65%, and the team left the plant with an action plan to implement.",
+    short: "DMAIC project on a BSH Bosch vacuum line in Germany: defect identification up 65%.",
+    size: "md",
+    visual: "germany",
+    photo: {
+      thumb: "/work/bosch/team-thumb.webp",
+      src: "/work/bosch/team.webp",
+      alt: "Diego Caputo and Auburn Green Belt students in safety vests on the BSH Bosch injection molding floor",
+      caption: "The project team on the BSH Bosch production floor, Germany 2026",
+      credit: "BSH Bosch, Germany, Summer 2026",
+      width: 1024,
+      height: 768,
+    },
     // From the team's Define/Measure report (Summer 2026). The Define storyboard is
     // left out on purpose: it shows BSH cost-per-defect, volumes and an ERP screen.
     gallery: {
-      label: "BSH Bosch project · Define & Measure",
+      label: "Define & Measure",
       items: [
-        {
-          thumb: "/work/bosch/team-thumb.webp",
-          src: "/work/bosch/team.webp",
-          alt: "Diego Caputo and Auburn Green Belt students in safety vests on the BSH Bosch injection molding floor",
-          caption: "The project team on the BSH Bosch production floor, Germany 2026",
-          short: "Project team",
-          width: 1024,
-          height: 768,
-        },
         {
           thumb: "/work/bosch/measure-thumb.webp",
           src: "/work/bosch/measure.webp",

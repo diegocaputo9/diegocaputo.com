@@ -252,7 +252,9 @@ export function Work({ phoneKeep, phoneOrder, track }: { phoneKeep?: string[]; p
   return (
     <section className="mx-auto max-w-page px-5 pb-4 pt-5 md:px-8 md:pb-6">
       <ul className="grid grid-cols-1 gap-5 md:grid-cols-12">
-        {cells(track).map((cell, i) => {
+        {cells(track).map((cell, i, all) => {
+          // an odd card out at the end fills its row instead of leaving half of it empty
+          const span = i === all.length - 1 && i % 2 === 0 ? "md:col-span-12" : spans[i];
           const titles = cell.map((p) => p.title);
           const order = phoneOrder ? Math.min(...titles.map((t) => (phoneOrder.includes(t) ? phoneOrder.indexOf(t) : 9))) : -1;
           const shared = cell.length > 1;
@@ -261,7 +263,7 @@ export function Work({ phoneKeep, phoneOrder, track }: { phoneKeep?: string[]; p
               as="li"
               key={titles[0]}
               delay={(i % 2) * 0.03}
-              className={`${spans[i]} ${shared ? "flex flex-col gap-5" : ""} ${phoneKeep && !titles.some((t) => phoneKeep.includes(t)) ? "max-md:hidden" : ""} ${phoneOrder ? (["max-md:order-1", "max-md:order-2", "max-md:order-3"][order] ?? "max-md:order-4") : ""}`}
+              className={`${span} ${shared ? "flex flex-col gap-5" : ""} ${phoneKeep && !titles.some((t) => phoneKeep.includes(t)) ? "max-md:hidden" : ""} ${phoneOrder ? (["max-md:order-1", "max-md:order-2", "max-md:order-3"][order] ?? "max-md:order-4") : ""}`}
             >
               {cell.map((p, k) => (
                 <Card key={p.title} p={p} dot={i % 2 === 0 && k === 0} phoneKeep={phoneKeep} compact={shared} />
