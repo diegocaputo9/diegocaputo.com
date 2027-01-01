@@ -38,7 +38,7 @@ export function TrackDoors() {
                       <dt className="sr-only">{n.label}</dt>
                       <dd>
                         <span className="num block text-[30px] text-ink md:text-[40px]">{n.value}</span>
-                        <span className="mt-1 block font-mono text-[12px] uppercase tracking-[0.05em] text-accent">{n.unit}</span>
+                        <span className="mt-1 block font-mono text-[12px] uppercase leading-[1.3] tracking-[0.05em] text-accent md:min-h-[3.9em]">{"door" in n && n.door ? n.door : n.unit}</span>
                       </dd>
                     </div>
                   ))}
@@ -58,7 +58,7 @@ export function TrackDoors() {
 // "Live sites I built": one ruled row of working sites, under the doors on home and the /ai header.
 export function LiveSites({ className = "" }: { className?: string }) {
   return (
-    <p className={`flex flex-wrap items-baseline gap-x-5 gap-y-2 text-[14px] ${className}`}>
+    <p className={`flex flex-col gap-y-2 text-[14px] sm:flex-row sm:flex-wrap sm:items-baseline sm:gap-x-5 ${className}`}>
       <span className="font-mono text-[12px] uppercase tracking-[0.08em] text-ink-3">Live sites I built</span>
       {tracks.ai.sites.map((s) => (
         <span key={s.label} className="inline-flex items-baseline gap-1.5">

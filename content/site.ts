@@ -219,8 +219,8 @@ export const tracks = {
     intro:
       "Hands-on Lean labs every semester, Lean Six Sigma Green Belt programs in three countries, industry training for Honda and senior design teams I advise.",
     numbers: [
-      { value: "60-80", unit: "engineers", label: "trained in hands-on Lean labs every semester", href: "/experience/#graduate-teaching-assistant-lean-systems" },
-      { value: "55+", unit: "trained", label: "Honda engineers and managers in the Tiger Motors lab", href: "https://eng.auburn.edu/news/2025/05/honda-returns-to-auburn-for-lean-manufacturing-training.html" },
+      { value: "60-80", unit: "engineers", door: "engineers per semester", label: "trained in hands-on Lean labs every semester", href: "/experience/#graduate-teaching-assistant-lean-systems" },
+      { value: "55+", unit: "trained", door: "industry engineers trained", label: "Honda engineers and managers in the Tiger Motors lab", href: "https://eng.auburn.edu/news/2025/05/honda-returns-to-auburn-for-lean-manufacturing-training.html" },
       { value: "3", unit: "countries", label: "Green Belt programs: USA, Germany, Spain", href: "#international-lean-six-sigma-green-belt-programs" },
     ],
   },

@@ -75,7 +75,7 @@ export function ResumeMenu({ variant = "nav", className = "", style }: { variant
           id={id}
           /* in the hero the panel sits inside animated (filtered) blocks, where a
              backdrop blur can't see the page behind it, so it gets a solid fill */
-          className={`${variant === "nav" ? "nav-bar" : "bg-bg"} absolute top-[calc(100%+8px)] z-50 w-[min(260px,calc(100vw-32px))] text-left ${variant === "hero" ? "left-0" : "right-0"} border border-line p-1.5 shadow-[0_12px_32px_-12px_rgba(24,24,27,0.25)]`}
+          className={`${variant === "nav" ? "nav-bar" : "bg-bg"} absolute top-[calc(100%+8px)] z-50 w-[min(300px,calc(100vw-32px))] text-left ${variant === "hero" ? "left-0" : "right-0"} border border-line p-1.5 shadow-[0_12px_32px_-12px_rgba(24,24,27,0.25)]`}
         >
           <p className="px-2.5 pb-1.5 pt-1 font-mono text-[12px] uppercase tracking-[0.06em] text-ink-3">Same facts, three emphases</p>
           <ul>
@@ -87,8 +87,8 @@ export function ResumeMenu({ variant = "nav", className = "", style }: { variant
                   onClick={() => setOpen(false)}
                   className="group flex items-baseline justify-between gap-3 px-2.5 py-2 transition-colors hover:bg-[var(--grid)]"
                 >
-                  <span className="text-[14px] text-ink">{r.label}</span>
-                  <span className="font-mono text-[12px] text-ink-3">{r.note}</span>
+                  <span className="whitespace-nowrap text-[14px] text-ink">{r.label}</span>
+                  <span className="whitespace-nowrap font-mono text-[12px] text-ink-3">{r.note}</span>
                 </a>
               </li>
             ))}
