@@ -578,10 +578,12 @@ export function GuideDot() {
       };
       const first = box(items[0]);
       if (dockedOn !== stop) {
-        if (Math.hypot(first.x + first.w / 2 - px.x, first.y + first.h / 2 - py.x) < DOCK) {
+        // aim and arrival use the same point (an underline starts at the item's left edge)
+        const ax = first.x + (mode === "underline" ? 0 : first.w / 2);
+        if (Math.hypot(ax - px.x, first.y + first.h / 2 - py.x) < DOCK) {
           dockedOn = stop;
           dockedAt = now;
-        } else return { s: dotAt(first.x + (mode === "underline" ? 0 : first.w / 2), first.y + first.h / 2), stop, docked: false };
+        } else return { s: dotAt(ax, first.y + first.h / 2), stop, docked: false };
       }
       const e = now - dockedAt;
       const k = Math.min(items.length - 1, Math.floor(e / SWEEP_STEP));

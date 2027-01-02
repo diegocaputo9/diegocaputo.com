@@ -505,6 +505,11 @@ html.intro .t-caret:not([data-state="gone"]) {
     animation: nav-in 800ms var(--glide) both;
     animation-delay: calc(var(--t-end, 2400ms) + 1400ms);
   }
+  /* phones: the Menu button is the way around the site, so the bar comes in
+     almost at once instead of waiting for the headline to finish (~4 s) */
+  @media (max-width: 767px) {
+    html.intro .nav-bar { animation-duration: 500ms; animation-delay: 250ms; }
+  }
 
   /* any tap, scroll or key press: show the finished page at once */
   html.intro.intro-done :is(.tc, .tq, .intro-card, .intro-frame, .intro-photo, .intro-in, .intro-pop, .intro-rule, .intro-name, .intro-cta > *, .intro-looking, .intro-looking-dot, .intro-sketch, .intro-strip .sheet-rule, .intro-credits, .nav-bar),
