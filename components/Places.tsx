@@ -87,12 +87,14 @@ export function Places() {
     spin: null as null | { lon: number; lat: number }, // flick momentum, degrees per ms
     last: 0,
     maxLens: 1, // the circle grows at most this much (set from the screen size)
+    kick: null as null | (() => void), // restarts the draw loop after it went to sleep
     idleAt: 0,
     active: -1,
     pick: -1,
     dirty: true,
     onScreen: false,
     reduce: false,
+    spinning: false, // the idle spin is turning the globe
   });
 
   const flyTo = (to: View) => {
@@ -108,6 +110,7 @@ export function Places() {
     }
     const far = Math.hypot(to.lon - from.lon, to.lat - from.lat) + Math.abs(Math.log(to.k / from.k)) * 40;
     s.fly = { from, to, t0: -1, ms: Math.min(1700, 700 + far * 6) };
+    s.kick?.();
   };
 
   // on phones the names sit above the globe: bring it into view to watch it turn
@@ -155,6 +158,7 @@ export function Places() {
   useEffect(() => {
     st.current.active = active;
     st.current.dirty = true;
+    st.current.kick?.();
   }, [active]);
 
   useEffect(() => {
@@ -177,6 +181,15 @@ export function Places() {
     let dpr = 1;
     let z = 1; // page zoom (large monitors)
     let colors = palette();
+    // the map is drawn only when the view changes (a full redraw is costly);
+    // between redraws only a small patch around the "right now" pin is
+    // restored (from `patch`) and its pulse drawn again
+    const patch = document.createElement("canvas");
+    const PATCH = 22; // half size, CSS px: the pulse ring reaches 18 px
+    let pinAt: [number, number] | null = null;
+    let pulseAt = 0;
+    let spinAt = 0; // last idle-spin step
+    let rough = false; // last render used the coarse detail kept for motion
 
     function palette() {
       const dark = isDark();
@@ -203,6 +216,7 @@ export function Places() {
       dpr = Math.min(big ? 1.5 : 2, window.devicePixelRatio || 1);
       el.width = Math.round(w * dpr);
       el.height = Math.round(h * dpr);
+      patch.width = patch.height = Math.ceil(2 * PATCH * dpr);
       if (!big) el.style.clipPath = "";
       s.dirty = true;
     };
@@ -252,11 +266,15 @@ export function Places() {
       if (m !== touchMode) el.style.touchAction = touchMode = m;
     };
 
-    const draw = (now: number) => {
+    const render = () => {
       if (!geo || !d3 || !proj) return;
       mode();
       setTouch();
       const ctx = el.getContext("2d")!;
+      // in motion the eye can't tell fewer points along the coastlines; at rest, full detail
+      const moving = !!(s.fly || s.spin || s.drag || s.pinch || s.spinning);
+      proj.precision(moving ? 2 : 0.4);
+      rough = moving;
       const R = radius();
       const v = s.view;
       aim(v);
@@ -356,26 +374,10 @@ export function Places() {
         ctx.globalAlpha = 1;
       }
 
-      // right now: a pin with a slow pulse, only on the near side of the globe
+      // right now: a pin (drawn each frame in draw()), only on the near side of the globe
       const here: [number, number] = [places.now.lon, places.now.lat];
-      if (d3.geoDistance(here, [v.lon, v.lat]) < Math.PI / 2 - 0.05) {
-        const p = proj(here);
-        if (p) {
-          const t = s.reduce ? 0.35 : (now % 2200) / 2200;
-          ctx.beginPath();
-          ctx.arc(p[0], p[1], 4 + t * 14, 0, Math.PI * 2);
-          ctx.strokeStyle = `rgb(34 160 107 / ${0.55 * (1 - t)})`;
-          ctx.lineWidth = 1.5;
-          ctx.stroke();
-          ctx.beginPath();
-          ctx.arc(p[0], p[1], 4, 0, Math.PI * 2);
-          ctx.fillStyle = "#22a06b";
-          ctx.fill();
-          ctx.strokeStyle = colors.sea;
-          ctx.lineWidth = 1.5;
-          ctx.stroke();
-        }
-      }
+      const hp = d3.geoDistance(here, [v.lon, v.lat]) < Math.PI / 2 - 0.05 ? proj(here) : null;
+      pinAt = hp ? [hp[0], hp[1]] : null;
 
       // specular highlight and rim: a glass ball rather than a flat disc
       const sp = ctx.createRadialGradient(w / 2 - r * 0.45, h / 2 - r * 0.55, 0, w / 2 - r * 0.45, h / 2 - r * 0.55, r * 0.7);
@@ -388,6 +390,44 @@ export function Places() {
       ctx.strokeStyle = colors.rim;
       ctx.lineWidth = 1;
       ctx.stroke();
+      if (pinAt) {
+        const sx = Math.round((pinAt[0] - PATCH) * dpr);
+        const sy = Math.round((pinAt[1] - PATCH) * dpr);
+        const pc = patch.getContext("2d")!;
+        pc.clearRect(0, 0, patch.width, patch.height);
+        pc.drawImage(el, sx, sy, patch.width, patch.height, 0, 0, patch.width, patch.height);
+      }
+    };
+
+    // the pin with its pulse, over the patch of map it covers
+    const draw = (now: number, pulsing: boolean) => {
+      if (!pinAt) return;
+      const ctx = el.getContext("2d")!;
+      const [x, y] = pinAt;
+      const sx = Math.round((x - PATCH) * dpr);
+      const sy = Math.round((y - PATCH) * dpr);
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.clearRect(sx, sy, patch.width, patch.height);
+      ctx.drawImage(patch, sx, sy);
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(sx, sy, patch.width, patch.height);
+      ctx.clip();
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const t = pulsing ? (now % 2200) / 2200 : 0.35;
+      ctx.beginPath();
+      ctx.arc(x, y, 4 + t * 14, 0, Math.PI * 2);
+      ctx.strokeStyle = `rgb(34 160 107 / ${0.55 * (1 - t)})`;
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(x, y, 4, 0, Math.PI * 2);
+      ctx.fillStyle = "#22a06b";
+      ctx.fill();
+      ctx.strokeStyle = colors.sea;
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+      ctx.restore();
     };
 
     const tick = (now: number) => {
@@ -422,20 +462,44 @@ export function Places() {
           s.idleAt = now;
         }
         s.dirty = true;
-      } else if (!s.drag && !s.pinch && !s.reduce && s.active === -1 && s.pick === -1 && s.view.k < 1.05 && now - s.idleAt > 2500) {
-        // idle: a slow spin
-        s.view.lon += 0.06;
+      }
+      // left alone: a slow spin and the pin's pulse for 15 seconds, the pulse at 30
+      // frames a second (the map itself 20), then everything holds still until the next touch
+      const quiet = now - s.idleAt;
+      const awake = !s.reduce && quiet < 17500;
+      const spinning = (s.spinning = awake && !s.fly && !s.spin && !s.drag && !s.pinch && s.active === -1 && s.pick === -1 && s.view.k < 1.05 && quiet > 2500);
+      const slowFrame = now - pulseAt >= 33;
+      // the idle spin redraws the map 20 times a second: steps under a pixel
+      if (spinning && now - spinAt >= 50) {
+        s.view.lon += 0.0036 * Math.min(100, spinAt ? now - spinAt : 50);
+        spinAt = now;
         s.dirty = true;
-      }
-      if (s.dirty || !s.reduce) {
-        draw(now);
+      } else if (!spinning) spinAt = 0;
+      const moving = !!(s.fly || s.spin || s.drag || s.pinch);
+      // motion over: one sharp redraw
+      if (rough && !moving && !spinning) s.dirty = true;
+      if (s.dirty) {
+        render();
         s.dirty = false;
+        draw(now, awake);
+        pulseAt = now;
+      } else if (awake && pinAt && slowFrame) {
+        draw(now, true);
+        pulseAt = now;
+      } else if (!awake && pinAt && pulseAt && now - pulseAt > 40) {
+        draw(now, false); // settle the pulse once
+        pulseAt = 0;
       }
-      if (s.onScreen) raf = requestAnimationFrame(tick);
+      if (s.onScreen && (moving || awake)) raf = requestAnimationFrame(tick);
       else s.last = 0;
     };
     const start = () => {
       if (!raf && s.onScreen && geo) raf = requestAnimationFrame(tick);
+    };
+    s.kick = () => {
+      s.idleAt = performance.now();
+      s.dirty = true;
+      start();
     };
 
     let loading = false;
@@ -467,6 +531,8 @@ export function Places() {
           mode();
         }
         if (e.isIntersecting) {
+          s.idleAt = performance.now(); // coming into view wakes the spin
+          s.dirty = true;
           load();
           start();
         }
@@ -507,6 +573,8 @@ export function Places() {
       if (!geo) return;
       fingers.set(e.pointerId, client(e));
       el.setPointerCapture(e.pointerId);
+      s.idleAt = performance.now();
+      start();
       s.fly = null;
       s.spin = null;
       if (fingers.size === 2) {
