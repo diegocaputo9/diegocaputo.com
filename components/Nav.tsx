@@ -173,9 +173,11 @@ export function Nav() {
                 aria-expanded={menuOpen}
                 aria-controls="nav-menu"
                 onClick={() => setMenuOpen((o) => !o)}
-                className="block border border-line px-3 py-[7px] font-mono text-[12px] uppercase tracking-[0.06em] text-ink-2"
+                className="grid border border-line px-3 py-[7px] text-center font-mono text-[12px] uppercase tracking-[0.06em] text-ink-2"
               >
-                {menuOpen ? "Close" : "Menu"}
+                {/* both labels share one cell, so the button keeps the wider one's width */}
+                <span className={`col-start-1 row-start-1 ${menuOpen ? "invisible" : ""}`} aria-hidden={menuOpen}>Menu</span>
+                <span className={`col-start-1 row-start-1 ${menuOpen ? "" : "invisible"}`} aria-hidden={!menuOpen}>Close</span>
               </button>
             </li>
           </ul>
