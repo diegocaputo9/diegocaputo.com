@@ -6,6 +6,7 @@ import type { GeoGeometryObjects, GeoProjection } from "d3-geo";
 import places from "@/content/places.json";
 import { isDark } from "./theme";
 import { Reveal } from "./Reveal";
+import { zoomScale } from "./zoomScale";
 
 // "Places I've been": a sentence of place names and a globe that answers it.
 // Hover or tap a name and the globe turns to it; drag the globe to spin it
@@ -27,7 +28,10 @@ type Geo = {
   views: Record<string, [number, number, number]>; // where to look: lon, lat, zoom
   dots: Record<string, [number, number]>; // tiny places get a dot ("us-11" for D.C.)
 };
-type View = { lon: number; lat: number; k: number };
+// k: map scale; lens: how much the globe's circle has grown past its box
+// (pinch and + make the globe itself bigger, over the page around it; picking
+// a place zooms the map inside the circle and keeps the circle at its size)
+type View = { lon: number; lat: number; k: number; lens: number };
 
 const C = places.countries;
 // globe.json keeps one address and browsers cache it for 10 minutes, so its URL
@@ -36,7 +40,7 @@ const GLOBE_URL = `/outside/globe.json?v=${[...JSON.stringify(places)].reduce((h
 const S = places.states;
 const US = C.length; // index of the "US states" group
 const NOW = -2; // index used while showing the right-now location
-const HOME: View = { lon: -40, lat: 14, k: 1 };
+const HOME: View = { lon: -40, lat: 14, k: 1, lens: 1 };
 // D.C. is counted apart from the states
 const DC = S.list.some((s) => s.fips === "11");
 const nStates = S.list.length - (DC ? 1 : 0);
@@ -45,9 +49,9 @@ const statesLabel = `${nStates} US state${nStates === 1 ? "" : "s"}${DC ? " plus
 // each country's view comes with the outlines (scripts/build-globe.mjs works it out)
 let views: Geo["views"] = {};
 const viewOf = (i: number): View => {
-  if (i === NOW) return { lon: places.now.lon, lat: places.now.lat, k: 4.2 };
+  if (i === NOW) return { lon: places.now.lon, lat: places.now.lat, k: 4.2, lens: 1 };
   const v = i === US ? S.view : views[C[i]?.id];
-  return v ? { lon: v[0], lat: v[1], k: v[2] } : HOME;
+  return v ? { lon: v[0], lat: v[1], k: v[2], lens: 1 } : HOME;
 };
 const colorOf = (i: number) => (i === US ? S.color : C[i].color);
 const captionOf = (i: number) =>
@@ -67,6 +71,7 @@ type Pt = { x: number; y: number };
 
 export function Places() {
   const box = useRef<HTMLDivElement>(null);
+  const frame = useRef<HTMLDivElement>(null); // the globe's place in the layout
   const canvas = useRef<HTMLCanvasElement>(null);
   const [hot, setHot] = useState(-1); // hovered name
   const [pick, setPick] = useState(-1); // chosen place
@@ -78,9 +83,10 @@ export function Places() {
     view: { ...HOME },
     fly: null as null | { from: View; to: View; t0: number; ms: number },
     drag: null as null | { x: number; y: number; view: View; moved: boolean; id: number; trail: { t: number; lon: number; lat: number }[] },
-    pinch: null as null | { d0: number; k0: number; at: [number, number] | null },
+    pinch: null as null | { d0: number; k0: number; l0: number; at: [number, number] | null },
     spin: null as null | { lon: number; lat: number }, // flick momentum, degrees per ms
     last: 0,
+    maxLens: 1, // the circle grows at most this much (set from the screen size)
     idleAt: 0,
     active: -1,
     pick: -1,
@@ -126,7 +132,8 @@ export function Places() {
   const zoomBy = (f: number) => {
     const s = st.current;
     const base = s.fly ? s.fly.to : s.view;
-    flyTo({ ...base, k: Math.min(12, Math.max(1, base.k * f)) });
+    const k = Math.min(12, Math.max(1, base.k * f));
+    flyTo({ ...base, k, lens: Math.min(k, s.maxLens, Math.max(1, base.lens * f)) });
   };
   const reset = () => {
     setPick(-1);
@@ -153,7 +160,8 @@ export function Places() {
   useEffect(() => {
     const el = canvas.current;
     const wrapEl = box.current;
-    if (!el || !wrapEl) return;
+    const frameEl = frame.current;
+    if (!el || !wrapEl || !frameEl) return;
     const s = st.current;
     s.reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let geo: Geo | null = null;
@@ -161,9 +169,13 @@ export function Places() {
     let proj: GeoProjection | null = null;
     let raf = 0;
     let gone = false;
-    let w = 0;
+    let w = 0; // canvas size (CSS px)
     let h = 0;
+    let bw = 0; // the layout box the globe sits in
+    let big = false; // canvas grown past the box, so the globe can spread over the page
+    let maxR = 0;
     let dpr = 1;
+    let z = 1; // page zoom (large monitors)
     let colors = palette();
 
     function palette() {
@@ -174,29 +186,54 @@ export function Places() {
     }
 
     const size = () => {
-      const r = el.getBoundingClientRect();
-      w = r.width;
-      h = r.height;
-      dpr = Math.min(2, window.devicePixelRatio || 1);
+      // drawing and pointer math run in screen px; CSS sizes divide out the
+      // page zoom used on large monitors
+      z = zoomScale(frameEl);
+      bw = frameEl.getBoundingClientRect().width;
+      const R = (bw / 2) * 0.92;
+      // the grown globe tops out a little short of the screen, leaving room to scroll
+      maxR = Math.max(R, 0.42 * Math.max(window.innerWidth, window.innerHeight));
+      s.maxLens = maxR / R;
+      s.view.lens = Math.min(s.view.lens, s.maxLens);
+      const side = big ? Math.ceil(2 * maxR + 48) : bw;
+      w = h = side;
+      el.style.width = el.style.height = `${side / z}px`;
+      el.style.left = el.style.top = `calc(50% - ${side / 2 / z}px)`;
+      // a big canvas is a lot of pixels: keep it lighter
+      dpr = Math.min(big ? 1.5 : 2, window.devicePixelRatio || 1);
       el.width = Math.round(w * dpr);
       el.height = Math.round(h * dpr);
+      if (!big) el.style.clipPath = "";
       s.dirty = true;
     };
+    // switch the canvas between its box and the big size as the globe grows or shrinks
+    const mode = () => {
+      const want = s.view.lens > 1.005 || (!!s.fly && s.fly.to.lens > 1.005);
+      if (want !== big) {
+        big = want;
+        size();
+      }
+    };
 
-    const radius = () => (Math.min(w, h) / 2) * 0.92;
+    const radius = () => (bw / 2) * 0.92;
+    // the circle actually seen: grows with the lens, never past the map's own sphere
+    const seen = (v: View) => Math.min(radius() * Math.min(v.lens, v.k), maxR);
     const aim = (v: View) => proj!.scale(radius() * v.k).translate([w / 2, h / 2]).rotate([-v.lon, -v.lat]);
     // the place under a point on the canvas, or null off the globe
     const under = (p: Pt): [number, number] | null => {
       if (!proj || !d3) return null;
       aim(s.view);
-      const R = radius();
-      if (Math.hypot(p.x - w / 2, p.y - h / 2) > Math.min(R, R * s.view.k)) return null;
+      if (Math.hypot(p.x - w / 2, p.y - h / 2) > seen(s.view)) return null;
       const ll = proj.invert?.([p.x, p.y]) ?? null;
       return ll && d3.geoDistance(ll, [s.view.lon, s.view.lat]) < Math.PI / 2 ? ll : null;
     };
-    // set the zoom, keeping the place `at` under the canvas point p (the fingers)
-    const zoomAt = (k: number, at: [number, number] | null, p: Pt) => {
-      s.view = { ...s.view, k: clampK(k) };
+    // set the zoom, keeping the place `at` under the screen point c (the fingers)
+    const zoomAt = (k: number, lens: number, at: [number, number] | null, c: Pt) => {
+      const kk = clampK(k);
+      s.view = { ...s.view, k: kk, lens: Math.max(1, Math.min(lens, kk, s.maxLens)) };
+      mode(); // may resize the canvas, so the point is measured after
+      const r0 = el.getBoundingClientRect();
+      const p = { x: c.x - r0.left, y: c.y - r0.top };
       if (at && proj) {
         for (let n = 0; n < 3; n++) {
           aim(s.view);
@@ -211,12 +248,13 @@ export function Places() {
     // full size: a vertical drag scrolls the page; zoomed in, the map takes every drag
     let touchMode = "";
     const setTouch = () => {
-      const m = s.view.k > 1.05 || s.fly?.to.k && s.fly.to.k > 1.05 ? "none" : "pan-y";
+      const m = s.view.k > 1.05 || (s.fly && s.fly.to.k > 1.05) ? "none" : "pan-y";
       if (m !== touchMode) el.style.touchAction = touchMode = m;
     };
 
     const draw = (now: number) => {
       if (!geo || !d3 || !proj) return;
+      mode();
       setTouch();
       const ctx = el.getContext("2d")!;
       const R = radius();
@@ -228,7 +266,21 @@ export function Places() {
 
       // zoomed in, the globe stays the same circle and the map grows inside it,
       // like a lens; r is the circle actually seen
-      const r = Math.min(R, R * v.k);
+      const r = seen(v);
+      // grown: only the globe takes touches, the page around it stays usable
+      if (big) el.style.clipPath = `circle(${Math.round((r + 22) / z)}px at 50% 50%)`;
+      if (big) {
+        // a soft shadow: the globe floats over the page
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(w / 2, h / 2, r, 0, Math.PI * 2);
+        ctx.shadowColor = "rgb(0 0 0 / 0.16)";
+        ctx.shadowBlur = 18;
+        ctx.shadowOffsetY = 6;
+        ctx.fillStyle = colors.sea;
+        ctx.fill();
+        ctx.restore();
+      }
       const lens = () => {
         ctx.beginPath();
         ctx.arc(w / 2, h / 2, r, 0, Math.PI * 2);
@@ -363,6 +415,7 @@ export function Places() {
           lon: from.lon + (to.lon - from.lon) * e,
           lat: from.lat + (to.lat - from.lat) * e,
           k: Math.exp(Math.log(from.k) + (Math.log(to.k) - Math.log(from.k)) * e) * (1 - lift),
+          lens: Math.exp(Math.log(from.lens) + (Math.log(to.lens) - Math.log(from.lens)) * e),
         };
         if (t >= 1) {
           s.fly = null;
@@ -407,6 +460,12 @@ export function Places() {
     const io = new IntersectionObserver(
       ([e]) => {
         s.onScreen = e.isIntersecting;
+        // scrolled well away: the grown globe goes back into its box
+        if (!e.isIntersecting && s.view.lens > 1) {
+          s.view = { ...s.view, lens: 1 };
+          s.fly = null;
+          mode();
+        }
         if (e.isIntersecting) {
           load();
           start();
@@ -420,7 +479,7 @@ export function Places() {
       size();
       start();
     });
-    ro.observe(el);
+    ro.observe(frameEl);
 
     const mo = new MutationObserver(() => {
       colors = palette();
@@ -443,28 +502,31 @@ export function Places() {
     const grab = (id: number, p: Pt, moved: boolean) => {
       s.drag = { x: p.x, y: p.y, view: { ...s.view }, moved, id, trail: [] };
     };
+    const client = (e: PointerEvent | WheelEvent): Pt => ({ x: e.clientX, y: e.clientY });
     const down = (e: PointerEvent) => {
       if (!geo) return;
-      fingers.set(e.pointerId, local(e));
+      fingers.set(e.pointerId, client(e));
       el.setPointerCapture(e.pointerId);
       s.fly = null;
       s.spin = null;
       if (fingers.size === 2) {
         const { mid, d } = pair();
         s.drag = null;
-        s.pinch = { d0: d, k0: s.view.k, at: under(mid) };
+        const r0 = el.getBoundingClientRect();
+        s.pinch = { d0: d, k0: s.view.k, l0: s.view.lens, at: under({ x: mid.x - r0.left, y: mid.y - r0.top }) };
       } else if (fingers.size === 1) {
-        grab(e.pointerId, local(e), false);
+        grab(e.pointerId, client(e), false);
         el.style.cursor = "grabbing";
       }
     };
     const move = (e: PointerEvent) => {
       if (!fingers.has(e.pointerId)) return;
-      const p = local(e);
+      const p = client(e);
       fingers.set(e.pointerId, p);
       if (s.pinch && fingers.size >= 2) {
         const { mid, d } = pair();
-        zoomAt(s.pinch.k0 * (d / s.pinch.d0), s.pinch.at, mid);
+        const f = d / s.pinch.d0;
+        zoomAt(s.pinch.k0 * f, s.pinch.l0 * f, s.pinch.at, mid);
         return;
       }
       const d = s.drag;
@@ -538,8 +600,8 @@ export function Places() {
       e.preventDefault();
       s.fly = null;
       s.spin = null;
-      const p = local(e);
-      zoomAt(s.view.k * Math.exp(-e.deltaY * 0.01), under(p), p);
+      const f = Math.exp(-e.deltaY * 0.01);
+      zoomAt(s.view.k * f, s.view.lens * f, under(local(e)), client(e));
       s.idleAt = performance.now();
     };
     el.addEventListener("pointerdown", down);
@@ -638,16 +700,16 @@ export function Places() {
 
       <Reveal delay={0.08}>
         <figure className="relative mx-auto w-full max-w-[560px]">
-          <div className="relative">
+          <div ref={frame} className="relative aspect-square w-full">
           <canvas
             ref={canvas}
             role="img"
             aria-label={`A globe with the places Diego has been colored in: ${C.map((c) => c.short).join(", ")} and ${S.list.map((s) => s.name).join(", ")} in the United States. A green pin marks ${places.now.city}, where he is right now.`}
-            className={`aspect-square w-full cursor-grab touch-pan-y transition-opacity duration-700 ${ready ? "opacity-100" : "opacity-0"}`}
+            className={`absolute left-0 top-0 h-full w-full max-w-none cursor-grab touch-pan-y transition-opacity duration-700 ${ready ? "opacity-100" : "opacity-0"}`}
           />
           {/* map controls, in the corner the round globe leaves empty */}
           {/* .glass sets position: relative, so an outer box does the placing */}
-          <div className={`absolute bottom-1 right-1 transition-opacity duration-700 ${ready ? "opacity-100" : "pointer-events-none opacity-0"}`}>
+          <div className={`absolute bottom-1 right-1 z-10 transition-opacity duration-700 ${ready ? "opacity-100" : "pointer-events-none opacity-0"}`}>
           <div className="glass flex flex-col gap-0.5 rounded-[14px] p-1">
             {(
               [
