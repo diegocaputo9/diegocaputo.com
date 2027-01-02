@@ -20,7 +20,7 @@ export const caseStudy: CaseHeader = {
     ["Track", "AI & software · process improvement"],
     ["Client", "Hearing & Tinnitus Solutions, P.C."],
     ["My part", "Process mapping, requirements, design, build and launch"],
-    ["Dates", "November 2026 - launch, early 2027"],
+    ["Dates", "November 2026 - live 1 January 2027"],
     ["Method", "DMAIC, value stream mapping, voice of the customer"],
     ["Stack", "Next.js, React, TypeScript, Tailwind CSS, static export"],
   ],

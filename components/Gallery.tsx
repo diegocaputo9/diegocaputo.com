@@ -17,6 +17,23 @@ function fit(it: GalleryItem): React.CSSProperties {
   };
 }
 
+// Full-size files, fetched and decoded once: the viewer opens only when the
+// photo can paint at once, sharp and at its own shape (no stretched thumbnail
+// first). Capped so a slow connection still opens the viewer.
+const ready = new Map<string, Promise<void>>();
+function preload(src: string): Promise<void> {
+  let p = ready.get(src);
+  if (!p) {
+    const img = new Image();
+    img.decoding = "async";
+    img.src = src;
+    p = img.decode().catch(() => {});
+    ready.set(src, p);
+  }
+  return p;
+}
+const wait = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
+
 // Keep the page from scrolling behind the open viewer.
 function lockScroll(on: boolean) {
   document.documentElement.style.overflow = on ? "hidden" : "";
@@ -58,7 +75,18 @@ export function Gallery({
   const stage = useRef<HTMLDivElement>(null);
   const many = items.length > 1;
 
-  const open = (i: number, trigger?: Element) => {
+  const opening = useRef(false);
+  const warm = (i: number) => void preload(items[i].src);
+  const open = async (i: number, trigger?: Element) => {
+    if (opening.current || dialog.current?.open) return;
+    opening.current = true;
+    await Promise.race([preload(items[i].src), wait(1500)]);
+    opening.current = false;
+    // the photos either side load while this one is on screen
+    if (items.length > 1) {
+      warm((i + 1) % items.length);
+      warm((i - 1 + items.length) % items.length);
+    }
     setDialogOrigin(dialog.current, trigger);
     setPrev(null);
     setIndex(i);
@@ -73,7 +101,9 @@ export function Gallery({
       setIndex((i) => {
         if (i === null) return i;
         if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) setPrev(items[i]);
-        return (i + d + items.length) % items.length;
+        const n = (i + d + items.length) % items.length;
+        void preload(items[(n + d + items.length) % items.length].src);
+        return n;
       });
     },
     [items.length],
@@ -121,6 +151,10 @@ export function Gallery({
       {children ? (
         <div
           className="contents"
+          onPointerDown={(e) => {
+            const el = (e.target as Element).closest("[data-open]");
+            if (el) warm(Number(el.getAttribute("data-open")));
+          }}
           onClick={(e) => {
             const el = (e.target as Element).closest("[data-open]");
             if (el) open(Number(el.getAttribute("data-open")), el);
@@ -137,6 +171,7 @@ export function Gallery({
                 key={it.src}
                 type="button"
                 onClick={(e) => open(i, e.currentTarget)}
+                onPointerDown={() => warm(i)}
                 aria-haspopup="dialog"
                 aria-label={`Open photo: ${it.caption}`}
                 className={`group/m relative block cursor-zoom-in transition-[scale] duration-200 ease-glide active:scale-[0.97] overflow-hidden rounded-panel border border-line bg-bg-2 ${
@@ -169,6 +204,7 @@ export function Gallery({
           <button
             type="button"
             onClick={(e) => open(0, e.currentTarget)}
+            onPointerDown={() => warm(0)}
             aria-haspopup="dialog"
             aria-label={`Open: ${items[0].caption}`}
             className="group/wide relative mt-2.5 block w-full cursor-zoom-in transition-[scale] duration-200 ease-glide active:scale-[0.97] overflow-hidden rounded-xl border border-line"
@@ -190,7 +226,7 @@ export function Gallery({
           {items[0].short && <p className="mt-1.5 text-[13px] leading-snug text-ink-3">{items[0].short}</p>}
         </div>
       ) : variant === "hero" ? (
-        <HeroSlides items={items} onOpen={open} dotSweep={dotSweep} fill={fill} badge={badge} />
+        <HeroSlides items={items} onOpen={open} onWarm={warm} dotSweep={dotSweep} fill={fill} badge={badge} />
       ) : (
         <div className="mt-5">
           <p className="text-[12px] font-medium uppercase tracking-[0.08em] text-ink-3">{label}</p>
@@ -200,6 +236,7 @@ export function Gallery({
                 <button
                   type="button"
                   onClick={(e) => open(i, e.currentTarget)}
+                  onPointerDown={() => warm(i)}
                   aria-haspopup="dialog"
                   aria-label={`Open: ${it.caption}`}
                   className="group/thumb block w-full cursor-zoom-in transition-[scale] duration-200 ease-glide active:scale-[0.97] text-left"
@@ -244,7 +281,7 @@ export function Gallery({
           </div>
           <div
             ref={stage}
-            className={`relative min-h-0 flex-1 ${zoom ? "overflow-auto" : "flex items-center justify-center px-4 pb-4 sm:px-16"}`}
+            className={`relative min-h-0 flex-1 ${zoom ? "overflow-auto" : `flex items-center justify-center px-4 pb-4 sm:px-16 ${many ? "max-sm:pb-20" : ""}`}`}
             onClick={(e) => e.target === e.currentTarget && close()}
           >
             {current && zoom && (
@@ -258,8 +295,6 @@ export function Gallery({
                 decoding="async"
                 onClick={toggleZoom}
                 style={{
-                  backgroundImage: `url(${current.thumb})`,
-                  backgroundSize: "100% 100%",
                   width: zoom,
                   maxWidth: "none",
                   height: "auto",
@@ -296,9 +331,8 @@ export function Gallery({
                   height={current.height}
                   decoding="async"
                   onClick={toggleZoom}
-                  // loading state: the thumbnail (already downloaded for the card) fills
-                  // the image box until the full-size file paints over it
-                  style={{ ...fit(current), backgroundImage: `url(${current.thumb})`, backgroundSize: "100% 100%" }}
+                  // already decoded by open()/step(): it paints at once at its own shape
+                  style={fit(current)}
                   className={`cursor-zoom-in rounded-lg [grid-area:1/1] ${prev ? "viewer-in" : ""}`}
                 />
               </div>
@@ -336,7 +370,7 @@ export function Gallery({
 // size. Clicking opens the viewer at the photo on screen.
 // fill: the frame takes its parent's height on wider screens (a card that
 // shares a grid cell, picture beside text); phones keep the 16:10 frame.
-function HeroSlides({ items, onOpen, dotSweep, fill, badge }: { items: GalleryItem[]; onOpen: (i: number, trigger?: Element) => void; dotSweep?: boolean; fill?: boolean; badge?: string }) {
+function HeroSlides({ items, onOpen, onWarm, dotSweep, fill, badge }: { items: GalleryItem[]; onOpen: (i: number, trigger?: Element) => void; onWarm: (i: number) => void; dotSweep?: boolean; fill?: boolean; badge?: string }) {
   const [cur, setCur] = useState(0);
   const btn = useRef<HTMLButtonElement>(null);
   useEffect(() => {
@@ -356,6 +390,7 @@ function HeroSlides({ items, onOpen, dotSweep, fill, badge }: { items: GalleryIt
       ref={btn}
       type="button"
       onClick={(e) => onOpen(cur, e.currentTarget)}
+      onPointerDown={() => onWarm(cur)}
       aria-haspopup="dialog"
       aria-label={`Open photo: ${items[cur].caption}`}
       className={`group/photo relative block w-full cursor-zoom-in overflow-hidden rounded-2xl border border-line bg-bg-2 transition-[scale] duration-200 ease-glide active:scale-[0.97] ${fill ? "md:min-h-[200px] md:flex-1" : ""}`}

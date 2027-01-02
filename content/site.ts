@@ -191,11 +191,9 @@ export const tracks = {
       { value: "86→100", unit: "accessibility", label: "clinic website rebuild, Google Lighthouse on phones: old home page 86, new 100", href: "/ai/hts-audiology/#measure" },
     ],
     // "Live sites I built", under the doors on home and the /ai header. No href = this site.
-    // TODO after the clinic launch: point htsaudiology.com at https://htsaudiology.com
-    // (it links to the case study while the domain still serves the old WordPress site).
     sites: [
       { label: "diegocaputo.com", note: "this site" },
-      { label: "htsaudiology.com", note: "clinic, launching 2027", href: "/ai/hts-audiology/" },
+      { label: "htsaudiology.com", note: "clinic, live", href: "https://htsaudiology.com" },
       { label: "tigermotorslean.com", note: "online Lean course", href: "https://tigermotorslean.com" },
       { label: "Centro Dermatológico", note: "clinic, Santo Domingo", href: "https://diegocaputo9.github.io/DermaWebsite/" },
     ],
@@ -428,7 +426,8 @@ export const projects: Project[] = [
     size: "md",
     visual: "germany",
     photo: {
-      thumb: "/work/bosch/team-thumb.webp",
+      thumb: "/work/bosch/team-720.webp",
+      thumbSet: "/work/bosch/team-720.webp 720w, /work/bosch/team.webp 1024w",
       src: "/work/bosch/team.webp",
       alt: "Diego Caputo and Auburn Green Belt students in safety vests on the BSH Bosch injection molding floor",
       caption: "The project team on the BSH Bosch production floor, Germany 2026",

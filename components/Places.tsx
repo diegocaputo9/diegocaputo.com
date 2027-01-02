@@ -8,8 +8,10 @@ import { isDark } from "./theme";
 import { Reveal } from "./Reveal";
 
 // "Places I've been": a sentence of place names and a globe that answers it.
-// Hover or tap a name and the globe turns to it; drag the globe to spin it,
-// tap a colored place on it to pick it. The "right now" chip flies to where
+// Hover or tap a name and the globe turns to it; drag the globe to spin it
+// (a flick keeps it turning), pinch or trackpad-pinch to zoom about the fingers,
+// tap a colored place on it to pick it. At full size a one-finger vertical drag
+// still scrolls the page; zoomed in, one finger moves the map any way. The "right now" chip flies to where
 // Diego is today (content/places.json, `now`).
 //
 // The globe is a canvas drawn with d3-geo's orthographic projection. Its
@@ -59,6 +61,9 @@ const captionOf = (i: number) =>
 
 const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 const wrap180 = (d: number) => ((((d + 180) % 360) + 360) % 360) - 180;
+const clampLat = (l: number) => Math.max(-75, Math.min(75, l));
+const clampK = (k: number) => Math.min(12, Math.max(1, k));
+type Pt = { x: number; y: number };
 
 export function Places() {
   const box = useRef<HTMLDivElement>(null);
@@ -72,7 +77,10 @@ export function Places() {
   const st = useRef({
     view: { ...HOME },
     fly: null as null | { from: View; to: View; t0: number; ms: number },
-    drag: null as null | { x: number; y: number; view: View; moved: boolean; id: number },
+    drag: null as null | { x: number; y: number; view: View; moved: boolean; id: number; trail: { t: number; lon: number; lat: number }[] },
+    pinch: null as null | { d0: number; k0: number; at: [number, number] | null },
+    spin: null as null | { lon: number; lat: number }, // flick momentum, degrees per ms
+    last: 0,
     idleAt: 0,
     active: -1,
     pick: -1,
@@ -96,10 +104,20 @@ export function Places() {
     s.fly = { from, to, t0: -1, ms: Math.min(1700, 700 + far * 6) };
   };
 
-  const choose = (i: number) => {
+  // on phones the names sit above the globe: bring it into view to watch it turn
+  const show = () => {
+    const el = canvas.current;
+    if (!el || window.matchMedia("(min-width: 1024px)").matches) return;
+    const r = el.getBoundingClientRect();
+    if (r.top >= 64 && r.bottom <= window.innerHeight) return;
+    el.scrollIntoView({ block: "center", behavior: st.current.reduce ? "auto" : "smooth" });
+  };
+  const choose = (i: number, fromText = false) => {
+    if (fromText) show();
     const next = pick === i ? -1 : i;
     setPick(next);
     st.current.pick = next;
+    st.current.spin = null;
     flyTo(next === -1 ? HOME : viewOf(next));
   };
 
@@ -165,12 +183,45 @@ export function Places() {
       s.dirty = true;
     };
 
+    const radius = () => (Math.min(w, h) / 2) * 0.92;
+    const aim = (v: View) => proj!.scale(radius() * v.k).translate([w / 2, h / 2]).rotate([-v.lon, -v.lat]);
+    // the place under a point on the canvas, or null off the globe
+    const under = (p: Pt): [number, number] | null => {
+      if (!proj || !d3) return null;
+      aim(s.view);
+      const R = radius();
+      if (Math.hypot(p.x - w / 2, p.y - h / 2) > Math.min(R, R * s.view.k)) return null;
+      const ll = proj.invert?.([p.x, p.y]) ?? null;
+      return ll && d3.geoDistance(ll, [s.view.lon, s.view.lat]) < Math.PI / 2 ? ll : null;
+    };
+    // set the zoom, keeping the place `at` under the canvas point p (the fingers)
+    const zoomAt = (k: number, at: [number, number] | null, p: Pt) => {
+      s.view = { ...s.view, k: clampK(k) };
+      if (at && proj) {
+        for (let n = 0; n < 3; n++) {
+          aim(s.view);
+          const ll = proj.invert?.([p.x, p.y]);
+          if (!ll) break;
+          s.view = { ...s.view, lon: s.view.lon + wrap180(at[0] - ll[0]), lat: clampLat(s.view.lat + (at[1] - ll[1])) };
+        }
+      }
+      s.dirty = true;
+      start();
+    };
+    // full size: a vertical drag scrolls the page; zoomed in, the map takes every drag
+    let touchMode = "";
+    const setTouch = () => {
+      const m = s.view.k > 1.05 || s.fly?.to.k && s.fly.to.k > 1.05 ? "none" : "pan-y";
+      if (m !== touchMode) el.style.touchAction = touchMode = m;
+    };
+
     const draw = (now: number) => {
       if (!geo || !d3 || !proj) return;
+      setTouch();
       const ctx = el.getContext("2d")!;
-      const R = (Math.min(w, h) / 2) * 0.92;
+      const R = radius();
       const v = s.view;
-      proj.scale(R * v.k).translate([w / 2, h / 2]).rotate([-v.lon, -v.lat]);
+      aim(v);
       const path = d3.geoPath(proj, ctx);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, w, h);
@@ -290,7 +341,18 @@ export function Places() {
     const tick = (now: number) => {
       raf = 0;
       if (gone) return;
-      if (s.fly) {
+      const dt = Math.min(50, s.last ? now - s.last : 16);
+      s.last = now;
+      if (s.spin && !s.drag && !s.pinch && !s.fly) {
+        s.view = { ...s.view, lon: s.view.lon + s.spin.lon * dt, lat: clampLat(s.view.lat + s.spin.lat * dt) };
+        const f = Math.pow(0.94, dt / 16);
+        s.spin = { lon: s.spin.lon * f, lat: s.spin.lat * f };
+        if (Math.hypot(s.spin.lon, s.spin.lat) < 0.002) {
+          s.spin = null;
+          s.idleAt = now;
+        }
+        s.dirty = true;
+      } else if (s.fly) {
         if (s.fly.t0 < 0) s.fly.t0 = now; // stamped here, on the first frame of the trip
         const t = Math.min(1, (now - s.fly.t0) / s.fly.ms);
         const e = ease(t);
@@ -307,7 +369,7 @@ export function Places() {
           s.idleAt = now;
         }
         s.dirty = true;
-      } else if (!s.drag && !s.reduce && s.active === -1 && s.pick === -1 && s.view.k < 1.05 && now - s.idleAt > 2500) {
+      } else if (!s.drag && !s.pinch && !s.reduce && s.active === -1 && s.pick === -1 && s.view.k < 1.05 && now - s.idleAt > 2500) {
         // idle: a slow spin
         s.view.lon += 0.06;
         s.dirty = true;
@@ -317,6 +379,7 @@ export function Places() {
         s.dirty = false;
       }
       if (s.onScreen) raf = requestAnimationFrame(tick);
+      else s.last = 0;
     };
     const start = () => {
       if (!raf && s.onScreen && geo) raf = requestAnimationFrame(tick);
@@ -366,43 +429,97 @@ export function Places() {
     });
     mo.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
 
-    // drag to spin; a tap (no real movement) picks the place under it
+    // one finger drags to spin, two pinch to zoom; a tap (no real movement)
+    // picks the place under it
+    const fingers = new Map<number, Pt>();
+    const local = (e: PointerEvent | WheelEvent): Pt => {
+      const r = el.getBoundingClientRect();
+      return { x: e.clientX - r.left, y: e.clientY - r.top };
+    };
+    const pair = () => {
+      const [a, b] = [...fingers.values()];
+      return { mid: { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }, d: Math.max(1, Math.hypot(a.x - b.x, a.y - b.y)) };
+    };
+    const grab = (id: number, p: Pt, moved: boolean) => {
+      s.drag = { x: p.x, y: p.y, view: { ...s.view }, moved, id, trail: [] };
+    };
     const down = (e: PointerEvent) => {
       if (!geo) return;
-      s.drag = { x: e.clientX, y: e.clientY, view: { ...s.view }, moved: false, id: e.pointerId };
-      s.fly = null;
+      fingers.set(e.pointerId, local(e));
       el.setPointerCapture(e.pointerId);
-      el.style.cursor = "grabbing";
+      s.fly = null;
+      s.spin = null;
+      if (fingers.size === 2) {
+        const { mid, d } = pair();
+        s.drag = null;
+        s.pinch = { d0: d, k0: s.view.k, at: under(mid) };
+      } else if (fingers.size === 1) {
+        grab(e.pointerId, local(e), false);
+        el.style.cursor = "grabbing";
+      }
     };
     const move = (e: PointerEvent) => {
+      if (!fingers.has(e.pointerId)) return;
+      const p = local(e);
+      fingers.set(e.pointerId, p);
+      if (s.pinch && fingers.size >= 2) {
+        const { mid, d } = pair();
+        zoomAt(s.pinch.k0 * (d / s.pinch.d0), s.pinch.at, mid);
+        return;
+      }
       const d = s.drag;
       if (!d || d.id !== e.pointerId) return;
-      const dx = e.clientX - d.x;
-      const dy = e.clientY - d.y;
+      const dx = p.x - d.x;
+      const dy = p.y - d.y;
       if (Math.hypot(dx, dy) > 4) d.moved = true;
       if (!d.moved) return;
-      const deg = 180 / Math.PI / (((Math.min(w, h) / 2) * 0.92) * d.view.k);
-      s.view = { ...d.view, lon: d.view.lon - dx * deg, lat: Math.max(-75, Math.min(75, d.view.lat + dy * deg)) };
+      const deg = 180 / Math.PI / (radius() * d.view.k);
+      s.view = { ...d.view, lon: d.view.lon - dx * deg, lat: clampLat(d.view.lat + dy * deg) };
+      d.trail.push({ t: e.timeStamp, lon: s.view.lon, lat: s.view.lat });
+      while (d.trail.length > 2 && e.timeStamp - d.trail[0].t > 90) d.trail.shift();
       s.dirty = true;
       start();
     };
     const up = (e: PointerEvent) => {
+      if (!fingers.has(e.pointerId)) return;
+      fingers.delete(e.pointerId);
+      s.idleAt = performance.now();
+      if (s.pinch) {
+        // pinch over: a finger still down carries on as a drag, never a tap
+        if (fingers.size < 2) s.pinch = null;
+        const [id, p] = [...fingers.entries()][0] ?? [];
+        if (id !== undefined && p) grab(id, p, true);
+        else s.drag = null;
+        return;
+      }
       const d = s.drag;
       if (!d || d.id !== e.pointerId) return;
       s.drag = null;
-      s.idleAt = performance.now();
       el.style.cursor = "";
-      if (d.moved || !proj || !d3 || !geo) return;
-      const r = el.getBoundingClientRect();
-      const ll = proj.invert?.([e.clientX - r.left, e.clientY - r.top]);
-      const R = (Math.min(w, h) / 2) * 0.92;
-      if (Math.hypot(e.clientX - r.left - w / 2, e.clientY - r.top - h / 2) > Math.min(R, R * s.view.k)) return;
-      if (!ll || d3.geoDistance(ll, [s.view.lon, s.view.lat]) > Math.PI / 2) return;
+      if (d.moved) {
+        // a flick keeps the globe turning, slowing down
+        const a = d.trail[0];
+        const b = d.trail[d.trail.length - 1];
+        const ms = b && a ? b.t - a.t : 0;
+        if (!s.reduce && e.type === "pointerup" && ms > 10 && e.timeStamp - b.t < 60) {
+          const v = { lon: (b.lon - a.lon) / ms, lat: (b.lat - a.lat) / ms };
+          if (Math.hypot(v.lon, v.lat) > 0.02) {
+            s.spin = v;
+            start();
+          }
+        }
+        return;
+      }
+      // the browser took the touch (a page scroll): not a tap
+      if (e.type === "pointercancel" || !proj || !d3 || !geo) return;
+      const pt = local(e);
+      const ll = under(pt);
+      if (!ll) return;
       const inside = (g: GeoGeometryObjects | null) => !!g && d3!.geoContains(g, ll);
-      // a dot counts when the tap lands within 10 px of it
+      // a dot counts when the tap lands within 14 px of it (a fingertip)
       const nearDot = Object.entries(geo.dots).find(([, at]) => {
-        const p = proj!(at);
-        return p && Math.hypot(p[0] - (e.clientX - r.left), p[1] - (e.clientY - r.top)) < 10;
+        const q = proj!(at);
+        return q && Math.hypot(q[0] - pt.x, q[1] - pt.y) < 14;
       })?.[0];
       const dot = nearDot ? (nearDot.startsWith("us-") ? US : C.findIndex((c) => c.id === nearDot)) : -1;
       const hit = C.findIndex((c) => inside(geo!.countries[c.id]));
@@ -410,10 +527,29 @@ export function Places() {
       const i = dot >= 0 ? dot : hit >= 0 ? hit : hitUS ? US : -1;
       if (i >= 0) el.dispatchEvent(new CustomEvent("place-pick", { detail: i }));
     };
+    // Safari zooms the page on a two-finger gesture unless told not to
+    const noPageZoom = (e: TouchEvent) => {
+      if (e.touches.length > 1) e.preventDefault();
+    };
+    const noGesture = (e: Event) => e.preventDefault();
+    // trackpad pinch arrives as ctrl + wheel; a plain wheel still scrolls the page
+    const wheel = (e: WheelEvent) => {
+      if (!e.ctrlKey || !geo) return;
+      e.preventDefault();
+      s.fly = null;
+      s.spin = null;
+      const p = local(e);
+      zoomAt(s.view.k * Math.exp(-e.deltaY * 0.01), under(p), p);
+      s.idleAt = performance.now();
+    };
     el.addEventListener("pointerdown", down);
     el.addEventListener("pointermove", move);
     el.addEventListener("pointerup", up);
     el.addEventListener("pointercancel", up);
+    el.addEventListener("touchstart", noPageZoom, { passive: false });
+    el.addEventListener("touchmove", noPageZoom, { passive: false });
+    el.addEventListener("gesturestart", noGesture);
+    el.addEventListener("wheel", wheel, { passive: false });
 
     return () => {
       gone = true;
@@ -425,6 +561,10 @@ export function Places() {
       el.removeEventListener("pointermove", move);
       el.removeEventListener("pointerup", up);
       el.removeEventListener("pointercancel", up);
+      el.removeEventListener("touchstart", noPageZoom);
+      el.removeEventListener("touchmove", noPageZoom);
+      el.removeEventListener("gesturestart", noGesture);
+      el.removeEventListener("wheel", wheel);
     };
   }, []);
 
@@ -441,9 +581,10 @@ export function Places() {
     <button
       type="button"
       aria-pressed={pick === i}
-      onClick={() => choose(i)}
-      onMouseEnter={() => over(i)}
-      onMouseLeave={() => out(i)}
+      onClick={() => choose(i, true)}
+      // mouse only: a tap on a phone also fires enter, and leave never comes
+      onPointerEnter={(e) => e.pointerType === "mouse" && over(i)}
+      onPointerLeave={(e) => e.pointerType === "mouse" && out(i)}
       onFocus={() => over(i)}
       onBlur={() => out(i)}
       style={{ "--here": colorOf(i) } as CSSProperties}
@@ -478,7 +619,7 @@ export function Places() {
           <button
             type="button"
             aria-pressed={pick === NOW}
-            onClick={() => choose(NOW)}
+            onClick={() => choose(NOW, true)}
             aria-label={`Right now: ${places.now.city}, ${places.now.country}. Show it on the globe`}
             className="glass group inline-flex items-center gap-3 rounded-full py-2 pl-3.5 pr-4 text-left transition-[scale] active:scale-[0.97]"
           >
@@ -489,8 +630,8 @@ export function Places() {
             </span>
           </button>
           <p className="text-[13px] text-ink-3">
-            <span className="sm:hidden">Tap a place, or drag the globe to spin it.</span>
-            <span className="hidden sm:inline">Point at a place to find it. Drag the globe to spin it.</span>
+            <span className="lg:hidden">Tap a place. Drag the globe to spin it, pinch to zoom in.</span>
+            <span className="hidden lg:inline">Point at a place to find it. Drag the globe to spin it, pinch or use + and − to zoom.</span>
           </p>
         </div>
       </Reveal>
